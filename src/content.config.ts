@@ -3,7 +3,12 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const releases = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/releases' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/releases',
+    // Keep file identities separate when translations share a public slug.
+    generateId: ({ entry }) => entry,
+  }),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
