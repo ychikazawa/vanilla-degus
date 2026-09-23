@@ -15,7 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build_and_deploy_job:
+    name: build-and-deploy
     if: github.event_name == 'push' || github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 15
