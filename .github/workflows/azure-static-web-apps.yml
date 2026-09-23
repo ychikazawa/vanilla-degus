@@ -35,6 +35,7 @@ jobs:
           app_location: /
           api_location: ''
           output_location: dist
+          app_build_command: npm run build
 
   close-preview:
     if: >-
