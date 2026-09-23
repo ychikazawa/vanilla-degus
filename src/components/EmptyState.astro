@@ -1,0 +1,13 @@
+---
+import type { Language } from '../config/site';
+import { ui } from '../i18n/ui';
+import Icon from './Icon.astro';
+const { lang } = Astro.props as { lang: Language };
+const t = ui[lang];
+---
+<div class="empty-state">
+  <div class="empty-icon"><Icon name="leaf" size={30} /></div>
+  <h3>{t.emptyTitle}</h3>
+  <p>{t.emptyText}</p>
+  <a class="text-link" href={`/${lang}/#downloads`}>{t.emptyLink}<Icon name="arrow" size={17} /></a>
+</div>

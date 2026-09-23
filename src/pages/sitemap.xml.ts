@@ -1,0 +1,28 @@
+import { absoluteUrl, languages } from '../config/site';
+import { publishedReleases, releasePath } from '../lib/releases';
+
+function escapeXml(value: string) {
+  return value.replace(/[<>&"']/g, (character) => ({
+    '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
+  })[character]!);
+}
+
+export async function GET() {
+  const releases = await publishedReleases();
+  const pages = [
+    ...languages.flatMap((lang) => [
+      { path: `/${lang}/`, alternates: languages.map((locale) => ({ lang: locale, path: `/${locale}/` })), date: undefined },
+      { path: `/${lang}/releases/`, alternates: languages.map((locale) => ({ lang: locale, path: `/${locale}/releases/` })), date: undefined },
+    ]),
+    ...releases.map((release) => ({
+      path: releasePath(release),
+      date: (release.data.updatedAt ?? release.data.publishedAt).toISOString(),
+      alternates: releases.filter((other) => other.data.translationKey === release.data.translationKey)
+        .map((other) => ({ lang: other.data.lang, path: releasePath(other) })),
+    })),
+  ];
+  const body = pages.map((page) => `<url><loc>${escapeXml(absoluteUrl(page.path))}</loc>${page.date ? `<lastmod>${page.date}</lastmod>` : ''}${page.alternates.map((alternate) => `<xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${escapeXml(absoluteUrl(alternate.path))}"/>`).join('')}</url>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${body}</urlset>`, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+}

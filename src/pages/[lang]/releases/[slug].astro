@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import { absoluteUrl, type Language } from '../../../config/site';
+import { ui } from '../../../i18n/ui';
+import { publishedReleases, releasePath, formatDate, type Release } from '../../../lib/releases';
+
+export async function getStaticPaths() {
+  const releases = await publishedReleases();
+  return releases.map((release) => ({
+    params: { lang: release.data.lang, slug: release.data.slug },
+    props: {
+      release,
+      alternates: Object.fromEntries(releases
+        .filter((other) => other.data.translationKey === release.data.translationKey)
+        .map((other) => [other.data.lang, releasePath(other)])),
+    },
+  }));
+}
+interface Props { release: Release; alternates: Partial<Record<Language, string>> }
+const { release, alternates } = Astro.props;
+const { data } = release;
+const lang = data.lang;
+const t = ui[lang];
+const { Content } = await render(release);
+const path = releasePath(release);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.publishedAt.toISOString(),
+  dateModified: (data.updatedAt ?? data.publishedAt).toISOString(),
+  inLanguage: lang,
+  url: absoluteUrl(path),
+  mainEntityOfPage: absoluteUrl(path),
+  image: absoluteUrl('/social.png'),
+  author: { '@type': 'Organization', name: 'Vanilla Degus', url: absoluteUrl(`/${lang}/`) },
+  about: { '@type': 'SoftwareApplication', name: 'Vanilla Degus', softwareVersion: data.version, applicationCategory: 'GameApplication' },
+};
+---
+<Layout lang={lang} title={`${data.title} — Vanilla Degus`} description={data.description} path={path} alternates={alternates} section="releases" article={{ published: data.publishedAt.toISOString(), updated: data.updatedAt?.toISOString() }}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <article class="container article-page">
+    <a class="text-link back-link" href={`/${lang}/releases/`}><span aria-hidden="true">←</span>{t.back}</a>
+    <header class="page-heading"><p class="eyebrow">{t.releaseNotes} · v{data.version}</p><h1>{data.title}</h1><p>{data.description}</p></header>
+    <dl class="release-details">
+      <div><dt>{t.published}</dt><dd><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></dd></div>
+      {data.updatedAt && <div><dt>{t.updated}</dt><dd><time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt, lang)}</time></dd></div>}
+      <div><dt>{t.modVersion}</dt><dd>{data.version}</dd></div>
+      <div><dt>{t.minecraft}</dt><dd>{data.minecraftVersions.join(' / ')}</dd></div>
+      <div><dt>{t.loaders}</dt><dd>{data.loaders.join(' / ')}</dd></div>
+      <div><dt>{t.breaking}</dt><dd>{data.breaking ? t.breakingYes : t.breakingNo}</dd></div>
+    </dl>
+    <div class="prose"><Content /></div>
+    <aside class="article-download"><h2>{t.download}</h2><p>{t.compatibilityText}</p><a class="button button-primary" href={`/${lang}/#downloads`}>{t.official}<Icon name="arrow" size={18} /></a></aside>
+  </article>
+</Layout>
