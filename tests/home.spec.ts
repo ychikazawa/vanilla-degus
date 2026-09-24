@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+for (const lang of ['en', 'ja']) {
+  for (const width of [320, 390, 768, 1440, 2560]) {
+    test(`${lang} Home at ${width}px`, async ({ page }, testInfo) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+      await page.goto(`/${lang}/`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.hero-copy').evaluate(async (element) => {
+        await Promise.all(element.getAnimations().map((animation) => animation.finished));
+      });
+      await expect(page.locator('h1')).toHaveText('Vanilla Degus.');
+      await expect(page.locator('.coat-list li')).toHaveCount(6);
+      await expect(page.locator('.biome-list li')).toHaveCount(5);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      const images = await page.evaluate(async () => {
+        return await Promise.all([...document.images].map(async (image) => {
+          image.loading = 'eager';
+          await image.decode().catch(() => undefined);
+          return { src: image.getAttribute('src'), loaded: image.naturalWidth > 0 };
+        }));
+      });
+      expect(images.filter((image) => !image.loaded)).toEqual([]);
+      const overflow = await page.evaluate(() => {
+        const boundary = document.documentElement.clientWidth;
+        return [...document.querySelectorAll<HTMLElement>('main *, .site-header *')]
+          .filter((element) => {
+            if (element.closest('svg')) return false;
+            const rect = element.getBoundingClientRect();
+            return rect.width > 0 && (rect.right > boundary + 1 || rect.left < -1);
+          }).map((element) => `${element.tagName}.${element.className}`);
+      });
+      expect(overflow).toEqual([]);
+      const heroBottom = await page.locator('.hero').evaluate((element) => element.getBoundingClientRect().bottom);
+      expect(heroBottom).toBeLessThan(width < 768 ? 844 : 1000);
+      await page.screenshot({ path: testInfo.outputPath('home.png'), fullPage: true });
+      await page.locator('.config-note summary').click();
+      await expect(page.locator('.config-note code')).toBeVisible();
+      await expect(page.locator('.config-note code')).toHaveText('config/vanilla_degus/spawn.json');
+      await page.locator('.hero-actions a[href="#downloads"]').click();
+      await expect(page.locator('#downloads')).toBeInViewport();
+      await expect(page.locator('.download-links a')).toHaveCount(2);
+      await expect(page.locator('.download-links a').first()).toHaveAttribute('href', 'https://www.curseforge.com/minecraft/mc-mods/vanilla-degus');
+      expect(errors).toEqual([]);
+    });
+  }
+}

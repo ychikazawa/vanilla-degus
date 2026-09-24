@@ -35,16 +35,18 @@ const structuredData = {
   inLanguage: lang,
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
-  image: absoluteUrl('/social.png'),
+  image: absoluteUrl(data.cover?.src ?? '/vanilla-degus.png'),
   author: { '@type': 'Organization', name: 'Vanilla Degus', url: absoluteUrl(`/${lang}/`) },
   about: { '@type': 'SoftwareApplication', name: 'Vanilla Degus', softwareVersion: data.version, applicationCategory: 'GameApplication' },
 };
 ---
-<Layout lang={lang} title={`${data.title} — Vanilla Degus`} description={data.description} path={path} alternates={alternates} section="releases" article={{ published: data.publishedAt.toISOString(), updated: data.updatedAt?.toISOString() }}>
+<Layout lang={lang} title={`v${data.version}: ${data.title} | Vanilla Degus`} description={data.description} path={path} alternates={alternates} section="releases" socialImage={data.cover} article={{ published: data.publishedAt.toISOString(), updated: data.updatedAt?.toISOString() }}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <article class="container article-page">
     <a class="text-link back-link" href={`/${lang}/releases/`}><span aria-hidden="true">←</span>{t.back}</a>
-    <header class="page-heading"><p class="eyebrow">{t.releaseNotes} · v{data.version}</p><h1>{data.title}</h1><p>{data.description}</p></header>
+    <header class="page-heading"><p class="eyebrow"><span class="release-version">UPDATE {data.version}</span><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></p><h1>{data.title}</h1><p>{data.description}</p></header>
+    {data.cover && <figure class="article-cover"><img src={data.cover.src} width="1200" height="570" alt={data.cover.alt} fetchpriority="high" /></figure>}
+    <div class="prose"><Content /></div>
     <dl class="release-details">
       <div><dt>{t.published}</dt><dd><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></dd></div>
       {data.updatedAt && <div><dt>{t.updated}</dt><dd><time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt, lang)}</time></dd></div>}
@@ -53,7 +55,6 @@ const structuredData = {
       <div><dt>{t.loaders}</dt><dd>{data.loaders.join(' / ')}</dd></div>
       <div><dt>{t.breaking}</dt><dd>{data.breaking ? t.breakingYes : t.breakingNo}</dd></div>
     </dl>
-    <div class="prose"><Content /></div>
     <aside class="article-download"><h2>{t.download}</h2><p>{t.compatibilityText}</p><a class="button button-primary" href={`/${lang}/#downloads`}>{t.official}<Icon name="arrow" size={18} /></a></aside>
   </article>
 </Layout>

@@ -17,8 +17,7 @@ const releases = await publishedReleases(lang);
   <div class="container releases-page">
     <header class="page-heading"><p class="eyebrow"><Icon name="leaf" size={16} />{t.releases}</p><h1>{t.releasesHeading}</h1><p>{t.releasesIntro}</p><a class="text-link" href={`/${lang}/rss.xml`}><Icon name="rss" size={18} />{t.rss}</a></header>
     <section aria-label={t.releaseNotes}>
-      <h2 class="sr-only">{t.releaseNotes}</h2>
-      {releases.length ? <div class="release-grid">{releases.map((release) => <ReleaseCard release={release} />)}</div> : <EmptyState lang={lang} />}
+      {releases.length ? <div class="release-grid">{releases.map((release) => <ReleaseCard release={release} headingLevel="h2" />)}</div> : <EmptyState lang={lang} />}
     </section>
   </div>
 </Layout>

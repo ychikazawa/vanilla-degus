@@ -1,61 +1,41 @@
 :root {
   color-scheme: light;
-  --background: #faf9f5;
-  --surface: #f1f1e9;
-  --text: #293a2d;
-  --muted: #667060;
-  --accent: #526c42;
-  --button: #385539;
-  --button-hover: #29442a;
-  --button-text: #fbfaf3;
-  --border: #e1e3d7;
-  --border-strong: #ccd1c1;
-  --green-bg: #e9eedf;
-  --orange-bg: #f8ece1;
-  --orange: #925433;
-  --empty-bg: #f7f7f0;
-  --selection: #d4dfc4;
-  --focus: #9a5728;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --background: #1b241e;
-    --surface: #222d24;
-    --text: #eceee1;
-    --muted: #adb9a6;
-    --accent: #b2cd96;
-    --button: #bed4a6;
-    --button-hover: #d1e4bd;
-    --button-text: #233320;
-    --border: #354336;
-    --border-strong: #4e604d;
-    --green-bg: #30412b;
-    --orange-bg: #453729;
-    --orange: #e6b18b;
-    --empty-bg: #202a22;
-    --selection: #455c39;
-    --focus: #e3b784;
-  }
+  --background: #fcfcf9;
+  --surface: #eef2ed;
+  --text: #222e29;
+  --muted: #58665f;
+  --accent: #30614b;
+  --button: #285440;
+  --button-hover: #193c2c;
+  --button-text: #fff;
+  --border: #d8dfd8;
+  --border-strong: #afbdb2;
+  --sky: #e9f0f6;
+  --sky-ink: #355166;
+  --sun: #f4dc72;
+  --sun-ink: #343519;
+  --red: #a33d39;
+  --selection: #d6e8dc;
+  --focus: #a33d39;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #1b241e;
-  --surface: #222d24;
-  --text: #eceee1;
-  --muted: #adb9a6;
-  --accent: #b2cd96;
-  --button: #bed4a6;
-  --button-hover: #d1e4bd;
-  --button-text: #233320;
-  --border: #354336;
-  --border-strong: #4e604d;
-  --green-bg: #30412b;
-  --orange-bg: #453729;
-  --orange: #e6b18b;
-  --empty-bg: #202a22;
-  --selection: #455c39;
-  --focus: #e3b784;
+  --background: #171c19;
+  --surface: #202923;
+  --text: #f0f3ee;
+  --muted: #b4c1b8;
+  --accent: #add9bb;
+  --button: #add9bb;
+  --button-hover: #c4ebcf;
+  --button-text: #193626;
+  --border: #36483e;
+  --border-strong: #60776a;
+  --sky: #242f35;
+  --sky-ink: #b5d8eb;
+  --sun: #dcc363;
+  --sun-ink: #252819;
+  --red: #efb0a7;
+  --selection: #395c46;
+  --focus: #f0c16b;
 }
