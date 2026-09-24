@@ -49,7 +49,8 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
     <meta name="twitter:image:alt" content={socialImage.alt} />
     {article && <meta property="article:published_time" content={article.published} />}
     {article?.updated && <meta property="article:modified_time" content={article.updated} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="alternate" type="application/rss+xml" title={`Vanilla Degus — ${t.releases}`} href={`/${lang}/rss.xml`} />
     <script is:inline>
       try {
@@ -64,7 +65,7 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={`/${lang}/`} aria-label={`Vanilla Degus — ${t.home}`}>
-          <img src="/favicon.svg" width="40" height="40" alt="" />
+          <img src="/favicon.png" width="18" height="18" alt="" />
           <span>Vanilla <span class="brand-light">Degus</span><small>MINECRAFT MOD</small></span>
         </a>
         <nav class="main-nav" aria-label={t.navigation}>
@@ -90,7 +91,7 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
       <div class="container">
         <div class="footer-top">
           <div>
-            <a class="brand" href={`/${lang}/`}><img src="/favicon.svg" width="34" height="34" alt="" /><span>Vanilla <span class="brand-light">Degus</span></span></a>
+            <a class="brand" href={`/${lang}/`}><img src="/favicon.png" width="18" height="18" alt="" /><span>Vanilla <span class="brand-light">Degus</span></span></a>
             <p>{t.footerLine}</p>
           </div>
           <nav aria-label={lang === 'ja' ? 'フッター' : 'Footer'}>

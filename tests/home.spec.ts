@@ -12,6 +12,9 @@ for (const lang of ['en', 'ja']) {
         await Promise.all(element.getAnimations().map((animation) => animation.finished));
       });
       await expect(page.locator('h1')).toHaveText('Vanilla Degus.');
+      await expect(page.locator('link[rel="icon"][sizes="16x16"]')).toHaveAttribute('href', '/favicon-16.png');
+      await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute('href', '/favicon-32.png');
+      await expect(page.locator('.site-header .brand img')).toHaveCSS('image-rendering', 'pixelated');
       await expect(page.locator('.coat-list li')).toHaveCount(6);
       await expect(page.locator('.biome-list li')).toHaveCount(5);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
