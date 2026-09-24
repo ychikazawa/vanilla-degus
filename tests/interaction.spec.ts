@@ -14,6 +14,13 @@ test('theme choice persists across reload and language navigation', async ({ pag
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.evaluate(() => document.fonts.ready);
+  await page.locator('main img').evaluateAll(async (images) => {
+    await Promise.all(images.map(async (element) => {
+      const image = element as HTMLImageElement;
+      image.loading = 'eager';
+      await image.decode();
+    }));
+  });
   await page.screenshot({ path: testInfo.outputPath('dark-ja.png'), fullPage: true });
   await page.locator('.theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
