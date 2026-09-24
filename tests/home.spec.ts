@@ -11,7 +11,16 @@ for (const lang of ['en', 'ja']) {
       await page.locator('.hero-copy').evaluate(async (element) => {
         await Promise.all(element.getAnimations().map((animation) => animation.finished));
       });
-      await expect(page.locator('h1')).toHaveText('Vanilla Degus.');
+      await expect(page.locator('h1')).toHaveText('Vanilla Degus');
+      await expect(page.locator('h1')).toHaveCSS('font-family', /Zen Maru Gothic/);
+      const typography = await page.evaluate(() => ({
+        roundedFontLoaded: [...document.fonts].some((font) => font.family.includes('Zen Maru Gothic') && font.status === 'loaded'),
+        clippedText: [...document.querySelectorAll<HTMLElement>('h1, h2, h3, .button, .brand')]
+          .filter((element) => element.scrollWidth > element.clientWidth + 1)
+          .map((element) => element.textContent),
+      }));
+      expect(typography.roundedFontLoaded).toBe(true);
+      expect(typography.clippedText).toEqual([]);
       await expect(page.locator('link[rel="icon"][sizes="16x16"]')).toHaveAttribute('href', '/favicon-16.png');
       await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute('href', '/favicon-32.png');
       await expect(page.locator('.site-header .brand img')).toHaveCSS('image-rendering', 'pixelated');
@@ -28,7 +37,7 @@ for (const lang of ['en', 'ja']) {
       expect(images.filter((image) => !image.loaded)).toEqual([]);
       const overflow = await page.evaluate(() => {
         const boundary = document.documentElement.clientWidth;
-        return [...document.querySelectorAll<HTMLElement>('main *, .site-header *')]
+        return [...document.querySelectorAll<HTMLElement>('main *, .site-header *, .site-footer *')]
           .filter((element) => {
             if (element.closest('svg')) return false;
             const rect = element.getBoundingClientRect();
