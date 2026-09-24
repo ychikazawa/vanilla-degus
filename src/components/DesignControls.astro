@@ -1,0 +1,67 @@
+---
+import { designs } from '../config/designs';
+import type { Language } from '../config/site';
+import { PanelsTopLeft, X } from '@lucide/astro';
+const { lang } = Astro.props as { lang: Language };
+---
+<aside class="design-bar" hidden aria-label={lang === 'ja' ? 'デザイン案' : 'Design variant'}>
+  <label>{lang === 'ja' ? 'デザイン' : 'Design'}
+    <select id="design-choice">
+      {designs.map(design => <option value={design.id}>{design.number} {design[lang]}</option>)}
+    </select>
+  </label>
+  <a href={`/${lang}/designs/`} data-design-exit><PanelsTopLeft size={18} aria-hidden="true" />{lang === 'ja' ? '6案を比較' : 'Compare all six'}</a>
+  <a href="?" data-design-exit title={lang === 'ja' ? '現在のドット版' : 'Original pixel design'} aria-label={lang === 'ja' ? '現在のドット版' : 'Original pixel design'}><X size={18} aria-hidden="true" /></a>
+</aside>
+<script>
+  import { designs } from '../config/designs';
+  const root = document.documentElement;
+  const choice = document.querySelector<HTMLSelectElement>('#design-choice');
+  const bar = document.querySelector<HTMLElement>('.design-bar');
+  function updateLinks() {
+    document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || !/^\/(en|ja)\//.test(url.pathname) || url.pathname.includes('/designs/') || /\.[a-z]+$/.test(url.pathname) || link.hasAttribute('data-design-exit')) return;
+      url.searchParams.set('design', root.dataset.design!);
+      link.href = url.href;
+    });
+  }
+  if (root.dataset.design && choice && bar) {
+    choice.value = root.dataset.design;
+    bar.hidden = Boolean(root.dataset.designPreview);
+    updateLinks();
+    choice.addEventListener('change', () => {
+      if (!designs.some(design => design.id === choice.value)) return;
+      root.dataset.design = choice.value;
+      const url = new URL(location.href);
+      url.searchParams.set('design', choice.value);
+      history.replaceState(null, '', url);
+      updateLinks();
+    });
+  }
+  if (root.dataset.designPreview) {
+    const scenes = ['hero', 'meet', 'coats', 'downloads'];
+    let revision = 0;
+    async function preview(scene: string, theme: string) {
+      if (!scenes.includes(scene) || !['light', 'dark'].includes(theme)) return;
+      const current = ++revision;
+      root.dataset.theme = theme;
+      delete root.dataset.previewReady;
+      await document.fonts.ready;
+      const section = document.querySelector(scene === 'hero' ? '.hero' : `#${scene}`);
+      await Promise.all([...section?.querySelectorAll('img') ?? []].map(async image => {
+        image.loading = 'eager';
+        await image.decode().catch(() => undefined);
+      }));
+      if (revision !== current) return;
+      window.scrollTo({ top: scene === 'hero' ? 0 : (section?.getBoundingClientRect().top ?? 0) + scrollY - 16, behavior: 'instant' });
+      root.dataset.previewScene = scene;
+      root.dataset.previewReady = 'true';
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'design-preview') return;
+      void preview(event.data.scene, event.data.theme);
+    });
+    void preview('hero', root.dataset.theme ?? 'light');
+  }
+</script>

@@ -1,0 +1,240 @@
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/zen-maru-gothic/400.css';
+@import '@fontsource/zen-maru-gothic/700.css';
+
+:root[data-design] {
+  --font-body: 'DM Sans', 'Zen Maru Gothic', sans-serif;
+  --font-heading: 'Zen Maru Gothic', sans-serif;
+  --background: #fafbf8;
+  --surface: #eef3e9;
+  --text: #2f3e35;
+  --muted: #536157;
+  --accent: #42694e;
+  --button: #42694e;
+  --button-hover: #34583e;
+  --button-text: #fff;
+  --border: #d9e2d7;
+  --border-strong: #a3b4a4;
+  --sky: #e8f2f5;
+  --sky-ink: #405d66;
+  --rose: #f5e9ed;
+  --sun: #edf1d9;
+  --sun-ink: #3d4d37;
+  --red: #944f65;
+  --pixel-edge: #58735c;
+  --selection: #d0e4c9;
+  --focus: #974451;
+  --design-radius: 8px;
+  --design-border: 1px;
+  --design-shadow: none;
+  --photo-radius: 8px;
+  --photo-outline: 0px;
+  --photo-shadow: none;
+  --photo-padding: 0px;
+  --swatch-radius: 50%;
+  --swatch-border: 1px;
+  --logo-ink: #f7f9f0;
+  --logo-stroke: 2px;
+  --logo-shadow: 0 3px #a8b59e, 0 6px #607454, 2px 8px #34472e;
+}
+
+:root[data-design='pocket'] {
+  --design-radius: 0px;
+  --design-border: 2px;
+  --design-shadow: 3px 3px var(--pixel-edge);
+  --swatch-radius: 0px;
+  --swatch-border: 2px;
+  --button: #c4dda8;
+  --button-hover: #d6e9bf;
+  --button-text: #304330;
+  --sun: #e4edcd;
+}
+:root[data-design='album'] {
+  --background: #fbfbf9;
+  --surface: #eff1eb;
+  --sky: #edf1f2;
+  --rose: #f2ecee;
+  --sun: #e7eddf;
+  --photo-radius: 0px;
+  --photo-outline: 1px;
+  --photo-shadow: 6px 6px var(--border);
+  --photo-padding: 12px;
+  --swatch-radius: 0px;
+  --logo-shadow: 0 3px #9caa93, 2px 6px #34472e;
+}
+:root[data-design='breeze'] {
+  --background: #f6fbfc;
+  --surface: #e5f1ee;
+  --text: #273f45;
+  --muted: #4c656a;
+  --accent: #2b7077;
+  --button: #2b7077;
+  --button-hover: #215a60;
+  --border: #cddfe0;
+  --border-strong: #8cabad;
+  --sky: #dcedf5;
+  --sky-ink: #345b71;
+  --rose: #f5e7e7;
+  --sun: #e3edc9;
+  --pixel-edge: #3b7379;
+  --logo-ink: #fff;
+  --logo-shadow: 0 3px #a8d2df, 0 6px #326877;
+  --swatch-radius: 0px;
+  --photo-radius: 0px;
+  --photo-outline: 0px;
+  --design-radius: 4px;
+}
+:root[data-design='blossom'] {
+  --background: #fffafa;
+  --surface: #edf3e8;
+  --text: #44393d;
+  --muted: #69595e;
+  --accent: #8c4d63;
+  --button: #8c4d63;
+  --button-hover: #743b50;
+  --border: #e7d7dc;
+  --border-strong: #bda0ab;
+  --sky: #e7f0f4;
+  --sky-ink: #445e70;
+  --rose: #f4dfe6;
+  --sun: #e8efd9;
+  --pixel-edge: #8c4d63;
+  --logo-ink: #fff4f4;
+  --logo-shadow: 0 3px #d0a8b4, 0 6px #865969, 2px 8px #59464b;
+  --design-shadow: 0 3px var(--border-strong);
+  --swatch-radius: 4px;
+  --photo-outline: 2px;
+  --photo-shadow: 5px 5px var(--border);
+}
+:root[data-design='picnic'] {
+  --background: #f8faf3;
+  --surface: #e7eedb;
+  --text: #303c2b;
+  --muted: #56614e;
+  --accent: #486330;
+  --button: #c1dc8e;
+  --button-hover: #d4e9ad;
+  --button-text: #303c2b;
+  --border: #cbd7bc;
+  --border-strong: #8b9f73;
+  --sky: #dcecf0;
+  --rose: #f0e2dc;
+  --sun: #d5e7b3;
+  --pixel-edge: #526b3c;
+  --design-radius: 0px;
+  --design-border: 2px;
+  --design-shadow: 4px 4px var(--pixel-edge);
+  --photo-radius: 0px;
+  --photo-outline: 2px;
+  --photo-shadow: 6px 6px var(--border-strong);
+  --swatch-radius: 0px;
+  --swatch-border: 2px;
+}
+:root[data-design][data-theme='dark'] {
+  --background: #232a26;
+  --surface: #303c31;
+  --text: #edf2e9;
+  --muted: #c1cdbf;
+  --accent: #bdd6a9;
+  --button: #bdd6a9;
+  --button-hover: #d1e6c2;
+  --button-text: #293a29;
+  --border: #455448;
+  --border-strong: #7c907a;
+  --sky: #2b3d44;
+  --sky-ink: #c2dce5;
+  --rose: #42343b;
+  --sun: #3d4630;
+  --sun-ink: #e1eccf;
+  --red: #efb4c7;
+  --pixel-edge: #93aa86;
+  --selection: #4c6541;
+  --focus: #efb4c7;
+}
+:root[data-design='breeze'][data-theme='dark'] {
+  --background: #222c30;
+  --surface: #2b403f;
+  --accent: #a2d9dc;
+  --button: #a2d9dc;
+  --button-hover: #c1e8e9;
+  --button-text: #223f44;
+  --pixel-edge: #80b8bf;
+}
+:root[data-design='blossom'][data-theme='dark'] {
+  --background: #2d252a;
+  --surface: #333e33;
+  --accent: #edb8cd;
+  --button: #edb8cd;
+  --button-hover: #f6d1df;
+  --button-text: #49313a;
+  --pixel-edge: #c491a4;
+}
+
+html[data-design] :is(h1, h2, h3, .brand, .button, .step-number, .download-links strong, .release-version) { font-stretch: normal; }
+html[data-design] :is(h2, h3) { line-height: 1.5; }
+html[data-design] .site-header { background: var(--background); color: var(--text); border-bottom: 1px solid var(--border); }
+html[data-design] .brand { font-family: var(--font-heading); font-size: 24px; }
+html[data-design] .site-header .brand small { color: var(--muted); }
+html[data-design] :is(.main-nav a, .language-switch a) { color: var(--muted); }
+html[data-design] :is(.main-nav a:hover, .main-nav a[aria-current], .language-switch a[aria-current]) { color: var(--accent); }
+html[data-design] .main-nav a[aria-current] { box-shadow: 0 2px var(--accent); }
+html[data-design] .hero h1 { font-family: 'Silkscreen', sans-serif; color: var(--logo-ink); -webkit-text-stroke: var(--logo-stroke) #34472e; text-shadow: var(--logo-shadow); }
+html[data-design] :is(.button, .theme-toggle, .icon-button) { border: var(--design-border) solid var(--pixel-edge); border-radius: var(--design-radius); box-shadow: var(--design-shadow); }
+html[data-design] .button { font-family: var(--font-body); font-size: 16px; font-weight: 600; min-height: 48px; padding: 10px 20px; }
+html[data-design] :is(.button-sun, .theme-toggle) { background: var(--button); color: var(--button-text); }
+html[data-design] :is(.button-sun:hover, .theme-toggle:hover) { background: var(--button-hover); }
+html[data-design] .button-paper { background: #f9fbf4; color: #34472e; }
+html[data-design] :is(.button, .theme-toggle, .icon-button):active { box-shadow: none; }
+html[data-design] .chapter-nav { background: var(--surface); border-block: 1px solid var(--border); padding-top: 0; }
+html[data-design] .eyebrow::before { content: none; }
+html[data-design] .eyebrow > svg { display: inline; }
+html[data-design] :is(.habitat-section, .life-section, .grace-section, .download-section) { border-block: 1px solid var(--border); }
+html[data-design] :is(.wide-photo > img, .rare-grid > img, .motion-media, .traits-grid figure img, .grace-photo img, .release-cover img, .article-cover img) { border-radius: var(--photo-radius); outline: var(--photo-outline) solid var(--border-strong); box-shadow: var(--photo-shadow); padding: var(--photo-padding); background: var(--background); }
+html[data-design] .biome-list { border-top: 1px solid var(--border-strong); }
+html[data-design] .biome-list li { border-bottom: 1px solid var(--border); }
+html[data-design] :is(.biome-marker, .coat-swatch) { width: 24px; height: 24px; border: var(--swatch-border) solid var(--border-strong); border-radius: var(--swatch-radius); box-shadow: none; }
+html[data-design] :is(.care-section, .traits-grid, .latest-section, .article-download, .site-footer) { border-top-width: 1px; border-color: var(--border); }
+html[data-design] :is(.rare-biomes > div, .care-steps li + li, .release-card, .release-details, .badge, .footer-bottom) { border-width: 1px; border-color: var(--border); }
+html[data-design] .step-number { width: 48px; height: 48px; font-size: 24px; border: var(--design-border) solid var(--border-strong); border-radius: var(--design-radius); box-shadow: var(--design-shadow); }
+html[data-design] .download-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+html[data-design] .download-links > a { border: var(--design-border) solid var(--pixel-edge); border-radius: var(--design-radius); box-shadow: var(--design-shadow); }
+html[data-design] .download-links strong { font-size: 28px; }
+html[data-design] .release-version { font-family: var(--font-body); border-width: 1px; border-radius: var(--design-radius); }
+html[data-design='album'] .section-block { padding-block: 96px; }
+html[data-design='album'] .wide-photo figcaption { border-bottom: 1px solid var(--border); padding-block: 20px; }
+html[data-design='breeze'] .chapter-nav { background: var(--sky); }
+html[data-design='breeze'] .wide-photo { border-bottom: 4px solid var(--border-strong); padding-bottom: 16px; }
+html[data-design='blossom'] .chapter-nav { background: var(--rose); }
+html[data-design='blossom'] .eyebrow { color: var(--accent); }
+html[data-design='picnic'] .chapter-nav { border-top: 8px solid var(--border-strong); }
+html[data-design='picnic'] .eyebrow::before { content: ''; width: 12px; height: 12px; flex-basis: 12px; }
+html[data-design='picnic'] .eyebrow > svg { display: none; }
+html[data-design='picnic'] .hero-copy .eyebrow::before { content: none; }
+html[data-design='picnic'] :is(.step-number, .release-version, .download-links strong) { font-family: 'Silkscreen', 'Zen Maru Gothic', sans-serif; }
+html[data-design='picnic'] .download-links strong { font-size: 24px; }
+
+.design-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; background: var(--background); border-bottom: 1px solid var(--border); color: var(--text); font: 14px/1.5 'DM Sans', 'Zen Maru Gothic', sans-serif; }
+.design-bar label { display: flex; align-items: center; gap: 10px; }
+.design-bar select { font: inherit; max-width: 180px; padding: 8px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--text); background: var(--background); }
+.design-bar a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
+html[data-design-preview] { scroll-behavior: auto; scrollbar-width: none; }
+html[data-design-preview] :is(.design-bar, astro-dev-toolbar) { display: none; }
+html[data-design-preview] .hero-copy { animation: none; }
+
+@media (max-width: 1100px) {
+  html[data-design] .brand { font-size: 20px; }
+}
+@media (max-width: 760px) {
+  html[data-design] .brand { font-size: 22px; }
+  html[data-design] .main-nav { border-top: 1px solid var(--border); }
+  html[data-design] .hero-actions .button { font-size: 14px; padding: 10px 12px; }
+  html[data-design] .download-layout { grid-template-columns: minmax(0, 1fr); }
+  html[data-design] .section-block { padding-block: 60px; }
+  html[data-design='picnic'] .download-links strong { font-size: 20px; }
+}
+@media (max-width: 420px) {
+  html[data-design] .brand { font-size: 20px; }
+  html[data-design] .download-links strong { font-size: 24px; }
+  html[data-design='picnic'] .download-links strong { font-size: 20px; }
+}

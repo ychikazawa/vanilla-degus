@@ -1,4 +1,79 @@
 import { expect, test } from '@playwright/test';
+import { designs } from '../src/config/designs';
+
+test('design variants retain rounded text and the pixel title', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/ja/?design=meadow');
+  for (const design of designs) {
+    await page.locator('#design-choice').selectOption(design.id);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('html')).toHaveAttribute('data-design', design.id);
+    await expect(page.locator('#hero-title')).toHaveCSS('font-family', /Silkscreen/);
+    await expect(page.locator('#meet-title')).toHaveCSS('font-family', /Zen Maru Gothic/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test('design gallery compares six live pages and synchronized sections', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.goto('/ja/designs/');
+  await expect(page.locator('.design-candidate')).toHaveCount(6);
+  for (const design of designs) {
+    const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
+    await expect(preview.locator('html')).toHaveAttribute('data-design', design.id);
+    await expect(preview.locator('html')).toHaveAttribute('data-preview-ready', 'true');
+    await expect(preview.locator('.design-bar')).toBeHidden();
+  }
+  await page.screenshot({ path: testInfo.outputPath('gallery-desktop.png'), fullPage: true });
+  await page.locator('#preview-scene').selectOption('meet');
+  for (const design of designs) {
+    const candidate = page.locator(`[data-candidate="${design.id}"]`);
+    await candidate.scrollIntoViewIfNeeded();
+    const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
+    await expect(preview.locator('html')).toHaveAttribute('data-preview-scene', 'meet');
+    expect(await preview.locator('#meet .wide-photo img').evaluate(image => (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    await candidate.screenshot({ path: testInfo.outputPath(`photo-${design.id}.png`) });
+  }
+  await page.locator('.gallery-heading').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath('gallery-photos.png'), fullPage: true });
+  await page.getByRole('button', { name: 'スマホ', exact: true }).click();
+  await expect(page.locator('.design-gallery')).toHaveAttribute('data-view', 'mobile');
+  await page.locator('#preview-scene').selectOption('coats');
+  await page.locator('.theme-toggle').click();
+  for (const design of designs) {
+    const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
+    await expect(preview.locator('html')).toHaveAttribute('data-preview-scene', 'coats');
+    await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await preview.locator('#coats-title').evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight;
+    })).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('gallery-mobile-dark.png'), fullPage: true });
+  await page.setViewportSize({ width: 320, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.reload();
+  await expect(page.locator('.design-gallery')).toHaveAttribute('data-view', 'mobile');
+  await expect(page.locator('#preview-scene')).toHaveValue('coats');
+  await page.locator('#preview-scene').selectOption('downloads');
+  for (const design of designs) {
+    await expect(page.frameLocator(`[data-candidate="${design.id}"] iframe`).locator('html')).toHaveAttribute('data-preview-scene', 'downloads');
+  }
+  await page.locator('#preview-scene').selectOption('coats');
+  await page.locator('[data-candidate="pocket"] .candidate-link').click();
+  await expect(page).toHaveURL(/\/ja\/\?design=pocket#coats$/);
+  await expect(page.locator('html')).toHaveAttribute('data-design', 'pocket');
+  await page.locator('.main-nav a[href*="/ja/releases/"]').click();
+  await expect(page).toHaveURL(/\/ja\/releases\/\?design=pocket$/);
+  await page.locator('.language-switch a[lang="en"]').click();
+  await expect(page).toHaveURL(/\/en\/releases\/\?design=pocket$/);
+  await page.locator('.release-title a').click();
+  await expect(page).toHaveURL(/\/en\/releases\/1-7-0\/\?design=pocket$/);
+  await page.locator('.design-bar a[data-design-exit]').last().click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-design');
+});
 
 test('theme choice persists across reload and language navigation', async ({ page }, testInfo) => {
   await page.emulateMedia({ colorScheme: 'dark' });

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/designs.css';
+import DesignControls from '../components/DesignControls.astro';
+import { designs } from '../config/designs';
 import Icon from '../components/Icon.astro';
 import { absoluteUrl, type Language } from '../config/site';
 import { ui } from '../i18n/ui';
@@ -10,19 +13,20 @@ interface Props {
   description: string;
   path: string;
   alternates?: Partial<Record<Language, string>>;
-  section?: 'home' | 'releases';
+  section?: 'home' | 'releases' | 'designs';
   noindex?: boolean;
+  designGallery?: boolean;
   article?: { published: string; updated?: string };
   socialImage?: { src: string; alt: string };
 }
-const { lang, title, description, path, section = 'home', noindex = false, article } = Astro.props;
+const { lang, title, description, path, section = 'home', noindex = false, designGallery = false, article } = Astro.props;
 const t = ui[lang];
 const alternates = Astro.props.alternates ?? { en: '/en/', ja: '/ja/' };
 const canonical = absoluteUrl(path);
 const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt: t.homeDescription };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-design={designGallery ? 'meadow' : undefined} data-design-gallery={designGallery ? 'true' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,10 +62,18 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
         document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
       } catch {}
     </script>
+    <script is:inline define:vars={{ designIds: designs.map(design => design.id) }}>
+      const designParams = new URLSearchParams(location.search);
+      if (!document.documentElement.dataset.designGallery && designIds.includes(designParams.get('design'))) {
+        document.documentElement.dataset.design = designParams.get('design');
+        if (designParams.get('preview') === '1') document.documentElement.dataset.designPreview = 'true';
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
+    {!designGallery && <DesignControls lang={lang} />}
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={`/${lang}/`} aria-label={`Vanilla Degus — ${t.home}`}>
@@ -98,6 +110,7 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
             <a href={`/${lang}/#downloads`}>{t.download}</a>
             <a href={`/${lang}/releases/`}>{t.releases}</a>
             <a href={`/${lang}/rss.xml`}>RSS <Icon name="rss" size={14} /></a>
+            <a href={`/${lang}/designs/`}>{lang === 'ja' ? 'デザイン比較' : 'Design comparison'}</a>
           </nav>
         </div>
         <div class="footer-bottom">

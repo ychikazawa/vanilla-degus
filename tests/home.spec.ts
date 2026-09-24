@@ -1,4 +1,44 @@
 import { expect, test } from '@playwright/test';
+import { designs } from '../src/config/designs';
+
+for (const lang of ['en', 'ja']) {
+  for (const width of [320, 768, 1440]) {
+    test(`${lang} hybrid designs at ${width}px`, async ({ page }, testInfo) => {
+      test.setTimeout(90_000);
+      const errors: string[] = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+      await page.goto(`/${lang}/?design=meadow`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all([...document.images].map(async image => {
+          image.loading = 'eager';
+          await image.decode();
+        }));
+      });
+      for (const design of designs) {
+        await page.locator('#design-choice').selectOption(design.id);
+        await page.evaluate(() => document.fonts.ready);
+        const clipping = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *, .site-header *, .site-footer *, .design-bar *')]
+          .filter(element => {
+            if (element.closest('svg')) return false;
+            const bounds = element.getBoundingClientRect();
+            return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1 || element.scrollWidth > element.clientWidth + 1);
+          }).map(element => `${element.tagName}.${element.className}`));
+        expect(clipping, design.id).toEqual([]);
+        await expect(page.locator('#hero-title')).toHaveCSS('font-family', /Silkscreen/);
+        await expect(page.locator('#meet-title')).toHaveCSS('font-family', /Zen Maru Gothic/);
+        expect(await page.locator('.hero').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(width < 768 ? 844 : 1000);
+        await page.screenshot({ path: testInfo.outputPath(`${design.id}.png`), fullPage: width === 1440 });
+        await page.locator('.theme-toggle').click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.locator('.theme-toggle').click();
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+}
 
 for (const lang of ['en', 'ja']) {
   for (const width of [320, 390, 768, 1440, 2560]) {
