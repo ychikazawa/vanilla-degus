@@ -26,10 +26,30 @@ jobs:
       - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
+      - name: Prepare deployment token
+        shell: bash
+        env:
+          RAW_DEPLOYMENT_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+
+          raw = os.environ["RAW_DEPLOYMENT_TOKEN"]
+          token = raw.strip()
+          if not token or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in token):
+              print("::error::AZURE_STATIC_WEB_APPS_API_TOKEN is empty or contains whitespace/control characters. Copy the deployment token from Azure Portal into the repository secret as a single line.")
+              sys.exit(1)
+          print("::add-mask::" + token.replace("%", "%25"))
+          if token != raw:
+              print("::warning::Removed surrounding whitespace from AZURE_STATIC_WEB_APPS_API_TOKEN. Update the repository secret with a single-line token.")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"SWA_DEPLOYMENT_TOKEN={token}\n")
+          PY
       - name: Build and deploy site
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ env.SWA_DEPLOYMENT_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: /
@@ -45,9 +65,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Prepare deployment token
+        shell: bash
+        env:
+          RAW_DEPLOYMENT_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+
+          raw = os.environ["RAW_DEPLOYMENT_TOKEN"]
+          token = raw.strip()
+          if not token or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in token):
+              print("::error::AZURE_STATIC_WEB_APPS_API_TOKEN is empty or contains whitespace/control characters. Copy the deployment token from Azure Portal into the repository secret as a single line.")
+              sys.exit(1)
+          print("::add-mask::" + token.replace("%", "%25"))
+          if token != raw:
+              print("::warning::Removed surrounding whitespace from AZURE_STATIC_WEB_APPS_API_TOKEN. Update the repository secret with a single-line token.")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"SWA_DEPLOYMENT_TOKEN={token}\n")
+          PY
       - name: Close pull request preview
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ env.SWA_DEPLOYMENT_TOKEN }}
           action: close
           app_location: dist

@@ -109,10 +109,18 @@ slug: placeholder-release
 1. Azure Portal で適切なサブスクリプションとリソースグループを選び、**Static Web App** を作成します。プランは **Free** を選択し、確認画面で料金・現在の制限を確認してください。
 2. 配布元を「その他 / Other」などの手動デプロイ用にして、既存のワークフローを利用します。Portal で GitHub を接続してワークフローが自動作成された場合は、二重デプロイにならないよう、このリポジトリのワークフローと整理します。
 3. 作成したリソースの実際の既定ホスト名を確認し、`src/config/site.ts` の URL を更新します。
-4. Portal のデプロイトークン管理からトークンを取得し、GitHub リポジトリの **Settings → Secrets and variables → Actions → New repository secret** に `AZURE_STATIC_WEB_APPS_API_TOKEN` として登録します。README・ソース・ログには値を書かないでください。
+4. Portal のデプロイトークン管理からトークンを取得し、GitHub リポジトリの **Settings → Secrets and variables → Actions → New repository secret** に `AZURE_STATIC_WEB_APPS_API_TOKEN` として登録します。引用符・空白・改行を含めず、トークンだけを **1 行** で保存してください。README・ソース・ログには値を書かないでください。
 5. `main` へ変更を反映し、Actions の **Deploy built site** が実行・成功したことと、Portal のデプロイ結果および実際のサイトを確認します。
 
 トークンは対象リソース用のものだけを使用し、漏洩・担当変更時にはローテーションします。再発行したら GitHub のシークレットも更新してください。
+
+### `An unknown exception has occurred` がビルド前に出る場合
+
+2026-09-24 の [失敗ジョブ](https://github.com/ychikazawa/vanilla-degus-website/actions/runs/35984254403/job/107583096319) は、Azure デプロイクライアントが `DeploymentId` を出した直後、Oryx / npm のビルド開始前に終了しています。[前日のデバッグログ](https://github.com/ychikazawa/vanilla-degus-website/actions/runs/35853941612/job/107228990271) では、マスクされたデプロイトークンの後に改行が含まれることも確認できます。まずこの入力不備を解消します。この汎用エラーだけでは Azure 側の内部例外や障害の有無までは断定できません。
+
+アップロードとプレビュー削除の両方で、`Prepare deployment token` が前後の空白・改行を除去し、補正した値もマスクしてから Azure アクションに渡します。空の値や内部に空白・制御文字を含む値は、値そのものを表示せず明示的なエラーで停止します。補正の警告が出た場合は、管理者が上記シークレットを改行なしで保存し直してください。失効・別リソース用のトークンを修復する処理ではありません。
+
+同じエラーが続く場合は、対象リソースのトークンを確認し、[Azure Status](https://azure.status.microsoft/)・Azure Portal の **Service Health**・[GitHub Status](https://www.githubstatus.com/) を確認してください。問い合わせには発生時刻（UTC）、リージョン、`DeploymentId`、Actions の URL を添え、トークンは共有しないでください。
 
 ### ワークフローの挙動
 
