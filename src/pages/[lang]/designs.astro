@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { Monitor, Smartphone, ArrowUpRight, ArrowLeft } from '@lucide/astro';
-import { designs } from '../../config/designs';
+import { designs, studyDesignIds } from '../../config/designs';
 import { languages, type Language } from '../../config/site';
 
 export function getStaticPaths() {
@@ -24,6 +24,10 @@ const scenes = [
       <a class="text-link" href={`/${lang}/`}><ArrowLeft size={18} aria-hidden="true" />{japanese ? '現在のドット版' : 'Original pixel design'}</a>
     </div>
     <div class="gallery-toolbar">
+      <div class="viewport-choice" role="group" aria-label={japanese ? '比較する案' : 'Comparison set'}>
+        <button type="button" data-collection="study" aria-pressed="false">{japanese ? '新3案＋ポケット' : 'New + Pocket'}</button>
+        <button type="button" data-collection="all" aria-pressed="true">{japanese ? `全${designs.length}案` : `All ${designs.length}`}</button>
+      </div>
       <div class="viewport-choice" role="group" aria-label={japanese ? '画面サイズ' : 'Viewport'}>
         <button type="button" data-viewport="desktop" aria-pressed="true"><Monitor size={18} aria-hidden="true" />{japanese ? 'PC' : 'Desktop'}</button>
         <button type="button" data-viewport="mobile" aria-pressed="false"><Smartphone size={18} aria-hidden="true" />{japanese ? 'スマホ' : 'Mobile'}</button>
@@ -35,7 +39,7 @@ const scenes = [
     </div>
     <div class="design-grid">
       {designs.map(design => (
-        <article class="design-candidate" data-candidate={design.id}>
+        <article class="design-candidate" data-candidate={design.id} data-study={studyDesignIds.some(id => id === design.id)}>
           <header class="candidate-heading">
             <h2><span class="candidate-number" style={{ '--candidate-color': design.color }}>{design.number}</span>{design[lang]}</h2>
             <a class="candidate-link" href={`/${lang}/?design=${design.id}`} aria-label={`${design[lang]}: ${japanese ? 'ページを開く' : 'Open page'}`}>
@@ -43,7 +47,7 @@ const scenes = [
             </a>
           </header>
           <div class="preview-window">
-            <iframe src={`/${lang}/?design=${design.id}&preview=1`} title={`${design.number} ${design[lang]}`} tabindex="-1" aria-hidden="true" loading="eager"></iframe>
+            <iframe data-src={`/${lang}/?design=${design.id}&preview=1`} title={`${design.number} ${design[lang]}`} tabindex="-1" aria-hidden="true" loading="eager"></iframe>
           </div>
         </article>
       ))}
@@ -97,25 +101,42 @@ const scenes = [
   const gallery = document.querySelector<HTMLElement>('.design-gallery')!;
   const sceneChoice = document.querySelector<HTMLSelectElement>('#preview-scene')!;
   const viewportButtons = document.querySelectorAll<HTMLButtonElement>('[data-viewport]');
+  const collectionButtons = document.querySelectorAll<HTMLButtonElement>('[data-collection]');
+  const candidates = [...gallery.querySelectorAll<HTMLElement>('.design-candidate')];
   const frames = [...gallery.querySelectorAll('iframe')];
   const params = new URLSearchParams(location.search);
   gallery.dataset.view = params.get('view') === 'mobile' ? 'mobile' : 'desktop';
+  gallery.dataset.collection = params.get('collection') === 'study' ? 'study' : 'all';
   if ([...sceneChoice.options].some(option => option.value === params.get('scene'))) sceneChoice.value = params.get('scene')!;
 
   function notify(frame: HTMLIFrameElement) {
+    if (frame.closest<HTMLElement>('.design-candidate')!.hidden || !frame.hasAttribute('src')) return;
     frame.contentWindow?.postMessage({ type: 'design-preview', scene: sceneChoice.value, theme: document.documentElement.dataset.theme ?? 'light' }, location.origin);
   }
   function sizeFrames() {
     const width = gallery.dataset.view === 'mobile' ? 390 : 1200;
-    frames.forEach(frame => frame.style.setProperty('--preview-scale', String(frame.parentElement!.clientWidth / width)));
+    frames.forEach(frame => {
+      const availableWidth = frame.parentElement!.clientWidth;
+      if (availableWidth) frame.style.setProperty('--preview-scale', String(availableWidth / width));
+    });
   }
   function update() {
     const mobile = gallery.dataset.view === 'mobile';
+    const study = gallery.dataset.collection === 'study';
+    candidates.forEach(candidate => {
+      candidate.hidden = study && candidate.dataset.study !== 'true';
+      const frame = candidate.querySelector('iframe')!;
+      if (!candidate.hidden && !frame.hasAttribute('src')) frame.src = frame.dataset.src!;
+    });
+    collectionButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.collection === gallery.dataset.collection)));
+    gallery.querySelector('.gallery-count')!.textContent = String(candidates.filter(candidate => !candidate.hidden).length).padStart(2, '0');
     viewportButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.viewport === gallery.dataset.view)));
     document.querySelector('output.preview-dimensions')!.textContent = mobile ? '390 × 844' : '1200 × 940';
     const url = new URL(location.href);
     url.searchParams.set('view', gallery.dataset.view!);
     url.searchParams.set('scene', sceneChoice.value);
+    if (study) url.searchParams.set('collection', 'study');
+    else url.searchParams.delete('collection');
     history.replaceState(null, '', url);
     document.querySelectorAll<HTMLAnchorElement>('.language-switch a').forEach(link => {
       const alternate = new URL(link.href);
@@ -133,6 +154,10 @@ const scenes = [
   frames.forEach(frame => frame.addEventListener('load', () => notify(frame)));
   viewportButtons.forEach(button => button.addEventListener('click', () => {
     gallery.dataset.view = button.dataset.viewport;
+    update();
+  }));
+  collectionButtons.forEach(button => button.addEventListener('click', () => {
+    gallery.dataset.collection = button.dataset.collection;
     update();
   }));
   sceneChoice.addEventListener('change', update);

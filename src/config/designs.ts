@@ -7,4 +7,9 @@ export const designs = [
   { id: 'picnic', number: '06', en: 'Picnic', ja: 'ピクニック', color: '#667b43' },
   { id: 'rounded', number: '07', en: 'Round', ja: 'まるもじ', color: '#66846b' },
   { id: 'pixel', number: '08', en: 'Pixel', ja: 'ドット', color: '#526348' },
+  { id: 'signature', number: '09', en: 'Signature', ja: 'しるし', color: '#42695d' },
+  { id: 'tactile', number: '10', en: 'Tactile', ja: 'てざわり', color: '#567548' },
+  { id: 'fieldnotes', number: '11', en: 'Field Notes', ja: 'ずかん', color: '#476d7a' },
 ] as const;
+
+export const studyDesignIds = ['pocket', 'signature', 'tactile', 'fieldnotes'] as const;
