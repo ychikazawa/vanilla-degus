@@ -10,7 +10,7 @@ const { lang } = Astro.props as { lang: Language };
       {designs.map(design => <option value={design.id}>{design.number} {design[lang]}</option>)}
     </select>
   </label>
-  <a href={`/${lang}/designs/`} data-design-exit><PanelsTopLeft size={18} aria-hidden="true" />{lang === 'ja' ? '6案を比較' : 'Compare all six'}</a>
+  <a href={`/${lang}/designs/`} data-design-exit><PanelsTopLeft size={18} aria-hidden="true" />{lang === 'ja' ? `${designs.length}案を比較` : `Compare all ${designs.length}`}</a>
   <a href="?" data-design-exit title={lang === 'ja' ? '現在のドット版' : 'Original pixel design'} aria-label={lang === 'ja' ? '現在のドット版' : 'Original pixel design'}><X size={18} aria-hidden="true" /></a>
 </aside>
 <script>

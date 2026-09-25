@@ -20,7 +20,7 @@ const scenes = [
 <Layout lang={lang} title={`${title} | Vanilla Degus`} description={title} path={`/${lang}/designs/`} alternates={{ en: '/en/designs/', ja: '/ja/designs/' }} section="designs" noindex designGallery>
   <div class="design-gallery" data-view="desktop">
     <div class="gallery-heading">
-      <div><p class="gallery-kicker">VANILLA DEGUS / DESIGN STUDIES</p><h1>{title}<span class="gallery-count">06</span></h1></div>
+      <div><p class="gallery-kicker">VANILLA DEGUS / DESIGN STUDIES</p><h1>{title}<span class="gallery-count">{String(designs.length).padStart(2, '0')}</span></h1></div>
       <a class="text-link" href={`/${lang}/`}><ArrowLeft size={18} aria-hidden="true" />{japanese ? '現在のドット版' : 'Original pixel design'}</a>
     </div>
     <div class="gallery-toolbar">

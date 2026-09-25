@@ -4,23 +4,26 @@ import { designs } from '../src/config/designs';
 test('design variants retain rounded text and the pixel title', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/ja/?design=meadow');
+  await expect(page.locator('.design-bar a[data-design-exit]').first()).toContainText('8案を比較');
   for (const design of designs) {
     await page.locator('#design-choice').selectOption(design.id);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('html')).toHaveAttribute('data-design', design.id);
-    await expect(page.locator('#hero-title')).toHaveCSS('font-family', /Silkscreen/);
-    await expect(page.locator('#meet-title')).toHaveCSS('font-family', /Zen Maru Gothic/);
+    await expect(page.locator('#hero-title')).toHaveCSS('font-family', design.id === 'rounded' ? /Zen Maru Gothic/ : /Silkscreen/);
+    await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
-test('design gallery compares six live pages and synchronized sections', async ({ page }, testInfo) => {
+test('design gallery compares eight live pages and synchronized sections', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   await page.goto('/ja/designs/');
-  await expect(page.locator('.design-candidate')).toHaveCount(6);
+  await expect(page.locator('.design-candidate')).toHaveCount(8);
   for (const design of designs) {
     const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
     await expect(preview.locator('html')).toHaveAttribute('data-design', design.id);
+    await expect(preview.locator('#hero-title')).toHaveCSS('font-family', design.id === 'rounded' ? /Zen Maru Gothic/ : /Silkscreen/);
+    await expect(preview.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
     await expect(preview.locator('html')).toHaveAttribute('data-preview-ready', 'true');
     await expect(preview.locator('.design-bar')).toBeHidden();
   }

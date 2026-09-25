@@ -26,8 +26,8 @@ for (const lang of ['en', 'ja']) {
             return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1 || element.scrollWidth > element.clientWidth + 1);
           }).map(element => `${element.tagName}.${element.className}`));
         expect(clipping, design.id).toEqual([]);
-        await expect(page.locator('#hero-title')).toHaveCSS('font-family', /Silkscreen/);
-        await expect(page.locator('#meet-title')).toHaveCSS('font-family', /Zen Maru Gothic/);
+        await expect(page.locator('#hero-title')).toHaveCSS('font-family', design.id === 'rounded' ? /Zen Maru Gothic/ : /Silkscreen/);
+        await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
         expect(await page.locator('.hero').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(width < 768 ? 844 : 1000);
         await page.screenshot({ path: testInfo.outputPath(`${design.id}.png`), fullPage: width === 1440 });
         await page.locator('.theme-toggle').click();
