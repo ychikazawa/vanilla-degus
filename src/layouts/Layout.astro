@@ -1,9 +1,5 @@
 ---
 import '../styles/global.css';
-import '../styles/designs.css';
-import DesignControls from '../components/DesignControls.astro';
-import { designs } from '../config/designs';
-import Icon from '../components/Icon.astro';
 import { absoluteUrl, type Language } from '../config/site';
 import { ui } from '../i18n/ui';
 
@@ -13,24 +9,26 @@ interface Props {
   description: string;
   path: string;
   alternates?: Partial<Record<Language, string>>;
-  section?: 'home' | 'releases' | 'designs';
+  section?: 'home' | 'releases';
   noindex?: boolean;
-  designGallery?: boolean;
   article?: { published: string; updated?: string };
-  socialImage?: { src: string; alt: string };
 }
-const { lang, title, description, path, section = 'home', noindex = false, designGallery = false, article } = Astro.props;
+const { lang, title, description, path, section = 'home', noindex = false, article } = Astro.props;
 const t = ui[lang];
 const alternates = Astro.props.alternates ?? { en: '/en/', ja: '/ja/' };
 const canonical = absoluteUrl(path);
-const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt: t.homeDescription };
+const dots = [
+  ['top', 'Home', 'トップ'], ['meet', 'Meet', '出会い'], ['coats', 'Coats', '毛色'],
+  ['babies', 'Babies', '赤ちゃん'], ['dance', 'Dance', 'ダンス'], ['treats', 'Treats', 'おやつ'],
+  ['grace', "Degu's Grace", 'デグーの好意'], ['update', "What's new", '新着'], ['download', 'Download', 'ダウンロード'],
+] as const;
 ---
 <!doctype html>
-<html lang={lang} data-design={designGallery ? 'meadow' : undefined} data-design-gallery={designGallery ? 'true' : undefined}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -43,96 +41,45 @@ const socialImage = Astro.props.socialImage ?? { src: '/vanilla-degus.png', alt:
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
-    {Object.keys(alternates).filter((locale) => locale !== lang).map((locale) => <meta property="og:locale:alternate" content={locale === 'ja' ? 'ja_JP' : 'en_US'} />)}
-    <meta property="og:image" content={absoluteUrl(socialImage.src)} />
-    <meta property="og:image:alt" content={socialImage.alt} />
+    <meta property="og:image" content={absoluteUrl('/social.png')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteUrl(socialImage.src)} />
-    <meta name="twitter:image:alt" content={socialImage.alt} />
+    <meta name="twitter:image" content={absoluteUrl('/social.png')} />
     {article && <meta property="article:published_time" content={article.published} />}
     {article?.updated && <meta property="article:modified_time" content={article.updated} />}
-    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title={`Vanilla Degus — ${t.releases}`} href={`/${lang}/rss.xml`} />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
-      } catch {}
-    </script>
-    <script is:inline define:vars={{ designIds: designs.map(design => design.id) }}>
-      const designParams = new URLSearchParams(location.search);
-      if (!document.documentElement.dataset.designGallery && designIds.includes(designParams.get('design'))) {
-        document.documentElement.dataset.design = designParams.get('design');
-        if (designParams.get('preview') === '1') document.documentElement.dataset.designPreview = 'true';
-      }
-    </script>
-    <slot name="head" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">{t.skip}</a>
-    {!designGallery && <DesignControls lang={lang} />}
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href={`/${lang}/`} aria-label={`Vanilla Degus — ${t.home}`}>
-          <img src="/favicon.png" width="18" height="18" alt="" />
-          <span>Vanilla <span class="brand-light">Degus</span><small>Minecraft mod</small></span>
-        </a>
-        <nav class="main-nav" aria-label={t.navigation}>
-          <a href={`/${lang}/`} aria-current={section === 'home' ? 'page' : undefined}>{t.home}</a>
-          <a href={`/${lang}/releases/`} aria-current={section === 'releases' ? 'page' : undefined}>{t.releases}</a>
-          <a href={`/${lang}/#downloads`}>{t.download}</a>
-        </nav>
-        <div class="header-controls">
-          <nav class="language-switch" aria-label={t.language}>
-            {(['en', 'ja'] as const).map((locale) => (
-              <a href={alternates[locale] ?? `/${locale}/releases/`} lang={locale} hreflang={locale} aria-current={locale === lang ? 'true' : undefined} title={!alternates[locale] ? ui[locale].untranslated : undefined}>{locale === 'en' ? 'EN' : '日本語'}</a>
-            ))}
-          </nav>
-          <button class="theme-toggle" type="button" aria-label={t.theme} title={t.theme} aria-pressed="false" hidden>
-            <span class="theme-sun"><Icon name="sun" /></span>
-            <span class="theme-moon"><Icon name="moon" /></span>
-          </button>
-        </div>
+  <body class={section === 'releases' ? 'show-releases' : undefined}>
+    <div class="controls">
+      <a href={`/${lang}/releases/`} id="rel-link">{t.releases}</a>
+      <div class="lang" role="group" aria-label="Language">
+        <a href={alternates.en ?? '/en/releases/'} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        <a href={alternates.ja ?? '/ja/releases/'} aria-current={lang === 'ja' ? 'true' : undefined}>日本語</a>
       </div>
-    </header>
-    <main id="main" tabindex="-1"><slot /></main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <div>
-            <a class="brand" href={`/${lang}/`}><img src="/favicon.png" width="18" height="18" alt="" /><span>Vanilla <span class="brand-light">Degus</span></span></a>
-            <p>{t.footerLine}</p>
-          </div>
-          <nav aria-label={lang === 'ja' ? 'フッター' : 'Footer'}>
-            <a href={`/${lang}/#downloads`}>{t.download}</a>
-            <a href={`/${lang}/releases/`}>{t.releases}</a>
-            <a href={`/${lang}/rss.xml`}>RSS <Icon name="rss" size={14} /></a>
-            <a href={`/${lang}/designs/`}>{lang === 'ja' ? 'デザイン比較' : 'Design comparison'}</a>
-          </nav>
-        </div>
-        <div class="footer-bottom">
-          <p>{t.disclaimer}</p>
-        </div>
+    </div>
+    {section === 'home' && (
+      <nav class="dots" aria-label="Sections">
+        {dots.map(([target, en, ja], i) => (
+          <button type="button" data-target={target} class={i === 0 ? 'active' : undefined}><span>{lang === 'ja' ? ja : en}</span></button>
+        ))}
+      </nav>
+    )}
+    <slot />
+    <footer>
+      <div class="inner">
+        <nav>
+          <a href={`/${lang}/releases/`} class="rel-link">{t.releases}</a>
+          <a class="foot-cf" href="https://www.curseforge.com/minecraft/mc-mods/vanilla-degus" target="_blank" rel="noopener">CurseForge</a>
+          <a class="foot-mr" href="https://modrinth.com/mod/vanilla-degus" target="_blank" rel="noopener">Modrinth</a>
+          <a href="https://www.paypal.com/ncp/payment/CSQH3YELX7SBG" target="_blank" rel="noopener">{t.paypal}</a>
+        </nav>
+        <p class="legal">{t.legal}</p>
       </div>
     </footer>
-    <script>
-      const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-      function update(dark: boolean) {
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        button?.setAttribute('aria-pressed', String(dark));
-      }
-      update(document.documentElement.dataset.theme === 'dark');
-      if (button) {
-        button.hidden = false;
-        button.addEventListener('click', () => {
-          const dark = document.documentElement.dataset.theme !== 'dark';
-          update(dark);
-          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
-        });
-      }
-    </script>
   </body>
 </html>

@@ -1,60 +1,62 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
-import Icon from '../../../components/Icon.astro';
-import { absoluteUrl, type Language } from '../../../config/site';
-import { ui } from '../../../i18n/ui';
+import LoaderTags from '../../../components/LoaderTags.astro';
+import DownloadMatrix from '../../../components/DownloadMatrix.astro';
+import type { Language } from '../../../config/site';
 import { publishedReleases, releasePath, formatDate, type Release } from '../../../lib/releases';
 
 export async function getStaticPaths() {
-  const releases = await publishedReleases();
-  return releases.map((release) => ({
-    params: { lang: release.data.lang, slug: release.data.slug },
-    props: {
-      release,
-      alternates: Object.fromEntries(releases
-        .filter((other) => other.data.translationKey === release.data.translationKey)
-        .map((other) => [other.data.lang, releasePath(other)])),
-    },
-  }));
+  const all = await publishedReleases();
+  return all.map((release) => {
+    const sameLang = all.filter((r) => r.data.lang === release.data.lang);
+    const idx = sameLang.findIndex((r) => r.id === release.id);
+    const alternates = Object.fromEntries(
+      all.filter((r) => r.data.translationKey === release.data.translationKey)
+        .map((r) => [r.data.lang, releasePath(r)]),
+    );
+    return {
+      params: { lang: release.data.lang, slug: release.data.slug },
+      props: { release, newer: sameLang[idx - 1], older: sameLang[idx + 1], alternates },
+    };
+  });
 }
-interface Props { release: Release; alternates: Partial<Record<Language, string>> }
-const { release, alternates } = Astro.props;
-const { data } = release;
-const lang = data.lang;
-const t = ui[lang];
+interface Props { release: Release; newer?: Release; older?: Release; alternates: Partial<Record<Language, string>> }
+const { release, newer, older, alternates } = Astro.props;
+const lang = release.data.lang;
 const { Content } = await render(release);
-const path = releasePath(release);
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: data.title,
-  description: data.description,
-  datePublished: data.publishedAt.toISOString(),
-  dateModified: (data.updatedAt ?? data.publishedAt).toISOString(),
-  inLanguage: lang,
-  url: absoluteUrl(path),
-  mainEntityOfPage: absoluteUrl(path),
-  image: absoluteUrl(data.cover?.src ?? '/vanilla-degus.png'),
-  author: { '@type': 'Organization', name: 'Vanilla Degus', url: absoluteUrl(`/${lang}/`) },
-  about: { '@type': 'SoftwareApplication', name: 'Vanilla Degus', softwareVersion: data.version, applicationCategory: 'GameApplication' },
-};
+const major = ['2.0.0', '1.5.0'].includes(release.data.version);
+const isNew = release.data.version === '2.0.1';
 ---
-<Layout lang={lang} title={`v${data.version}: ${data.title} | Vanilla Degus`} description={data.description} path={path} alternates={alternates} section="releases" socialImage={data.cover} article={{ published: data.publishedAt.toISOString(), updated: data.updatedAt?.toISOString() }}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
-  <article class="container article-page">
-    <a class="text-link back-link" href={`/${lang}/releases/`}><span aria-hidden="true">←</span>{t.back}</a>
-    <header class="page-heading"><p class="eyebrow"><span class="release-version">UPDATE {data.version}</span><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></p><h1>{data.title}</h1><p>{data.description}</p></header>
-    {data.cover && <figure class="article-cover"><img src={data.cover.src} width="1200" height="570" alt={data.cover.alt} fetchpriority="high" /></figure>}
-    <div class="prose"><Content /></div>
-    <dl class="release-details">
-      <div><dt>{t.published}</dt><dd><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></dd></div>
-      {data.updatedAt && <div><dt>{t.updated}</dt><dd><time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt, lang)}</time></dd></div>}
-      <div><dt>{t.modVersion}</dt><dd>{data.version}</dd></div>
-      <div><dt>{t.minecraft}</dt><dd>{data.minecraftVersions.join(' / ')}</dd></div>
-      <div><dt>{t.loaders}</dt><dd>{data.loaders.join(' / ')}</dd></div>
-      <div><dt>{t.breaking}</dt><dd>{data.breaking ? t.breakingYes : t.breakingNo}</dd></div>
-    </dl>
-    <aside class="article-download"><h2>{t.download}</h2><p>{t.compatibilityText}</p><a class="button button-primary" href={`/${lang}/#downloads`}>{t.official}<Icon name="arrow" size={18} /></a></aside>
-  </article>
+<Layout lang={lang} title={`v${release.data.version} ${release.data.title} | Vanilla Degus`} description={release.data.description} path={releasePath(release)} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
+  <section id="releases" aria-label={lang === 'ja' ? 'リリース' : 'Releases'}>
+    <div class="rel-wrap">
+      <a class="back" href={`/${lang}/releases/`}>{lang === 'ja' ? '← リリース一覧へ' : '← All releases'}</a>
+      <article class="rel">
+        <div class="ver">
+          <b>v{release.data.version}</b>
+          {isNew && <span class="tag-new">NEW</span>}
+          {major && <span class="tag-major">{lang === 'ja' ? '大型更新' : 'Major update'}</span>}
+        </div>
+        <h2>{release.data.title}</h2>
+        <div class="meta">
+          <span>{formatDate(release.data.publishedAt, lang)}</span>
+          <span>Minecraft {release.data.minecraftVersions.join(', ')}</span>
+          <LoaderTags loaders={release.data.loaders} />
+        </div>
+        <Content />
+        {release.data.cover && <figure><img src={release.data.cover.src} alt={release.data.cover.alt} loading="lazy" /></figure>}
+        {release.data.version === '2.0.1' && (
+          <div class="actions">
+            <a class="crosslink" href={`/${lang}/releases/2-0-0/`}>{lang === 'ja' ? 'v2.0.0の新行動についてはこちら →' : 'About the new behaviors in v2.0.0 →'}</a>
+          </div>
+        )}
+        <DownloadMatrix version={release.data.version} lang={lang} />
+      </article>
+      <nav class="rel-nav" aria-label={lang === 'ja' ? '前後のバージョン' : 'Other versions'}>
+        {newer ? <a href={releasePath(newer)}>← v{newer.data.version}</a> : <span class="spacer"></span>}
+        {older && <a href={releasePath(older)}>v{older.data.version} →</a>}
+      </nav>
+    </div>
+  </section>
 </Layout>

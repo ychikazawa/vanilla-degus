@@ -5,9 +5,7 @@ Astro で生成する英語・日本語の静的サイトです。配布ファ�
 - CurseForge: https://www.curseforge.com/minecraft/mc-mods/vanilla-degus
 - Modrinth: https://modrinth.com/mod/vanilla-degus/versions
 
-Home は `draft.md` の MOD 説明を元にした英日フィールドガイドです。v1.7.0（2026年7月6日公開、Minecraft 26.1 / 26.2、Fabric / Forge / NeoForge、破壊的変更なし）の英日記事を掲載しています。未確認のバージョン、対応環境、機能、実績を実際の情報として掲載しないでください。
-
-本文翻訳は `src/i18n/home.ts`、共通 UI は `src/i18n/ui.ts` で管理します。画像は `public/` の実ゲーム画像を使用し、GIF は静止プレビューから手動再生・停止できます。DM Sans / DM Serif Display は npm パッケージからローカル配信し、アイコンは `@lucide/astro` を使用します。テーマの初期値はライトで、利用者の選択を保存します。
+全23バージョン（v1.0.0〜v2.0.1）のリリース記事と、Minecraftバージョン×Loaderのダウンロード表を掲載しています。デザインは Muse Space プレビューで詰めたものを正本として移植しています（[docs/design-workflow.md](docs/design-workflow.md)）。未確認のバージョン、対応環境、機能、実績を実際の情報として掲載しないでください。
 
 ## ローカル開発
 
@@ -26,11 +24,7 @@ npm run build
 npm run preview
 ```
 
-`check` は Astro / TypeScript の検査、`build` は `dist/` への静的生成、`preview` は生成結果の確認です。依存関係の変更時には `package-lock.json` も更新してください。
-
-ブラウザー検証は、初回に `npx playwright install chromium` を実行してから `npm test` で実行できます。ビルド後にポート 4322 のプレビューを起動し、英日 Home の 320 / 390 / 768 / 1440 / 2560px 表示、画像、GIF の再生・停止、テーマ保存、言語切り替え、JavaScript 無効時の移動、リリース記事、RSS・サイトマップを検査します。スクリーンショットは `test-results/` に出力します。Astro 7 のエージェント自動バックグラウンド化を避けるため、テストのプレビューは `--ignore-lock` で起動し、Playwright が終了させます。実行前にポート 4322 を空けてください。
-
-Azure のリダイレクト・レスポンスヘッダー・404 設定は Astro の開発／プレビューサーバーでは再現されないため、デプロイ後にも確認します。
+`check` は Astro / TypeScript の検査、`build` は `dist/` への静的生成、`preview` は生成結果の確認です。依存関係の変更時には `package-lock.json` も更新してください。独立した `npm test` スクリプトはありません。Azure のリダイレクト・レスポンスヘッダー・404 設定は Astro の開発／プレビューサーバーでは再現されないため、デプロイ後にも確認します。
 
 ## 構成とサイト URL
 
@@ -59,7 +53,6 @@ dist/                               ビルド成果物（編集しない）
 | --- | --- | --- |
 | `title` | 文字列、必須 | 記事タイトル |
 | `description` | 文字列、必須 | 概要・メタ情報 |
-| `cover` | `{ src, alt }`、省略可 | ローカル画像パスと翻訳済み代替テキスト。一覧・詳細・OG 画像に使用 |
 | `publishedAt` | 日時、必須 | 公開日時 |
 | `updatedAt` | 日時、省略可 | 実際の更新日時 |
 | `version` | 文字列、必須 | 確認済みのリリース番号（数値扱いにしない） |
@@ -100,7 +93,7 @@ slug: placeholder-release
 4. 実情報への置換・本文・翻訳・配布先を確認し、公開するファイルだけ `draft: false` にします。公開日時だけでは下書きは公開されません。`draft: false` は公開の指示であり、未来日時による予約公開としては運用しないでください。
 5. `npm run check && npm run build` を実行し、公開結果を確認してからレビューします。
 
-公開済み記事は `publishedAt` の新しい順に並び、言語別 RSS にも同じ公開条件が適用されます。下書きは詳細ページ・一覧・RSS・サイトマップ・翻訳リンクに出してはいけません。下書きもスキーマ検証の対象なので、ファイルにする際はテンプレートの無効な値を先に修正してください。記事がない言語では空の一覧／フィードを表示します。
+公開済み記事は `publishedAt` の新しい順に並び、言語別 RSS にも同じ公開条件が適用されます。下書きは詳細ページ・一覧・RSS・サイトマップ・翻訳リンクに出してはいけません。下書きもスキーマ検証の対象なので、ファイルにする際はテンプレートの無効な値を先に修正してください。初期の空の一覧／フィードは意図した状態です。
 
 ## Azure Static Web Apps の準備（管理者が手動で実施）
 

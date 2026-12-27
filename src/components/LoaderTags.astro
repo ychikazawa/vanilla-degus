@@ -1,0 +1,6 @@
+---
+interface Props { loaders: readonly string[] }
+const { loaders } = Astro.props;
+const dots: Record<string, string> = { Fabric: '#55833c', Forge: '#7c4a24', NeoForge: '#c06a3b' };
+---
+<span class="loader-tags">{loaders.map((l) => <span class="loader-tag"><i style={`background:${dots[l]}`}></i>{l}</span>)}</span>
