@@ -28,6 +28,6 @@ export function releasePath(release: Release) {
 
 export function formatDate(date: Date, lang: Language) {
   return new Intl.DateTimeFormat(lang === 'ja' ? 'ja-JP' : 'en-GB', {
-    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+    year: 'numeric', month: lang === 'ja' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC',
   }).format(date);
 }

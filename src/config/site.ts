@@ -3,7 +3,7 @@ export const siteConfig = {
   url: 'https://lemon-dune-0e5642d00.4.azurestaticapps.net',
   downloads: {
     curseforge: 'https://www.curseforge.com/minecraft/mc-mods/vanilla-degus',
-    modrinth: 'https://modrinth.com/mod/vanilla-degus/versions',
+    modrinth: 'https://modrinth.com/mod/vanilla-degus',
   },
 } as const;
 
