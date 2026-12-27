@@ -324,3 +324,22 @@ html[lang='ja'] .page-heading h1 { font-size: 32px; line-height: 1.5; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Release download matrix */
+.download-matrix { max-width: 760px; margin: 48px auto 0; }
+.download-matrix h2 { font-size: 30px; }
+.download-matrix > p { color: var(--muted); font-size: 16px; margin-block: 15px 22px; }
+.download-matrix-scroll { overflow-x: auto; }
+.download-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.download-table th, .download-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; white-space: nowrap; }
+.download-table thead th { background: var(--surface); }
+.download-table .dl-minecraft { position: sticky; left: 0; background: var(--background); z-index: 1; }
+.download-table thead .dl-minecraft { background: var(--surface); z-index: 2; }
+.dl-links { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.dl-link { display: inline-block; padding: 2px 12px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 13px; line-height: 1.8; }
+.dl-link-cf { background: #ad5226; }
+.dl-link-mr { background: #4e7d36; }
+.dl-link:hover { filter: brightness(1.1); }
+@media (max-width: 700px) {
+  .download-table { width: auto; min-width: 0; max-width: 100%; }
+  .download-matrix-scroll { width: fit-content; max-width: 100%; }
+}

@@ -48,7 +48,7 @@ const { lang } = Astro.props as { lang: Language };
       root.dataset.theme = theme;
       delete root.dataset.previewReady;
       await document.fonts.ready;
-      const section = document.querySelector(scene === 'hero' ? '.hero' : `#${scene}`);
+      const section = document.querySelector(root.dataset.design === 'postcard' ? (scene === 'hero' ? '.pc-hero' : `#pc-${scene}`) : (scene === 'hero' ? '.hero' : `#${scene}`));
       await Promise.all([...section?.querySelectorAll('img') ?? []].map(async image => {
         image.loading = 'eager';
         await image.decode().catch(() => undefined);

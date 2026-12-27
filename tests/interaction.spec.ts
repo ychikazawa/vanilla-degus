@@ -69,8 +69,8 @@ for (const policy of [
     }
     await page.locator('.main-nav a[href*="/ja/releases/"]').click();
     await expect(page).toHaveURL(new RegExp(`/ja/releases/\\?design=${policy.id}$`));
-    await page.locator('.release-title a').click();
-    await expect(page).toHaveURL(new RegExp(`/ja/releases/1-7-0/\\?design=${policy.id}$`));
+    await page.locator('.release-title a').first().click();
+    await expect(page).toHaveURL(new RegExp(`/ja/releases/2-0-1/\\?design=${policy.id}$`));
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('.release-version')).toHaveCSS('font-family', policy.id === 'fieldnotes' ? /Silkscreen/ : /DM Sans/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -116,8 +116,10 @@ test('design variants retain their typography roles', async ({ page }) => {
     await page.locator('#design-choice').selectOption(design.id);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('html')).toHaveAttribute('data-design', design.id);
-    await expect(page.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
-    await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
+    if (design.id !== 'postcard') {
+      await expect(page.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
+      await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
@@ -129,8 +131,8 @@ test('design gallery compares all live pages and synchronized sections', async (
   for (const design of designs) {
     const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
     await expect(preview.locator('html')).toHaveAttribute('data-design', design.id);
-    await expect(preview.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
-    await expect(preview.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
+    if (design.id !== 'postcard') await expect(preview.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
+    if (design.id !== 'postcard') await expect(preview.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
     await expect(preview.locator('html')).toHaveAttribute('data-preview-ready', 'true');
     await expect(preview.locator('.design-bar')).toBeHidden();
   }
@@ -141,7 +143,7 @@ test('design gallery compares all live pages and synchronized sections', async (
     await candidate.scrollIntoViewIfNeeded();
     const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
     await expect(preview.locator('html')).toHaveAttribute('data-preview-scene', 'meet');
-    expect(await preview.locator('#meet .wide-photo img').evaluate(image => (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    expect(await preview.locator(design.id === 'postcard' ? '#pc-meet img' : '#meet .wide-photo img').first().evaluate(image => (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
     await candidate.screenshot({ path: testInfo.outputPath(`photo-${design.id}.png`) });
   }
   await page.locator('.gallery-heading').scrollIntoViewIfNeeded();
@@ -154,7 +156,7 @@ test('design gallery compares all live pages and synchronized sections', async (
     const preview = page.frameLocator(`[data-candidate="${design.id}"] iframe`);
     await expect(preview.locator('html')).toHaveAttribute('data-preview-scene', 'coats');
     await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark');
-    expect(await preview.locator('#coats-title').evaluate(element => {
+    expect(await preview.locator(design.id === 'postcard' ? '#pc-coats h2' : '#coats-title').evaluate(element => {
       const bounds = element.getBoundingClientRect();
       return bounds.top >= 0 && bounds.bottom <= innerHeight;
     })).toBe(true);
@@ -179,8 +181,8 @@ test('design gallery compares all live pages and synchronized sections', async (
   await expect(page).toHaveURL(/\/ja\/releases\/\?design=pocket$/);
   await page.locator('.language-switch a[lang="en"]').click();
   await expect(page).toHaveURL(/\/en\/releases\/\?design=pocket$/);
-  await page.locator('.release-title a').click();
-  await expect(page).toHaveURL(/\/en\/releases\/1-7-0\/\?design=pocket$/);
+  await page.locator('.release-title a').first().click();
+  await expect(page).toHaveURL(/\/en\/releases\/2-0-1\/\?design=pocket$/);
   await page.locator('.design-bar a[data-design-exit]').last().click();
   await expect(page.locator('html')).not.toHaveAttribute('data-design');
 });
@@ -217,9 +219,9 @@ test('animations load only on request and can be stopped', async ({ page }) => {
   page.on('request', (request) => { if (request.url().endsWith('.gif')) gifs.push(request.url()); });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/');
-  await page.locator('[data-motion]').first().scrollIntoViewIfNeeded();
+  await page.locator('.default-home [data-motion]').first().scrollIntoViewIfNeeded();
   expect(gifs).toEqual([]);
-  for (const figure of await page.locator('[data-motion]').all()) {
+  for (const figure of await page.locator('.default-home [data-motion]').all()) {
     const button = figure.locator('button');
     const image = figure.locator('img');
     const poster = await image.getAttribute('src');
@@ -242,8 +244,8 @@ test('navigation works without JavaScript', async ({ browser, baseURL }) => {
   await page.goto('/ja/');
   await expect(page.locator('.theme-toggle')).toBeHidden();
   await page.locator('.main-nav a[href="/ja/releases/"]').click();
-  await page.locator('.release-title a').click();
-  await expect(page).toHaveURL('/ja/releases/1-7-0/');
-  await expect(page.locator('.prose')).toContainText('金のタンポポ');
+  await page.locator('.release-title a').first().click();
+  await expect(page).toHaveURL('/ja/releases/2-0-1/');
+  await expect(page.locator('.download-table')).toBeVisible();
   await context.close();
 });

@@ -1,0 +1,980 @@
+{
+ "2.0.1": {
+  "Fabric": {
+   "26.4": {
+    "mcLabel": "26.4–26.4.1",
+    "mcVersions": [
+     "26.4",
+     "26.4.1"
+    ],
+    "curseforge": "10568660",
+    "modrinth": "1YI7rbmC"
+   },
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "10305247",
+    "modrinth": "gyXqDIdc"
+   }
+  },
+  "Forge": {
+   "26.4": {
+    "mcLabel": "26.4–26.4.1",
+    "mcVersions": [
+     "26.4",
+     "26.4.1"
+    ],
+    "curseforge": "10570143",
+    "modrinth": "rsEZSkjm"
+   },
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "10323149",
+    "modrinth": "qrWovqXY"
+   }
+  },
+  "NeoForge": {
+   "26.4": {
+    "mcLabel": "26.4–26.4.1",
+    "mcVersions": [
+     "26.4",
+     "26.4.1"
+    ],
+    "curseforge": "10592513",
+    "modrinth": "RVAzrxXi"
+   },
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "10383449",
+    "modrinth": "A3BErKJK"
+   }
+  }
+ },
+ "2.0.0": {
+  "Fabric": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8979401",
+    "modrinth": "XZo3pEUu"
+   }
+  },
+  "Forge": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8979391",
+    "modrinth": "A9aWQJh3"
+   }
+  },
+  "NeoForge": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8979411",
+    "modrinth": "7M3bL49X"
+   }
+  }
+ },
+ "1.7.0": {
+  "Fabric": {
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "8904689",
+    "modrinth": "yEWm5RMl"
+   },
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8375693",
+    "modrinth": "x65AjtzD"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.2",
+    "mcVersions": [
+     "26.1",
+     "26.1.1",
+     "26.1.2"
+    ],
+    "curseforge": "8375318",
+    "modrinth": "cAwX2S2b"
+   }
+  },
+  "Forge": {
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "8964350",
+    "modrinth": "r1a2On9n"
+   },
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8375744",
+    "modrinth": "tuMxSyvz"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.2",
+    "mcVersions": [
+     "26.1",
+     "26.1.1",
+     "26.1.2"
+    ],
+    "curseforge": "8375434",
+    "modrinth": "pceQczfR"
+   }
+  },
+  "NeoForge": {
+   "26.3": {
+    "mcLabel": "26.3",
+    "mcVersions": [
+     "26.3"
+    ],
+    "curseforge": "8913204",
+    "modrinth": "ZRNJlQMb"
+   },
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8375932",
+    "modrinth": "mcJiOkO7"
+   },
+   "26.1.2": {
+    "mcLabel": "26.1.2",
+    "mcVersions": [
+     "26.1.2"
+    ],
+    "curseforge": "8375847",
+    "modrinth": "s6m7DJ5G"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.1",
+    "mcVersions": [
+     "26.1",
+     "26.1.1"
+    ],
+    "curseforge": "8375498",
+    "modrinth": "bYRt3VZp"
+   }
+  }
+ },
+ "1.6.2": {
+  "Fabric": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8287577",
+    "modrinth": "TEC3G1k6"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.2",
+    "mcVersions": [
+     "26.1",
+     "26.1.1",
+     "26.1.2"
+    ],
+    "curseforge": "7862525",
+    "modrinth": "kQ7liLxY"
+   },
+   "1.20": {
+    "mcLabel": "1.20–1.20.2",
+    "mcVersions": [
+     "1.20",
+     "1.20.1",
+     "1.20.2"
+    ],
+    "curseforge": "7900704",
+    "modrinth": "80V6DyV7"
+   }
+  },
+  "Forge": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8287729",
+    "modrinth": "6cZC6NwV"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.2",
+    "mcVersions": [
+     "26.1",
+     "26.1.1",
+     "26.1.2"
+    ],
+    "curseforge": "7866667",
+    "modrinth": "ZUBSJhSc"
+   },
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7862249",
+    "modrinth": "wkw5mskA"
+   },
+   "1.20": {
+    "mcLabel": "1.20–1.20.2",
+    "mcVersions": [
+     "1.20",
+     "1.20.1",
+     "1.20.2"
+    ],
+    "curseforge": "7903390",
+    "modrinth": "qIQ7PCh3"
+   }
+  },
+  "NeoForge": {
+   "26.2": {
+    "mcLabel": "26.2",
+    "mcVersions": [
+     "26.2"
+    ],
+    "curseforge": "8287818",
+    "modrinth": "esXIhvxV"
+   },
+   "26.1.2": {
+    "mcLabel": "26.1.2",
+    "mcVersions": [
+     "26.1.2"
+    ],
+    "curseforge": "8287656",
+    "modrinth": "GJXC2dQ8"
+   },
+   "26.1": {
+    "mcLabel": "26.1–26.1.1",
+    "mcVersions": [
+     "26.1",
+     "26.1.1"
+    ],
+    "curseforge": "7862400",
+    "modrinth": "JayhRhMA"
+   }
+  }
+ },
+ "1.6.1": {
+  "Fabric": {
+   "26.1": {
+    "mcLabel": "26.1–26.1.2",
+    "mcVersions": [
+     "26.1",
+     "26.1.1",
+     "26.1.2"
+    ],
+    "curseforge": "7833432",
+    "modrinth": "qHJEWXBn"
+   }
+  },
+  "NeoForge": {
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7851883",
+    "modrinth": "vm7uhWba"
+   }
+  }
+ },
+ "1.6.0": {
+  "Fabric": {
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7823352",
+    "modrinth": "G5iYIuua"
+   }
+  }
+ },
+ "1.5.3": {
+  "Fabric": {
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7774275",
+    "modrinth": "RcfVjmLx"
+   },
+   "1.21.9": {
+    "mcLabel": "1.21.9–1.21.10",
+    "mcVersions": [
+     "1.21.9",
+     "1.21.10"
+    ],
+    "curseforge": "7767321",
+    "modrinth": "EIzErhUa"
+   },
+   "1.21.6": {
+    "mcLabel": "1.21.6–1.21.8",
+    "mcVersions": [
+     "1.21.6",
+     "1.21.7",
+     "1.21.8"
+    ],
+    "curseforge": "7762294",
+    "modrinth": "JquXSZeR"
+   },
+   "1.21.5": {
+    "mcLabel": "1.21.5",
+    "mcVersions": [
+     "1.21.5"
+    ],
+    "curseforge": "7761385",
+    "modrinth": "8NXyuWPB"
+   }
+  },
+  "Forge": {
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7812191",
+    "modrinth": "JE7ryMUA"
+   },
+   "1.21.9": {
+    "mcLabel": "1.21.9–1.21.10",
+    "mcVersions": [
+     "1.21.9",
+     "1.21.10"
+    ],
+    "curseforge": "7811929",
+    "modrinth": "P1OM4f4P"
+   },
+   "1.21.6": {
+    "mcLabel": "1.21.6–1.21.8",
+    "mcVersions": [
+     "1.21.6",
+     "1.21.7",
+     "1.21.8"
+    ],
+    "curseforge": "7805501",
+    "modrinth": "wQelWOPb"
+   },
+   "1.21.5": {
+    "mcLabel": "1.21.5",
+    "mcVersions": [
+     "1.21.5"
+    ],
+    "curseforge": "7805164",
+    "modrinth": "eimtzutz"
+   }
+  },
+  "NeoForge": {
+   "1.21.11": {
+    "mcLabel": "1.21.11",
+    "mcVersions": [
+     "1.21.11"
+    ],
+    "curseforge": "7827388",
+    "modrinth": null
+   },
+   "1.21.9": {
+    "mcLabel": "1.21.9–1.21.10",
+    "mcVersions": [
+     "1.21.9",
+     "1.21.10"
+    ],
+    "curseforge": "7823877",
+    "modrinth": "al2ycSYk"
+   },
+   "1.21.6": {
+    "mcLabel": "1.21.6–1.21.8",
+    "mcVersions": [
+     "1.21.6",
+     "1.21.7",
+     "1.21.8"
+    ],
+    "curseforge": "7810196",
+    "modrinth": "GnE95wQF"
+   },
+   "1.21.5": {
+    "mcLabel": "1.21.5",
+    "mcVersions": [
+     "1.21.5"
+    ],
+    "curseforge": "7805781",
+    "modrinth": "FBgQNZgo"
+   }
+  }
+ },
+ "1.5.2": {
+  "Fabric": {
+   "1.21.4": {
+    "mcLabel": "1.21.4",
+    "mcVersions": [
+     "1.21.4"
+    ],
+    "curseforge": "7761301",
+    "modrinth": "ignfYTxG"
+   },
+   "1.21.2": {
+    "mcLabel": "1.21.2–1.21.3",
+    "mcVersions": [
+     "1.21.2",
+     "1.21.3"
+    ],
+    "curseforge": "7761297",
+    "modrinth": "GezIpHlo"
+   },
+   "1.21": {
+    "mcLabel": "1.21–1.21.1",
+    "mcVersions": [
+     "1.21",
+     "1.21.1"
+    ],
+    "curseforge": "5728184",
+    "modrinth": "oFSLb7Ro"
+   },
+   "1.20.5": {
+    "mcLabel": "1.20.5–1.20.6",
+    "mcVersions": [
+     "1.20.5",
+     "1.20.6"
+    ],
+    "curseforge": "5320445",
+    "modrinth": "5RBCEKSU"
+   },
+   "1.20.3": {
+    "mcLabel": "1.20.3–1.20.4",
+    "mcVersions": [
+     "1.20.3",
+     "1.20.4"
+    ],
+    "curseforge": "5123460",
+    "modrinth": "AfypvNLC"
+   }
+  },
+  "Forge": {
+   "1.21.4": {
+    "mcLabel": "1.21.4",
+    "mcVersions": [
+     "1.21.4"
+    ],
+    "curseforge": "7804766",
+    "modrinth": "sV7Dwfb5"
+   },
+   "1.21.3": {
+    "mcLabel": "1.21.3",
+    "mcVersions": [
+     "1.21.3"
+    ],
+    "curseforge": "7804681",
+    "modrinth": "aHo2uFxP"
+   },
+   "1.21": {
+    "mcLabel": "1.21–1.21.1",
+    "mcVersions": [
+     "1.21",
+     "1.21.1"
+    ],
+    "curseforge": "7803047",
+    "modrinth": "JGs41pOL"
+   },
+   "1.20.6": {
+    "mcLabel": "1.20.6",
+    "mcVersions": [
+     "1.20.6"
+    ],
+    "curseforge": "7802720",
+    "modrinth": "xdIW0wdJ"
+   },
+   "1.20.4": {
+    "mcLabel": "1.20.4",
+    "mcVersions": [
+     "1.20.4"
+    ],
+    "curseforge": "5125560",
+    "modrinth": "9JjxcQoG"
+   }
+  },
+  "NeoForge": {
+   "1.21.4": {
+    "mcLabel": "1.21.4",
+    "mcVersions": [
+     "1.21.4"
+    ],
+    "curseforge": "7805117",
+    "modrinth": "ykvzMDnS"
+   },
+   "1.21.3": {
+    "mcLabel": "1.21.3",
+    "mcVersions": [
+     "1.21.3"
+    ],
+    "curseforge": "7804293",
+    "modrinth": "N06KgYEd"
+   },
+   "1.21.2": {
+    "mcLabel": "1.21.2",
+    "mcVersions": [
+     "1.21.2"
+    ],
+    "curseforge": "7804068",
+    "modrinth": "Y3OitKGI"
+   },
+   "1.21": {
+    "mcLabel": "1.21–1.21.1",
+    "mcVersions": [
+     "1.21",
+     "1.21.1"
+    ],
+    "curseforge": "7799854",
+    "modrinth": "6VR9VuUS"
+   }
+  }
+ },
+ "1.5.1": {
+  "Forge": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.2",
+    "mcVersions": [
+     "1.20",
+     "1.20.1",
+     "1.20.2"
+    ],
+    "curseforge": "5120123",
+    "modrinth": "SFQFHTQU"
+   }
+  }
+ },
+ "1.5.0": {
+  "Fabric": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.2",
+    "mcVersions": [
+     "1.20",
+     "1.20.1",
+     "1.20.2"
+    ],
+    "curseforge": "4701238",
+    "modrinth": "ZFlLRvr0"
+   }
+  },
+  "Forge": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.2",
+    "mcVersions": [
+     "1.20",
+     "1.20.1",
+     "1.20.2"
+    ],
+    "curseforge": "4701236",
+    "modrinth": null
+   }
+  }
+ },
+ "1.4.1": {
+  "Fabric": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.1",
+    "mcVersions": [
+     "1.20",
+     "1.20.1"
+    ],
+    "curseforge": "4659996",
+    "modrinth": null
+   }
+  },
+  "Forge": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.1",
+    "mcVersions": [
+     "1.20",
+     "1.20.1"
+    ],
+    "curseforge": "4660049",
+    "modrinth": null
+   }
+  }
+ },
+ "1.4.0": {
+  "Fabric": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.1",
+    "mcVersions": [
+     "1.20",
+     "1.20.1"
+    ],
+    "curseforge": "4578042",
+    "modrinth": null
+   },
+   "1.20-Snapshot": {
+    "mcLabel": "1.20-pre4",
+    "mcVersions": [
+     "1.20-Snapshot"
+    ],
+    "curseforge": "4549180",
+    "modrinth": null
+   },
+   "1.19.4": {
+    "mcLabel": "1.19.4",
+    "mcVersions": [
+     "1.19.4"
+    ],
+    "curseforge": "4537232",
+    "modrinth": "jobF9Pdz"
+   },
+   "1.19.3": {
+    "mcLabel": "1.19.3",
+    "mcVersions": [
+     "1.19.3"
+    ],
+    "curseforge": "4533038",
+    "modrinth": "TKSBniI6"
+   },
+   "1.18.2": {
+    "mcLabel": "1.18.2",
+    "mcVersions": [
+     "1.18.2"
+    ],
+    "curseforge": "4538515",
+    "modrinth": "VJCML1cS"
+   }
+  },
+  "Forge": {
+   "1.20": {
+    "mcLabel": "1.20–1.20.1",
+    "mcVersions": [
+     "1.20",
+     "1.20.1"
+    ],
+    "curseforge": "4578238",
+    "modrinth": null
+   },
+   "1.19.4": {
+    "mcLabel": "1.19.4",
+    "mcVersions": [
+     "1.19.4"
+    ],
+    "curseforge": "4533084",
+    "modrinth": "fhzax5By"
+   },
+   "1.19.3": {
+    "mcLabel": "1.19.3",
+    "mcVersions": [
+     "1.19.3"
+    ],
+    "curseforge": "4533031",
+    "modrinth": "LAO02hYp"
+   }
+  }
+ },
+ "1.3.2": {
+  "Fabric": {
+   "1.19.3": {
+    "mcLabel": "1.19.3–1.19.4",
+    "mcVersions": [
+     "1.19.3",
+     "1.19.4"
+    ],
+    "curseforge": "4174651",
+    "modrinth": null
+   },
+   "1.19": {
+    "mcLabel": "1.19–1.19.2",
+    "mcVersions": [
+     "1.19",
+     "1.19.1",
+     "1.19.2"
+    ],
+    "curseforge": "3945238",
+    "modrinth": "DQphoqUq"
+   }
+  },
+  "Forge": {
+   "1.19.3": {
+    "mcLabel": "1.19.3–1.19.4",
+    "mcVersions": [
+     "1.19.3",
+     "1.19.4"
+    ],
+    "curseforge": "4172202",
+    "modrinth": null
+   }
+  }
+ },
+ "1.3.1": {
+  "Forge": {
+   "1.19": {
+    "mcLabel": "1.19–1.19.2",
+    "mcVersions": [
+     "1.19",
+     "1.19.1",
+     "1.19.2"
+    ],
+    "curseforge": "3894733",
+    "modrinth": "Zq9WcbFk"
+   }
+  }
+ },
+ "1.3.0": {
+  "Fabric": {
+   "1.19": {
+    "mcLabel": "1.19",
+    "mcVersions": [
+     "1.19"
+    ],
+    "curseforge": "3824769",
+    "modrinth": null
+   },
+   "1.18.2": {
+    "mcLabel": "1.18.2",
+    "mcVersions": [
+     "1.18.2"
+    ],
+    "curseforge": "3686859",
+    "modrinth": null
+   },
+   "1.18.1": {
+    "mcLabel": "1.18.1",
+    "mcVersions": [
+     "1.18.1"
+    ],
+    "curseforge": "3564793",
+    "modrinth": "zaX53MUW"
+   },
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3564783",
+    "modrinth": "3FNSVAeW"
+   }
+  },
+  "Forge": {
+   "1.19": {
+    "mcLabel": "1.19",
+    "mcVersions": [
+     "1.19"
+    ],
+    "curseforge": "3842516",
+    "modrinth": null
+   },
+   "1.18.2": {
+    "mcLabel": "1.18.2",
+    "mcVersions": [
+     "1.18.2"
+    ],
+    "curseforge": "3767352",
+    "modrinth": "QvOk3ODf"
+   },
+   "1.18.1": {
+    "mcLabel": "1.18.1",
+    "mcVersions": [
+     "1.18.1"
+    ],
+    "curseforge": "3564790",
+    "modrinth": "Uugz0QpC"
+   },
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3564779",
+    "modrinth": "A8XDJUpF"
+   },
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3763701",
+    "modrinth": "uROjMXOh"
+   }
+  }
+ },
+ "1.2.4": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3539367",
+    "modrinth": null
+   }
+  }
+ },
+ "1.2.3": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3485460",
+    "modrinth": null
+   }
+  },
+  "Forge": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3485459",
+    "modrinth": null
+   }
+  }
+ },
+ "1.2.2": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3479911",
+    "modrinth": null
+   }
+  },
+  "Forge": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3479925",
+    "modrinth": null
+   }
+  }
+ },
+ "1.2.1": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3476276",
+    "modrinth": null
+   }
+  }
+ },
+ "1.2.0": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3424260",
+    "modrinth": null
+   }
+  },
+  "Forge": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3470770",
+    "modrinth": null
+   },
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3424926",
+    "modrinth": null
+   }
+  }
+ },
+ "1.1.1": {
+  "Fabric": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3392605",
+    "modrinth": null
+   },
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3392424",
+    "modrinth": "KEcyevTu"
+   }
+  }
+ },
+ "1.1.0": {
+  "Fabric": {
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3388540",
+    "modrinth": null
+   }
+  },
+  "Forge": {
+   "1.17.1": {
+    "mcLabel": "1.17.1",
+    "mcVersions": [
+     "1.17.1"
+    ],
+    "curseforge": "3456209",
+    "modrinth": null
+   },
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3330140",
+    "modrinth": null
+   }
+  }
+ },
+ "1.0.0": {
+  "Forge": {
+   "1.16.5": {
+    "mcLabel": "1.16.5",
+    "mcVersions": [
+     "1.16.5"
+    ],
+    "curseforge": "3255809",
+    "modrinth": null
+   }
+  }
+ }
+}

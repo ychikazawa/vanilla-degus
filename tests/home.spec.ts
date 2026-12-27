@@ -26,9 +26,9 @@ for (const lang of ['en', 'ja']) {
             return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1 || element.scrollWidth > element.clientWidth + 1);
           }).map(element => `${element.tagName}.${element.className}`));
         expect(clipping, design.id).toEqual([]);
-        await expect(page.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
-        await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
-        expect(await page.locator('.hero').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(width < 768 ? 844 : 1000);
+        if (design.id !== 'postcard') await expect(page.locator('#hero-title')).toHaveCSS('font-family', ['rounded', 'fieldnotes'].includes(design.id) ? /Zen Maru Gothic/ : /Silkscreen/);
+        if (design.id !== 'postcard') await expect(page.locator('#meet-title')).toHaveCSS('font-family', design.id === 'pixel' ? /Dela Gothic One/ : /Zen Maru Gothic/);
+        if (design.id !== 'postcard') expect(await page.locator('.hero').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(width < 768 ? 844 : 1000);
         await page.screenshot({ path: testInfo.outputPath(`${design.id}.png`), fullPage: width === 1440 });
         await page.locator('.theme-toggle').click();
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -51,9 +51,9 @@ for (const lang of ['en', 'ja']) {
       await page.locator('.hero-copy').evaluate(async (element) => {
         await Promise.all(element.getAnimations().map((animation) => animation.finished));
       });
-      await expect(page.locator('h1')).toHaveText('Vanilla Degus');
-      await expect(page.locator('h1')).toHaveCSS('font-family', /Silkscreen/);
-      await expect(page.locator('h1')).toHaveCSS('font-weight', '700');
+      await expect(page.locator('.default-home h1')).toHaveText('Vanilla Degus');
+      await expect(page.locator('.default-home h1')).toHaveCSS('font-family', /Silkscreen/);
+      await expect(page.locator('.default-home h1')).toHaveCSS('font-weight', '700');
       const typography = await page.evaluate(() => ({
         pixelFontLoaded: [...document.fonts].some((font) => font.family.includes('Silkscreen') && font.weight === '700' && font.status === 'loaded'),
         clippedText: [...document.querySelectorAll<HTMLElement>('h1, h2, h3, .button, .brand')]

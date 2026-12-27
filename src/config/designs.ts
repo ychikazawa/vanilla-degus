@@ -10,6 +10,7 @@ export const designs = [
   { id: 'signature', number: '09', en: 'Signature', ja: 'しるし', color: '#42695d' },
   { id: 'tactile', number: '10', en: 'Tactile', ja: 'てざわり', color: '#567548' },
   { id: 'fieldnotes', number: '11', en: 'Field Notes', ja: 'ずかん', color: '#476d7a' },
+  { id: 'postcard', number: '12', en: 'Postcard', ja: 'えはがき', color: '#4e7d36' },
 ] as const;
 
 export const studyDesignIds = ['pocket', 'signature', 'tactile', 'fieldnotes'] as const;

@@ -1,0 +1,60 @@
+---
+import downloads from '../data/downloads.json';
+import type { Language } from '../config/site';
+
+interface Props { version: string; lang: Language }
+const { version, lang } = Astro.props;
+type Cell = { mcLabel: string; mcVersions: string[]; curseforge: string | null; modrinth: string | null };
+const data = (downloads as Record<string, Record<string, Record<string, Cell>>>)[version] ?? {};
+const loaderOrder = ['Fabric', 'Forge', 'NeoForge'];
+const loaders = loaderOrder.filter((loader) => data[loader]);
+const rows = new Map<string, { label: string; cells: Record<string, Cell | undefined> }>();
+for (const loader of loaders) {
+  for (const cell of Object.values(data[loader])) {
+    if (!rows.has(cell.mcLabel)) rows.set(cell.mcLabel, { label: cell.mcLabel, cells: {} });
+    rows.get(cell.mcLabel)!.cells[loader] = cell;
+  }
+}
+const rowList = [...rows.values()];
+const heading = lang === 'ja' ? 'ダウンロード' : 'Downloads';
+const note = lang === 'ja'
+  ? 'MinecraftバージョンとLoaderに合うファイルを、公式配布先から選んでください。'
+  : 'Pick the file for your Minecraft version and loader from an official download page.';
+---
+{loaders.length > 0 && (
+  <section class="download-matrix" aria-labelledby="download-matrix-title">
+    <h2 id="download-matrix-title">{heading}</h2>
+    <p>{note}</p>
+    <div class="download-matrix-scroll">
+      <table class={`download-table dl-cols-${loaders.length}`}>
+        <thead>
+          <tr>
+            <th scope="col" class="dl-minecraft">Minecraft</th>
+            {loaders.map((loader) => <th scope="col">{loader}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rowList.map((row) => (
+            <tr>
+              <th scope="row" class="dl-minecraft">{row.label}</th>
+              {loaders.map((loader) => {
+                const cell = row.cells[loader];
+                return (
+                  <td>
+                    {cell ? (
+                      <span class="dl-links">
+                        {cell.curseforge && <a class="dl-link dl-link-cf" href={`https://www.curseforge.com/minecraft/mc-mods/vanilla-degus/files/${cell.curseforge}`} target="_blank" rel="noopener noreferrer">CurseForge</a>}
+                        {cell.modrinth && <a class="dl-link dl-link-mr" href={`https://modrinth.com/mod/vanilla-degus/version/${cell.modrinth}`} target="_blank" rel="noopener noreferrer">Modrinth</a>}
+                        {!cell.curseforge && !cell.modrinth && '—'}
+                      </span>
+                    ) : '—'}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}

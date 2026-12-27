@@ -444,3 +444,36 @@ html[data-design='fieldnotes'] .chapter-nav { background: var(--background); }
 @media (max-width: 760px) {
   html:is([data-design='signature'], [data-design='fieldnotes']) .hero h1 { font-size: 48px; }
 }
+/* Postcard （えはがき）: alternate home markup, shown only for this variant */
+.postcard-home { display: none; }
+html[data-design='postcard'] .postcard-home { display: block; }
+html[data-design='postcard'] .default-home { display: none; }
+:root[data-design='postcard'] {
+  --background: #fbf8f1;
+  --surface: #f3e9d7;
+  --text: #5d4630;
+  --muted: #7a654e;
+  --accent: #4e7d36;
+  --button: #4e7d36;
+  --button-hover: #40692c;
+  --button-text: #fff;
+  --border: #e5d9c3;
+  --border-strong: #c9b48f;
+  --sky: #eef4e2;
+  --rose: #f3e9d7;
+  --sun: #eef4e2;
+  --sun-ink: #33551f;
+  --pixel-edge: #8a7358;
+  --design-radius: 999px;
+  --design-border: 1px;
+  --design-shadow: none;
+  --photo-radius: 28px;
+  --photo-shadow: 0 10px 30px #5d463026;
+  --swatch-radius: 50%;
+}
+html[data-design='postcard'] .site-header { background: #fbf8f1; }
+html[data-design='postcard'] .site-footer { background: #3d2c1c; color: #f3e9d7; border-top: 0; }
+html[data-design='postcard'] .site-footer :is(p, .footer-bottom) { color: #d8c6ab; }
+html[data-design='postcard'] .site-footer .footer-bottom { border-color: #5d4630; }
+html[data-design='postcard'] .badge { border-radius: 999px; border-width: 1px; padding-inline: 12px; }
+html[data-design='postcard'] .release-version { border-radius: 999px; border-width: 1px; }
