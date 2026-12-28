@@ -53,6 +53,14 @@ const dots = [
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title={`Vanilla Degus — ${t.releases}`} href={`/${lang}/rss.xml`} />
+    <script is:inline>
+      // Skeleton screens: mark image wrappers loaded/error (capture phase, before body parses)
+      document.addEventListener('load', (e) => { const t = e.target; if (t instanceof HTMLImageElement) t.closest('.img-skel')?.classList.add('is-loaded'); }, true);
+      document.addEventListener('error', (e) => { const t = e.target; if (t instanceof HTMLImageElement) t.closest('.img-skel')?.classList.add('is-error'); }, true);
+      addEventListener('DOMContentLoaded', () => document.querySelectorAll('.img-skel img').forEach((img) => {
+        if (img.complete) img.closest('.img-skel')?.classList.add(img.naturalWidth ? 'is-loaded' : 'is-error');
+      }));
+    </script>
   </head>
   <body class={section === 'releases' ? 'show-releases' : undefined}>
     <div class="controls">

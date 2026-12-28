@@ -79,11 +79,6 @@ section.story{padding:clamp(64px,9vh,104px) 0}
 .postcard img{width:100%;height:auto;border-radius:16px}
 .tilt-l{transform:rotate(-.7deg)}
 .tilt-r{transform:rotate(.7deg)}
-.media{position:relative}
-.play{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:900;font-size:.95rem;box-shadow:0 12px 28px rgba(56,96,44,.4)}
-.play:hover{background:var(--green-deep)}
-.play .tri{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.play[aria-pressed="true"] .tri{width:11px;height:13px;border:0;border-left:4px solid #fff;border-right:4px solid #fff}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 .reveal.tilt-l.in{transform:rotate(-.7deg)}
@@ -281,3 +276,23 @@ body.show-releases #home{display:none}
 /* Astro: language switch is links, not buttons */
 .lang a{background:none;border:0;box-shadow:none;color:rgba(61,43,26,.55);font-weight:900;font-size:.85rem;padding:5px 12px;border-radius:999px}
 .lang a[aria-current]{background:var(--green);color:#fff}
+
+/* ---------- skeleton screens (image loading) ---------- */
+.img-skel{position:relative;display:block;overflow:hidden;border-radius:16px;background:linear-gradient(100deg,#f3ead8 40%,#faf3e4 50%,#f3ead8 60%);background-size:200% 100%;animation:skel-shimmer 1.6s linear infinite}
+.img-skel::after{content:"";position:absolute;inset:0;background:url('/favicon.png') center/54px no-repeat;image-rendering:pixelated;opacity:.22;pointer-events:none;transition:opacity .45s ease}
+.img-skel img{opacity:0;transition:opacity .45s ease;color:transparent}
+.img-skel.is-loaded{background:none;animation:none}
+.img-skel.is-loaded::after,.img-skel.is-error::after{opacity:.22}
+.img-skel.is-loaded::after{opacity:0}
+.img-skel.is-loaded img{opacity:1}
+.img-skel.is-error{animation:none;background:#f3ead8}
+.img-skel.is-error img{opacity:0}
+@keyframes skel-shimmer{to{background-position:-200% 0}}
+.hero-media .img-skel{border-radius:0}
+.rel figure .img-skel{border-radius:13px}
+.card figure .img-skel{position:absolute;inset:0;border-radius:16px}
+.card figure .img-skel img{height:100%}
+@media(prefers-reduced-motion:reduce){
+  .img-skel{animation:none}
+  .img-skel img,.img-skel::after{transition:none}
+}

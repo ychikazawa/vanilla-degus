@@ -12,7 +12,7 @@ const { lang } = Astro.props;
       <p class="tag">{lang==='ja'?'アンデスの歌うネズミ、あなたの世界にも。':'The singing rats of the Andes, now in your world.'}</p>
     </div>
     <div class="hero-media">
-      <img src="/vanilla-degus.png" alt={lang==='ja'?'花が咲く Minecraft の草原で過ごす、さまざまな毛色のデグーたち。':'Different coat colors of degus exploring a Minecraft meadow filled with flowers.'} fetchpriority="high">
+      <span class="img-skel"><img src="/vanilla-degus.png" alt={lang==='ja'?'花が咲く Minecraft の草原で過ごす、さまざまな毛色のデグーたち。':'Different coat colors of degus exploring a Minecraft meadow filled with flowers.'} fetchpriority="high" width="2988" height="1476"></span>
     </div>
     <div class="hero-cta">
       <div class="cta-card">
@@ -40,10 +40,10 @@ const { lang } = Astro.props;
       </div>
       <div class="photo-pair">
         <figure class="postcard tilt-l reveal">
-          <img src="/degus.png" alt={lang==='ja'?'Minecraft の砂漠に集まるデグーの群れ。':'A group of degus gathered in a Minecraft desert.'} loading="lazy">
+          <span class="img-skel"><img src="/degus.png" alt={lang==='ja'?'Minecraft の砂漠に集まるデグーの群れ。':'A group of degus gathered in a Minecraft desert.'} loading="lazy" width="3440" height="1361"></span>
         </figure>
         <figure class="postcard tilt-r reveal">
-          <img src="/sitting-degus.png" alt={lang==='ja'?'Minecraft の砂地に集まって座るデグーの家族。':'A family of degus sitting together on the sand in Minecraft.'} loading="lazy">
+          <span class="img-skel"><img src="/sitting-degus.png" alt={lang==='ja'?'Minecraft の砂地に集まって座るデグーの家族。':'A family of degus sitting together on the sand in Minecraft.'} loading="lazy" width="3440" height="1361"></span>
         </figure>
       </div>
     </div>
@@ -59,10 +59,10 @@ const { lang } = Astro.props;
       </div>
       <div class="coats-grid">
         <figure class="postcard tilt-r reveal">
-          <img src="/4colors.png" alt={lang==='ja'?'海辺に並ぶアグーチ、ブルー、サンド、アグーチパイドのデグー。':'Agouti, Blue, Sand, and Agoutipied degus sitting in a row by the sea.'} loading="lazy">
+          <span class="img-skel"><img src="/4colors.png" alt={lang==='ja'?'海辺に並ぶアグーチ、ブルー、サンド、アグーチパイドのデグー。':'Agouti, Blue, Sand, and Agoutipied degus sitting in a row by the sea.'} loading="lazy" width="2869" height="1118"></span>
         </figure>
         <figure class="postcard tilt-l reveal">
-          <img src="/white-and-black.png" alt={lang==='ja'?'Minecraft の草地に並んで座るホワイトとブラックのデグー。':'A White and a Black degu sitting side by side in Minecraft.'} loading="lazy">
+          <span class="img-skel"><img src="/white-and-black.png" alt={lang==='ja'?'Minecraft の草地に並んで座るホワイトとブラックのデグー。':'A White and a Black degu sitting side by side in Minecraft.'} loading="lazy" width="3360" height="2100"></span>
         </figure>
       </div>
       <div class="names reveal"><span><i style="--dot:#8a5a33"></i>Agouti</span><span><i style="--dot:#7d8a99"></i>Blue</span><span><i style="--dot:#d9b98a"></i>Sand</span><span><i style="--dot:linear-gradient(135deg,#8a5a33 50%,#ffffff 50%)"></i>Agoutipied</span><span><i style="--dot:#2b2320"></i>Black</span><span><i style="--dot:#ffffff"></i>White</span></div>
@@ -79,10 +79,10 @@ const { lang } = Astro.props;
       </div>
       <div class="family-media">
         <figure class="postcard family-main tilt-l reveal">
-          <img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy">
+          <span class="img-skel"><img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy" width="2177" height="1035"></span>
         </figure>
         <figure class="postcard family-small tilt-r reveal">
-          <img src="/degu-baby.png" alt={lang==='ja'?'Minecraft の草地に立つ赤ちゃんデグー。':'A baby degu standing on grass in Minecraft.'} loading="lazy">
+          <span class="img-skel"><img src="/degu-baby.png" alt={lang==='ja'?'Minecraft の草地に立つ赤ちゃんデグー。':'A baby degu standing on grass in Minecraft.'} loading="lazy" width="846" height="529"></span>
         </figure>
       </div>
     </div>
@@ -92,15 +92,12 @@ const { lang } = Astro.props;
     <div class="wrap">
       <div class="head reveal">
         <span class="label">{lang==='ja'?'ダンス':'Dance'}</span>
-        <h2>{lang==='ja'?'急がなくていい。踊ろう。':'No rush. Just dance.'}</h2>
+        <h2>{lang==='ja'?'自由気ままに、ビートに乗って。':'Free and easy, riding the beat.'}</h2>
         <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
         <p>{lang==='ja'?'レコードをかけたら、あとはデグーにおまかせ。':'Put a record on — they\'ll handle the rest.'}</p>
       </div>
       <figure class="postcard tilt-l reveal">
-        <div class="media">
-          <img class="gif" src="/dance.gif" data-still="/dance-still.png" data-gif="/dance.gif" alt={lang==='ja'?'Minecraft のジュークボックスの近くで踊るデグーたち。':'Degus dancing near a jukebox in Minecraft.'} loading="lazy">
-          <button type="button" class="play" aria-pressed="true"><span class="tri" aria-hidden="true"></span><span class="play-label">{lang==='ja'?'停止':'Stop'}</span></button>
-        </div>
+        <span class="img-skel"><img src="/dance.gif" alt={lang==='ja'?'Minecraft のジュークボックスの近くで踊るデグーたち。':'Degus dancing near a jukebox in Minecraft.'} loading="lazy" width="1500" height="841"></span>
       </figure>
     </div>
   </section>
@@ -114,7 +111,7 @@ const { lang } = Astro.props;
         <p>{lang==='ja'?'甘いものをあげすぎると、デグーは太ってしまいます。':'Too many sweet treats, and your degu will put on weight.'}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <img src="/fat-degu.png" alt={lang==='ja'?'Minecraft の肥満になったホワイトのデグー。':'An obese White degu in Minecraft.'} loading="lazy">
+        <span class="img-skel"><img src="/fat-degu.png" alt={lang==='ja'?'Minecraft の肥満になったホワイトのデグー。':'An obese White degu in Minecraft.'} loading="lazy" width="1580" height="874"></span>
       </figure>
     </div>
   </section>
@@ -129,13 +126,10 @@ const { lang } = Astro.props;
       </div>
       <div class="photo-pair grace-pair">
         <figure class="postcard tilt-l reveal">
-          <div class="media">
-            <img class="gif" src="/degusgrace.gif" data-still="/degusgrace-still.png" data-gif="/degusgrace.gif" alt={lang==='ja'?'「デグーの好意」の効果中に、植物で満腹度を回復するプレイヤー。':'A player restoring hunger with plants while Degu\'s Grace is active.'} loading="lazy">
-            <button type="button" class="play" aria-pressed="true"><span class="tri" aria-hidden="true"></span><span class="play-label">{lang==='ja'?'停止':'Stop'}</span></button>
-          </div>
+            <span class="img-skel"><img src="/degusgrace.gif" alt={lang==='ja'?'「デグーの好意」の効果中に、植物で満腹度を回復するプレイヤー。':'A player restoring hunger with plants while Degu\'s Grace is active.'} loading="lazy" width="640" height="338"></span>
         </figure>
         <figure class="postcard tilt-r reveal">
-          <img src="/degu-grace-2.png" alt={lang==='ja'?'インベントリ画面に表示された「デグーの好意」の効果と、近くの草地にいるデグー。':'The Degu\'s Grace effect shown on the inventory screen, with a degu on the grass nearby.'} loading="lazy">
+          <span class="img-skel"><img src="/degu-grace-2.png" alt={lang==='ja'?'インベントリ画面に表示された「デグーの好意」の効果と、近くの草地にいるデグー。':'The Degu\'s Grace effect shown on the inventory screen, with a degu on the grass nearby.'} loading="lazy" width="2390" height="1172"></span>
         </figure>
       </div>
     </div>
@@ -152,7 +146,7 @@ const { lang } = Astro.props;
         <div class="cards">
           <article class="card reveal">
             <figure>
-              <img src="/sitting-degus.png" alt="" loading="lazy">
+              <span class="img-skel"><img src="/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
             </figure>
             <h3>{lang==='ja'?'砂浴び':'Sand bathing'}</h3>
@@ -160,7 +154,7 @@ const { lang } = Astro.props;
           </article>
           <article class="card reveal">
             <figure>
-              <img src="/4colors.png" alt="" loading="lazy">
+              <span class="img-skel"><img src="/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
             </figure>
             <h3>{lang==='ja'?'隠し場所':'Stashes'}</h3>
@@ -168,7 +162,7 @@ const { lang } = Astro.props;
           </article>
           <article class="card reveal">
             <figure>
-              <img src="/degu-babies.png" alt="" loading="lazy">
+              <span class="img-skel"><img src="/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
             </figure>
             <h3>{lang==='ja'?'おねだり':'Begging'}</h3>
@@ -194,7 +188,7 @@ const { lang } = Astro.props;
         <p>{lang==='ja'?'あなたの世界が、少しにぎやかになります。':'Your world is about to get a little livelier.'}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy">
+        <span class="img-skel"><img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy" width="2177" height="1035"></span>
       </figure>
       <div class="buttons reveal">
         <a class="btn btn-cf" href="https://www.curseforge.com/minecraft/mc-mods/vanilla-degus" target="_blank" rel="noopener"><small>{lang==='ja'?'公式ダウンロード先':'Official download'}</small>CurseForge</a>
@@ -208,19 +202,6 @@ const { lang } = Astro.props;
 </main>
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLButtonElement>('.play').forEach((btn) => {
-    const img = btn.closest('.media')?.querySelector('img');
-    if (!img) return;
-    const gif = img.dataset.gif!, still = img.dataset.still!;
-    const label = btn.querySelector('.play-label'); const ja = document.documentElement.lang === 'ja';
-    function set(playing: boolean) {
-      img!.src = playing ? gif : still;
-      btn.setAttribute('aria-pressed', String(playing));
-      if (label) label.textContent = playing ? (ja ? '停止' : 'Stop') : (ja ? '再生' : 'Play');
-    }
-    if (reduced) set(false);
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
-  });
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });

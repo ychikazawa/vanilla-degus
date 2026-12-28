@@ -45,7 +45,7 @@ const isNew = release.data.version === '2.0.1';
           <LoaderTags loaders={release.data.loaders} />
         </div>
         <Content />
-        {release.data.cover && <figure><img src={release.data.cover.src} alt={release.data.cover.alt} loading="lazy" /></figure>}
+        {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={release.data.cover.alt} loading="lazy" /></span></figure>}
         {release.data.version === '2.0.1' && (
           <div class="actions">
             <a class="crosslink" href={`/${lang}/releases/2-0-0/`}>{lang === 'ja' ? 'v2.0.0の新行動についてはこちら →' : 'About the new behaviors in v2.0.0 →'}</a>
