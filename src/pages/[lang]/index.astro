@@ -9,6 +9,6 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Language;
 ---
-<Layout lang={lang} title={ui[lang].homeTitle} description={ui[lang].homeDescription} path={`/${lang}/`}>
+<Layout lang={lang} title={ui[lang].homeTitle} description={ui[lang].homeDescription} path={`/vanilla-degus/${lang}/`}>
   <Home lang={lang} />
 </Layout>

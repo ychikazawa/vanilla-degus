@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Vanilla Degus',
-  url: 'https://lemon-dune-0e5642d00.4.azurestaticapps.net',
+  url: 'https://ychikazawa.github.io/vanilla-degus',
   downloads: {
     curseforge: 'https://www.curseforge.com/minecraft/mc-mods/vanilla-degus',
     modrinth: 'https://modrinth.com/mod/vanilla-degus',
@@ -38,6 +38,11 @@ export const intlLocaleOf: Record<Language, string> = {
   ko: 'ko-KR', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW',
 };
 
+// GitHub Pages project site: served under the /vanilla-degus base path.
+// Paths passed here may already include the base; never add it twice.
+export const basePath = '/vanilla-degus';
+
 export function absoluteUrl(path: string) {
-  return new URL(path, siteConfig.url).href;
+  const prefixed = path === basePath || path.startsWith(`${basePath}/`) ? path : `${basePath}${path}`;
+  return new URL(prefixed, 'https://ychikazawa.github.io').href;
 }

@@ -17,7 +17,7 @@ export async function GET({ params }: APIContext) {
       title: localized.title,
       description: localized.description,
       pubDate: release.data.publishedAt,
-      link: `/${lang}/releases/${release.data.slug}/`,
+      link: `/vanilla-degus/${lang}/releases/${release.data.slug}/`,
     };
   }));
   return rss({

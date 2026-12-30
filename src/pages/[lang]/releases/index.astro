@@ -15,18 +15,18 @@ const releases = await Promise.all(versions.map(async (r) => ({
   localized: (await localizedRelease(r.data.version, lang))!,
 })));
 const major = new Set(['2.0.0', '1.5.0']);
-const alternates = Object.fromEntries(languages.map((locale) => [locale, `/${locale}/releases/`]));
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/releases/`]));
 ---
-<Layout lang={lang} title={ui[lang].releasesTitle} description={ui[lang].releasesDescription} path={`/${lang}/releases/`} section="releases" alternates={alternates}>
+<Layout lang={lang} title={ui[lang].releasesTitle} description={ui[lang].releasesDescription} path={`/vanilla-degus/${lang}/releases/`} section="releases" alternates={alternates}>
   <section id="releases" aria-label={ui[lang].releases}>
     <div class="rel-wrap">
-      <a class="back" href={`/${lang}/`}>{ui[lang].backHome}</a>
+      <a class="back" href={`/vanilla-degus/${lang}/`}>{ui[lang].backHome}</a>
       <h1>{ui[lang].releases}</h1>
       <p class="rel-intro">{ui[lang].releasesIntro}</p>
       <ol class="timeline">
         {releases.map((r, i) => (
           <li class={major.has(r.data.version) ? 'major' : undefined}>
-            <a class="rel-card" href={`/${lang}/releases/${r.data.slug}/`}>
+            <a class="rel-card" href={`/vanilla-degus/${lang}/releases/${r.data.slug}/`}>
               <span class="row">
                 <span class="ver">v{r.data.version}</span>
                 {i === 0 && <span class="tag-new">NEW</span>}

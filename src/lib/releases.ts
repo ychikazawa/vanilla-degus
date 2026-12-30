@@ -24,7 +24,7 @@ export async function publishedReleases(lang?: Language) {
 }
 
 export function releasePath(release: Release) {
-  return `/${release.data.lang}/releases/${release.data.slug}/`;
+  return `/vanilla-degus/${release.data.lang}/releases/${release.data.slug}/`;
 }
 
 export function formatDate(date: Date, lang: Language) {

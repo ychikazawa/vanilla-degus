@@ -296,7 +296,7 @@ body.show-releases #home{display:none}
 .not-found a{font-weight:900;color:var(--green-deep)}
 /* ---------- skeleton screens (image loading) ---------- */
 .img-skel{position:relative;display:block;overflow:hidden;border-radius:16px;background:linear-gradient(100deg,#f3ead8 40%,#faf3e4 50%,#f3ead8 60%);background-size:200% 100%;animation:skel-shimmer 1.6s linear infinite}
-.img-skel::after{content:"";position:absolute;inset:0;background:url('/favicon.png') center/54px no-repeat;image-rendering:pixelated;opacity:.22;pointer-events:none;transition:opacity .45s ease}
+.img-skel::after{content:"";position:absolute;inset:0;background:url('/vanilla-degus/favicon.png') center/54px no-repeat;image-rendering:pixelated;opacity:.22;pointer-events:none;transition:opacity .45s ease}
 .img-skel img{opacity:0;transition:opacity .45s ease;color:transparent}
 .img-skel.is-loaded{background:none;animation:none}
 .img-skel.is-loaded::after,.img-skel.is-error::after{opacity:.22}

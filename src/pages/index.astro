@@ -9,7 +9,7 @@ import { absoluteUrl, languages } from '../config/site';
     <meta name="robots" content="noindex, follow" />
     <title>Vanilla Degus</title>
     <link rel="canonical" href={absoluteUrl('/en/')} />
-    {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absoluteUrl(`/${lang}/`)} />)}
+    {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absoluteUrl(`/vanilla-degus/${lang}/`)} />)}
     <script is:inline define:vars={{ languages }}>
       const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
       let target = 'en';
@@ -22,8 +22,8 @@ import { absoluteUrl, languages } from '../config/site';
         if (base === 'zh') { target = /tw|hk|mo|hant/.test(p) ? 'zh-tw' : 'zh-cn'; break; }
         if (languages.includes(base)) { target = base; break; }
       }
-      location.replace('/' + target + '/');
+      location.replace('/vanilla-degus/' + target + '/');
     </script>
   </head>
-  <body><p><a href="/en/">Continue to Vanilla Degus in English</a></p></body>
+  <body><p><a href="/vanilla-degus/en/">Continue to Vanilla Degus in English</a></p></body>
 </html>

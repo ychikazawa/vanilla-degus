@@ -11,13 +11,13 @@ export async function GET() {
   const versions = await allVersions();
   const pages = [
     ...languages.flatMap((lang) => [
-      { path: `/${lang}/`, alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/${locale}/` })), date: undefined as string | undefined },
-      { path: `/${lang}/releases/`, alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/${locale}/releases/` })), date: undefined as string | undefined },
+      { path: `/vanilla-degus/${lang}/`, alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/vanilla-degus/${locale}/` })), date: undefined as string | undefined },
+      { path: `/vanilla-degus/${lang}/releases/`, alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/vanilla-degus/${locale}/releases/` })), date: undefined as string | undefined },
     ]),
     ...languages.flatMap((lang) => versions.map((release) => ({
-      path: `/${lang}/releases/${release.data.slug}/`,
+      path: `/vanilla-degus/${lang}/releases/${release.data.slug}/`,
       date: (release.data.updatedAt ?? release.data.publishedAt).toISOString(),
-      alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/${locale}/releases/${release.data.slug}/` })),
+      alternates: languages.map((locale) => ({ lang: hreflangOf[locale], path: `/vanilla-degus/${locale}/releases/${release.data.slug}/` })),
     }))),
   ];
   const body = pages.map((page) => `<url><loc>${escapeXml(absoluteUrl(page.path))}</loc>${page.date ? `<lastmod>${page.date}</lastmod>` : ''}${page.alternates.map((alternate) => `<xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${escapeXml(absoluteUrl(alternate.path))}"/>`).join('')}</url>`).join('');

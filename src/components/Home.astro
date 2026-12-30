@@ -7,18 +7,18 @@ const { lang } = Astro.props;
 const h = home[lang];
 const t = ui[lang];
 const biomes = [
-  { name: h.desert, dot: '#e0c48f', img: '/spawn-desert-2026.svg', alt: h.spawnAltDesert },
-  { name: h.savanna, dot: '#b9b356', img: '/spawn-savanna-2026.svg', alt: h.spawnAltSavanna },
-  { name: h.badlands, dot: '#c06a3b', img: '/spawn-badlands-2026.svg', alt: h.spawnAltBadlands },
-  { name: h.meadow, dot: '#6fae4e', img: '/spawn-meadow-2026.svg', alt: h.spawnAltMeadow },
-  { name: h.stonyPeaks, dot: '#8d9299', img: '/spawn-stonypeak-02.svg', alt: h.spawnAltStony },
+  { name: h.desert, dot: '#e0c48f', img: '/vanilla-degus/spawn-desert-2026.svg', alt: h.spawnAltDesert },
+  { name: h.savanna, dot: '#b9b356', img: '/vanilla-degus/spawn-savanna-2026.svg', alt: h.spawnAltSavanna },
+  { name: h.badlands, dot: '#c06a3b', img: '/vanilla-degus/spawn-badlands-2026.svg', alt: h.spawnAltBadlands },
+  { name: h.meadow, dot: '#6fae4e', img: '/vanilla-degus/spawn-meadow-2026.svg', alt: h.spawnAltMeadow },
+  { name: h.stonyPeaks, dot: '#8d9299', img: '/vanilla-degus/spawn-stonypeak-02.svg', alt: h.spawnAltStony },
 ];
 const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`;
 ---
 <main id="home">
   <header class="hero" id="top">
     <div class="hero-media">
-      <span class="img-skel"><img src="/hero-meadow-05.svg" alt={h.heroAlt} fetchpriority="high" width="2048" height="1280"></span>
+      <span class="img-skel"><img src="/vanilla-degus/hero-meadow-05.svg" alt={h.heroAlt} fetchpriority="high" width="2048" height="1280"></span>
     </div>
     <div class="hero-copy">
       <h1><span class="logo-vanilla">VANILLA</span><span class="logo-degus">DEGUS</span></h1>
@@ -64,10 +64,10 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
       </div>
       <div class="coats-grid">
         <figure class="postcard tilt-r reveal">
-          <span class="img-skel"><img src="/4colors.png" alt={h.coatsAlt1} loading="lazy" width="2869" height="1118"></span>
+          <span class="img-skel"><img src="/vanilla-degus/4colors.png" alt={h.coatsAlt1} loading="lazy" width="2869" height="1118"></span>
         </figure>
         <figure class="postcard tilt-l reveal">
-          <span class="img-skel"><img src="/white-and-black.png" alt={h.coatsAlt2} loading="lazy" width="3360" height="2100"></span>
+          <span class="img-skel"><img src="/vanilla-degus/white-and-black.png" alt={h.coatsAlt2} loading="lazy" width="3360" height="2100"></span>
         </figure>
       </div>
       <div class="names reveal"><span><i style="--dot:#8a5a33"></i>Agouti</span><span><i style="--dot:#7d8a99"></i>Blue</span><span><i style="--dot:#d9b98a"></i>Sand</span><span><i style="--dot:linear-gradient(135deg,#8a5a33 50%,#ffffff 50%)"></i>Agoutipied</span><span><i style="--dot:#2b2320"></i>Black</span><span><i style="--dot:#ffffff"></i>White</span></div>
@@ -83,10 +83,10 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
       </div>
       <div class="family-media">
         <figure class="postcard family-main tilt-l reveal">
-          <span class="img-skel"><img src="/degu-babies.png" alt={h.babiesAlt} loading="lazy" width="2177" height="1035"></span>
+          <span class="img-skel"><img src="/vanilla-degus/degu-babies.png" alt={h.babiesAlt} loading="lazy" width="2177" height="1035"></span>
         </figure>
         <figure class="postcard family-small tilt-r reveal">
-          <span class="img-skel"><img src="/degu-baby.png" alt={h.babyAlt} loading="lazy" width="846" height="529"></span>
+          <span class="img-skel"><img src="/vanilla-degus/degu-baby.png" alt={h.babyAlt} loading="lazy" width="846" height="529"></span>
         </figure>
       </div>
     </div>
@@ -100,7 +100,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
         <p>{h.danceP}</p>
       </div>
       <figure class="postcard tilt-l reveal">
-        <span class="img-skel"><img src="/dance.gif" alt={h.danceAlt} loading="lazy" width="1500" height="841"></span>
+        <span class="img-skel"><img src="/vanilla-degus/dance.gif" alt={h.danceAlt} loading="lazy" width="1500" height="841"></span>
       </figure>
     </div>
   </section>
@@ -113,7 +113,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
         <p>{h.treatsP}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <span class="img-skel"><img src="/fat-degu.png" alt={h.treatsAlt} loading="lazy" width="1580" height="874"></span>
+        <span class="img-skel"><img src="/vanilla-degus/fat-degu.png" alt={h.treatsAlt} loading="lazy" width="1580" height="874"></span>
       </figure>
     </div>
   </section>
@@ -127,10 +127,10 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
       </div>
       <div class="photo-pair grace-pair">
         <figure class="postcard tilt-l reveal">
-          <span class="img-skel"><img src="/degusgrace.gif" alt={h.graceAlt1} loading="lazy" width="640" height="338"></span>
+          <span class="img-skel"><img src="/vanilla-degus/degusgrace.gif" alt={h.graceAlt1} loading="lazy" width="640" height="338"></span>
         </figure>
         <figure class="postcard tilt-r reveal">
-          <span class="img-skel"><img src="/degu-grace-2.png" alt={h.graceAlt2} loading="lazy" width="2390" height="1172"></span>
+          <span class="img-skel"><img src="/vanilla-degus/degu-grace-2.png" alt={h.graceAlt2} loading="lazy" width="2390" height="1172"></span>
         </figure>
       </div>
     </div>
@@ -146,7 +146,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
         <div class="cards">
           <article class="card reveal">
             <figure>
-              <span class="img-skel"><img src="/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
+              <span class="img-skel"><img src="/vanilla-degus/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
             <h3>{h.sandH}</h3>
@@ -154,7 +154,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
           </article>
           <article class="card reveal">
             <figure>
-              <span class="img-skel"><img src="/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
+              <span class="img-skel"><img src="/vanilla-degus/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
             <h3>{h.stashH}</h3>
@@ -162,7 +162,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
           </article>
           <article class="card reveal">
             <figure>
-              <span class="img-skel"><img src="/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
+              <span class="img-skel"><img src="/vanilla-degus/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
               <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
             <h3>{h.begH}</h3>
@@ -187,7 +187,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
         <p>{h.downloadP}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <span class="img-skel"><img src="/meadow-baby-2026.svg" alt={h.downloadAlt} loading="lazy" width="2048" height="1280"></span>
+        <span class="img-skel"><img src="/vanilla-degus/meadow-baby-2026.svg" alt={h.downloadAlt} loading="lazy" width="2048" height="1280"></span>
       </figure>
       <div class="buttons reveal">
         <a class="btn btn-cf" href={siteConfig.downloads.curseforge} target="_blank" rel="noopener"><small>{t.officialDownload}</small>CurseForge</a>

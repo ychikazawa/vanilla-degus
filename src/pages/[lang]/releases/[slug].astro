@@ -24,14 +24,14 @@ if (localized.body === null) {
   Content = (await render(entry)).Content;
 }
 const paragraphs = localized.body?.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean) ?? [];
-const alternates = Object.fromEntries(languages.map((locale) => [locale, `/${locale}/releases/${release.data.slug}/`]));
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/releases/${release.data.slug}/`]));
 const major = ['2.0.0', '1.5.0'].includes(release.data.version);
 const isNew = release.data.version === '2.0.1';
 ---
-<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
+<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
   <section id="releases" aria-label={ui[lang].releases}>
     <div class="rel-wrap">
-      <a class="back" href={`/${lang}/releases/`}>{ui[lang].allReleases}</a>
+      <a class="back" href={`/vanilla-degus/${lang}/releases/`}>{ui[lang].allReleases}</a>
       <article class="rel">
         <div class="ver">
           <b>v{release.data.version}</b>
@@ -52,14 +52,14 @@ const isNew = release.data.version === '2.0.1';
         {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={localized.coverAlt ?? ''} loading="lazy" /></span></figure>}
         {release.data.version === '2.0.1' && (
           <div class="actions">
-            <a class="crosslink" href={`/${lang}/releases/2-0-0/`}>{ui[lang].about200}</a>
+            <a class="crosslink" href={`/vanilla-degus/${lang}/releases/2-0-0/`}>{ui[lang].about200}</a>
           </div>
         )}
         <DownloadMatrix version={release.data.version} lang={lang} />
       </article>
       <nav class="rel-nav" aria-label={ui[lang].otherVersions}>
-        {newer ? <a href={`/${lang}/releases/${newer.data.slug}/`}>← v{newer.data.version}</a> : <span class="spacer"></span>}
-        {older && <a href={`/${lang}/releases/${older.data.slug}/`}>v{older.data.version} →</a>}
+        {newer ? <a href={`/vanilla-degus/${lang}/releases/${newer.data.slug}/`}>← v{newer.data.version}</a> : <span class="spacer"></span>}
+        {older && <a href={`/vanilla-degus/${lang}/releases/${older.data.slug}/`}>v{older.data.version} →</a>}
       </nav>
     </div>
   </section>
