@@ -4,7 +4,7 @@ import type { Language } from '../config/site';
 export const ui = {
   "en": {
     "releases": "Releases",
-    "homeTitle": "Vanilla Degus | A little company in Minecraft",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Meet, tame, and care for degus in Minecraft. Six coat colors, dancing companions, and Degu's Grace. Available for Fabric, Forge, and NeoForge.",
     "releasesTitle": "Releases | Vanilla Degus",
     "releasesDescription": "Every Vanilla Degus update since 2021 — release notes and downloads for Fabric, Forge, and NeoForge.",
@@ -24,7 +24,7 @@ export const ui = {
   },
   "ja": {
     "releases": "リリース",
-    "homeTitle": "Vanilla Degus | Minecraft に、小さな相棒を",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Minecraft でデグーと出会い、なつかせて、一緒に暮らそう。六つの毛色、踊る相棒、デグーの好意。Fabric / Forge / NeoForge 対応。",
     "releasesTitle": "リリース | Vanilla Degus",
     "releasesDescription": "2021年からの Vanilla Degus 全アップデート。リリースノートとダウンロード（Fabric・Forge・NeoForge）。",
@@ -44,7 +44,7 @@ export const ui = {
   },
   "de": {
     "releases": "Versionen",
-    "homeTitle": "Vanilla Degus | Ein bisschen Gesellschaft in Minecraft",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Triff Degus in Minecraft, zähme sie und kümmere dich um sie. Sechs Fellfarben, tanzende Begleiter und die Gunst der Degus. Für Fabric, Forge und NeoForge.",
     "releasesTitle": "Versionen | Vanilla Degus",
     "releasesDescription": "Jedes Vanilla-Degus-Update seit 2021 — Versionshinweise und Downloads für Fabric, Forge und NeoForge.",
@@ -64,7 +64,7 @@ export const ui = {
   },
   "es": {
     "releases": "Versiones",
-    "homeTitle": "Vanilla Degus | Un poco de compañía en Minecraft",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Conoce, domestica y cuida degús en Minecraft. Seis colores de pelaje, compañeros que bailan y la Gracia del degú. Disponible para Fabric, Forge y NeoForge.",
     "releasesTitle": "Versiones | Vanilla Degus",
     "releasesDescription": "Todas las actualizaciones de Vanilla Degus desde 2021: notas de versión y descargas para Fabric, Forge y NeoForge.",
@@ -84,7 +84,7 @@ export const ui = {
   },
   "fr": {
     "releases": "Versions",
-    "homeTitle": "Vanilla Degus | Un peu de compagnie dans Minecraft",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Rencontrez, apprivoisez et prenez soin de degus dans Minecraft. Six couleurs de pelage, des compagnons qui dansent et la Grâce du degu. Disponible pour Fabric, Forge et NeoForge.",
     "releasesTitle": "Versions | Vanilla Degus",
     "releasesDescription": "Toutes les mises à jour de Vanilla Degus depuis 2021 : notes de version et téléchargements pour Fabric, Forge et NeoForge.",
@@ -104,7 +104,7 @@ export const ui = {
   },
   "it": {
     "releases": "Versioni",
-    "homeTitle": "Vanilla Degus | Una piccola compagnia in Minecraft",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Incontra, addomestica e prenditi cura dei degu in Minecraft. Sei colori di mantello, compagni che ballano e la Grazia del degu. Disponibile per Fabric, Forge e NeoForge.",
     "releasesTitle": "Versioni | Vanilla Degus",
     "releasesDescription": "Ogni aggiornamento di Vanilla Degus dal 2021 — note di rilascio e download per Fabric, Forge e NeoForge.",
@@ -124,7 +124,7 @@ export const ui = {
   },
   "ko": {
     "releases": "릴리스",
-    "homeTitle": "Vanilla Degus | Minecraft 속 작은 동반자",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "Minecraft에서 데구를 만나고, 길들이고, 돌보세요. 여섯 가지 털 색상, 춤추는 동반자, 그리고 데구의 호의. Fabric, Forge, NeoForge 지원.",
     "releasesTitle": "릴리스 | Vanilla Degus",
     "releasesDescription": "2021년 이후 Vanilla Degus의 모든 업데이트 — Fabric, Forge, NeoForge용 릴리스 노트와 다운로드.",
@@ -144,7 +144,7 @@ export const ui = {
   },
   "zh-cn": {
     "releases": "版本",
-    "homeTitle": "Vanilla Degus | Minecraft 里小小的陪伴",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "在 Minecraft 里遇见、驯服并照顾八齿鼠。六种毛色、会跳舞的伙伴，还有八齿鼠的好意。支持 Fabric、Forge 和 NeoForge。",
     "releasesTitle": "版本发布 | Vanilla Degus",
     "releasesDescription": "Vanilla Degus 自 2021 年以来的每一次更新——Fabric、Forge 和 NeoForge 的更新说明与下载。",
@@ -164,7 +164,7 @@ export const ui = {
   },
   "zh-tw": {
     "releases": "版本",
-    "homeTitle": "Vanilla Degus | Minecraft 裡的一點陪伴",
+    "homeTitle": "Vanilla Degus | Minecraft mod",
     "homeDescription": "在 Minecraft 裡遇見、馴服並照顧八齒鼠。六種毛色、會跳舞的夥伴，還有八齒鼠的好意。支援 Fabric、Forge 和 NeoForge。",
     "releasesTitle": "版本發布 | Vanilla Degus",
     "releasesDescription": "Vanilla Degus 自 2021 年以來的每一次更新——Fabric、Forge 和 NeoForge 的更新說明與下載。",
