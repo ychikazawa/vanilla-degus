@@ -1,24 +1,45 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import EmptyState from '../../../components/EmptyState.astro';
-import ReleaseCard from '../../../components/ReleaseCard.astro';
-import Icon from '../../../components/Icon.astro';
+import LoaderTags from '../../../components/LoaderTags.astro';
 import { languages, type Language } from '../../../config/site';
 import { ui } from '../../../i18n/ui';
-import { publishedReleases } from '../../../lib/releases';
+import { allVersions, formatDate, localizedRelease } from '../../../lib/releases';
+
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Language;
-const t = ui[lang];
-const releases = await publishedReleases(lang);
+const versions = await allVersions();
+const releases = await Promise.all(versions.map(async (r) => ({
+  ...r,
+  localized: (await localizedRelease(r.data.version, lang))!,
+})));
+const major = new Set(['2.0.0', '1.5.0']);
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/releases/`]));
 ---
-<Layout lang={lang} title={t.releasesTitle} description={t.releasesDescription} path={`/${lang}/releases/`} alternates={{ en: '/en/releases/', ja: '/ja/releases/' }} section="releases">
-  <div class="container releases-page">
-    <header class="page-heading"><p class="eyebrow"><Icon name="leaf" size={16} />{t.releases}</p><h1>{t.releasesHeading}</h1><p>{t.releasesIntro}</p><a class="text-link" href={`/${lang}/rss.xml`}><Icon name="rss" size={18} />{t.rss}</a></header>
-    <section aria-label={t.releaseNotes}>
-      <h2 class="sr-only">{t.releaseNotes}</h2>
-      {releases.length ? <div class="release-grid">{releases.map((release) => <ReleaseCard release={release} />)}</div> : <EmptyState lang={lang} />}
-    </section>
-  </div>
+<Layout lang={lang} title={ui[lang].releasesTitle} description={ui[lang].releasesDescription} path={`/vanilla-degus/${lang}/releases/`} section="releases" alternates={alternates}>
+  <section id="releases" aria-label={ui[lang].releases}>
+    <div class="rel-wrap">
+      <a class="back" href={`/vanilla-degus/${lang}/`}>{ui[lang].backHome}</a>
+      <h1>{ui[lang].releases}</h1>
+      <p class="rel-intro">{ui[lang].releasesIntro}</p>
+      <ol class="timeline">
+        {releases.map((r, i) => (
+          <li class={major.has(r.data.version) ? 'major' : undefined}>
+            <a class="rel-card" href={`/vanilla-degus/${lang}/releases/${r.data.slug}/`}>
+              <span class="row">
+                <span class="ver">v{r.data.version}</span>
+                {i === 0 && <span class="tag-new">NEW</span>}
+                {major.has(r.data.version) && <span class="tag-major">{ui[lang].majorUpdate}</span>}
+                <time datetime={r.data.publishedAt.toISOString()}>{formatDate(r.data.publishedAt, lang)}</time>
+                <span class="arrow" aria-hidden="true">→</span>
+              </span>
+              <h2>{r.localized.title}</h2>
+              <span class="compat">Minecraft {r.data.minecraftVersions.join(', ')}<LoaderTags loaders={r.data.loaders} /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 </Layout>

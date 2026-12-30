@@ -1,0 +1,65 @@
+---
+import downloads from '../data/downloads.json';
+import type { Language } from '../config/site';
+import { ui } from '../i18n/ui';
+
+interface Props { version: string; lang: Language }
+const { version, lang } = Astro.props;
+type Cell = { mcLabel: string; mcVersions: string[]; curseforge: string | null; modrinth: string | null };
+const data = (downloads as Record<string, Record<string, Record<string, Cell>>>)[version] ?? {};
+const loaderOrder = ['Fabric', 'Forge', 'NeoForge'] as const;
+const loaderDots: Record<string, string> = { Fabric: '#55833c', Forge: '#7c4a24', NeoForge: '#c06a3b' };
+const loaders = loaderOrder.filter((loader) => data[loader]);
+
+function mcKeySort(a: string, b: string) {
+  const pa = a.replace('-Snapshot', '').split('.').map(Number);
+  const pb = b.replace('-Snapshot', '').split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pb[i] ?? 0) - (pa[i] ?? 0);
+    if (d) return d;
+  }
+  return a.includes('Snapshot') ? 1 : -1;
+}
+const keys = [...new Set(loaders.flatMap((l) => Object.keys(data[l])))].sort(mcKeySort);
+const rows = keys.map((key) => {
+  const cells = loaders.map((l) => data[l][key] as Cell | undefined);
+  const label = cells.filter(Boolean).map((c) => c!.mcLabel).sort((a, b) => b.length - a.length)[0] ?? key;
+  return { key, label, cells };
+});
+---
+{loaders.length > 0 && (
+  <div class="dl">
+    <p class="dl-title">{ui[lang].download}</p>
+    <p class="dl-sub">{ui[lang].downloadSub}</p>
+    <div class={`dl-scroll dl-cols-${loaders.length}`}>
+      <table class="dl-table">
+        <thead>
+          <tr>
+            <th scope="col">Minecraft</th>
+            {loaders.map((loader) => <th scope="col"><i class="dot" style={`--dot:${loaderDots[loader]}`}></i>{loader}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {row.cells.map((cell, i) => (
+                <td>
+                  {cell && (cell.curseforge || cell.modrinth) ? (
+                    <>
+                      {cell.mcLabel !== row.label && <span class="dl-cell-label">{cell.mcLabel}</span>}
+                      <span class="dl-links">
+                        {cell.curseforge && <a class="dl-link dl-link-cf" href={`https://www.curseforge.com/minecraft/mc-mods/vanilla-degus/files/${cell.curseforge}`} target="_blank" rel="noopener" aria-label={`CurseForge — ${loaders[i]} / Minecraft ${cell.mcLabel} / v${version}`}>CurseForge<span class="ext">↗</span></a>}
+                        {cell.modrinth && <a class="dl-link dl-link-mr" href={`https://modrinth.com/mod/vanilla-degus/version/${cell.modrinth}`} target="_blank" rel="noopener" aria-label={`Modrinth — ${loaders[i]} / Minecraft ${cell.mcLabel} / v${version}`}>Modrinth<span class="ext">↗</span></a>}
+                      </span>
+                    </>
+                  ) : <span class="dl-none" aria-label={ui[lang].notAvailable}>—</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}

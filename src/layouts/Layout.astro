@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import Icon from '../components/Icon.astro';
-import { absoluteUrl, type Language } from '../config/site';
+import { absoluteUrl, hreflangOf, languageNames, languages, ogLocaleOf, type Language } from '../config/site';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -16,117 +15,110 @@ interface Props {
 }
 const { lang, title, description, path, section = 'home', noindex = false, article } = Astro.props;
 const t = ui[lang];
-const alternates = Astro.props.alternates ?? { en: '/en/', ja: '/ja/' };
+const alternates = Astro.props.alternates
+  ?? Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/`]));
 const canonical = absoluteUrl(path);
+const dots = [
+  ['top', 'Home', 'トップ'], ['meet', 'Meet', '出会い'], ['coats', 'Coats', '毛色'],
+  ['babies', 'Babies', '赤ちゃん'], ['dance', 'Dance', 'ダンス'], ['treats', 'Treats', 'おやつ'],
+  ['grace', "Degu's Grace", 'デグーの好意'], ['update', "What's new", '新着'], ['download', 'Download', 'ダウンロード'],
+] as const;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={hreflangOf[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
-    {Object.entries(alternates).map(([locale, url]) => <link rel="alternate" hreflang={locale} href={absoluteUrl(url)} />)}
+    {Object.entries(alternates).map(([locale, url]) => <link rel="alternate" hreflang={hreflangOf[locale as Language]} href={absoluteUrl(url)} />)}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.en)} />}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Vanilla Degus" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
-    {Object.keys(alternates).filter((locale) => locale !== lang).map((locale) => <meta property="og:locale:alternate" content={locale === 'ja' ? 'ja_JP' : 'en_US'} />)}
+    <meta property="og:locale" content={ogLocaleOf[lang]} />
     <meta property="og:image" content={absoluteUrl('/social.png')} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Vanilla Degus — ${t.footerLine}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteUrl('/social.png')} />
-    <meta name="twitter:image:alt" content={`Vanilla Degus — ${t.footerLine}`} />
     {article && <meta property="article:published_time" content={article.published} />}
     {article?.updated && <meta property="article:modified_time" content={article.updated} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`Vanilla Degus — ${t.releases}`} href={`/${lang}/rss.xml`} />
+    <link rel="icon" href="/vanilla-degus/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/vanilla-degus/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/vanilla-degus/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/vanilla-degus/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`Vanilla Degus — ${t.releases}`} href={`/vanilla-degus/${lang}/rss.xml`} />
     <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
-          ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } catch {}
+      // Skeleton screens: mark image wrappers loaded/error (capture phase, before body parses)
+      document.addEventListener('load', (e) => { const t = e.target; if (t instanceof HTMLImageElement) t.closest('.img-skel')?.classList.add('is-loaded'); }, true);
+      document.addEventListener('error', (e) => { const t = e.target; if (t instanceof HTMLImageElement) t.closest('.img-skel')?.classList.add('is-error'); }, true);
+      addEventListener('DOMContentLoaded', () => document.querySelectorAll('.img-skel img').forEach((img) => {
+        if (img.complete) img.closest('.img-skel')?.classList.add(img.naturalWidth ? 'is-loaded' : 'is-error');
+      }));
     </script>
-    <slot name="head" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">{t.skip}</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href={`/${lang}/`} aria-label={`Vanilla Degus — ${t.home}`}>
-          <img src="/favicon.svg" width="40" height="40" alt="" />
-          <span>Vanilla <span class="brand-light">Degus</span><small>MINECRAFT MOD</small></span>
-        </a>
-        <nav class="main-nav" aria-label={t.navigation}>
-          <a href={`/${lang}/`} aria-current={section === 'home' ? 'page' : undefined}>{t.home}</a>
-          <a href={`/${lang}/releases/`} aria-current={section === 'releases' ? 'page' : undefined}>{t.releases}</a>
-        </nav>
-        <div class="header-controls">
-          <nav class="language-switch" aria-label={t.language}>
-            {(['en', 'ja'] as const).map((locale) => (
-              <a href={alternates[locale] ?? `/${locale}/releases/`} lang={locale} hreflang={locale} aria-current={locale === lang ? 'true' : undefined} title={!alternates[locale] ? ui[locale].untranslated : undefined}>{locale === 'en' ? 'EN' : '日本語'}</a>
-            ))}
-          </nav>
-          <button class="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false" hidden>
-            <span class="theme-sun"><Icon name="sun" /></span>
-            <span class="theme-moon"><Icon name="moon" /></span>
-          </button>
+  <body class={section === 'releases' ? 'show-releases' : undefined}>
+    <div class="controls">
+      <a href={`/vanilla-degus/${lang}/releases/`} id="rel-link">{t.releases}</a>
+      <div class="lang-menu">
+        <button type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label={t.language}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        </button>
+        <div class="lang-list" id="lang-list" hidden>
+          {languages.map((locale) => (
+            <a href={alternates[locale] ?? `/vanilla-degus/${locale}/releases/`} aria-current={lang === locale ? 'true' : undefined} lang={hreflangOf[locale]}>
+              <span>{languageNames[locale]}</span>{lang === locale && <span class="check" aria-hidden="true">✓</span>}
+            </a>
+          ))}
         </div>
       </div>
-    </header>
-    <main id="main" tabindex="-1"><slot /></main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <div>
-            <a class="brand" href={`/${lang}/`}><img src="/favicon.svg" width="34" height="34" alt="" /><span>Vanilla <span class="brand-light">Degus</span></span></a>
-            <p>{t.footerLine}</p>
-          </div>
-          <nav aria-label={lang === 'ja' ? 'フッター' : 'Footer'}>
-            <a href={`/${lang}/#downloads`}>{t.download}</a>
-            <a href={`/${lang}/releases/`}>{t.releases}</a>
-            <a href={`/${lang}/rss.xml`}>RSS <Icon name="rss" size={14} /></a>
-          </nav>
-        </div>
-        <div class="footer-bottom">
-          <p>{t.disclaimer}</p>
-          <p class="domain-note"><Icon name="leaf" size={15} />{t.domain}</p>
-        </div>
+    </div>
+    {section === 'home' && (
+      <nav class="dots" aria-label="Sections">
+        {dots.map(([target, en, ja], i) => (
+          <button type="button" data-target={target} class={i === 0 ? 'active' : undefined}><span>{lang === 'ja' ? ja : en}</span></button>
+        ))}
+      </nav>
+    )}
+    <slot />
+    <footer>
+      <div class="inner">
+        <nav>
+          <a href="https://www.paypal.com/ncp/payment/CSQH3YELX7SBG" target="_blank" rel="noopener">{t.paypal}</a>
+        </nav>
+        <p class="legal">{t.legal}</p>
       </div>
     </footer>
-    <script>
-      const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-      const media = matchMedia('(prefers-color-scheme: dark)');
-      let chosen: string | null = null;
-      try { chosen = localStorage.getItem('theme'); } catch {}
-      function update(dark: boolean) {
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        button?.setAttribute('aria-pressed', String(dark));
-      }
-      update(document.documentElement.dataset.theme
-        ? document.documentElement.dataset.theme === 'dark' : media.matches);
-      if (button) {
-        button.hidden = false;
-        button.addEventListener('click', () => {
-          const dark = document.documentElement.dataset.theme !== 'dark';
-          chosen = dark ? 'dark' : 'light';
-          update(dark);
-          try { localStorage.setItem('theme', chosen); } catch {}
-        });
-      }
-      media.addEventListener('change', (event) => {
-        if (chosen !== 'light' && chosen !== 'dark') update(event.matches);
+    <script is:inline>
+      const controls = document.querySelector('.controls');
+      const onScroll = () => controls?.classList.toggle('scrolled', scrollY > innerHeight * 0.82);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      const langBtn = document.getElementById('lang-btn');
+      const langList = document.getElementById('lang-list');
+      langBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langList.hidden;
+        langList.hidden = !open;
+        langBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => {
+        if (!langList.hidden && !e.target.closest('.lang-menu')) {
+          langList.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !langList.hidden) {
+          langList.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+          langBtn.focus();
+        }
       });
     </script>
   </body>

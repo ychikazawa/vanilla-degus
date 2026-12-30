@@ -12,6 +12,10 @@ const releases = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
+    cover: z.object({
+      src: z.string().regex(/^\/(?!\/)/),
+      alt: z.string().min(1),
+    }).optional(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     version: z.string().min(1),

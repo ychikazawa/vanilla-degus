@@ -1,0 +1,214 @@
+---
+import { siteConfig, type Language } from '../config/site';
+import { home } from '../i18n/home';
+import { ui } from '../i18n/ui';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const h = home[lang];
+const t = ui[lang];
+const biomes = [
+  { name: h.desert, dot: '#e0c48f', img: '/vanilla-degus/spawn-desert-2026.svg', alt: h.spawnAltDesert },
+  { name: h.savanna, dot: '#b9b356', img: '/vanilla-degus/spawn-savanna-2026.svg', alt: h.spawnAltSavanna },
+  { name: h.badlands, dot: '#c06a3b', img: '/vanilla-degus/spawn-badlands-2026.svg', alt: h.spawnAltBadlands },
+  { name: h.meadow, dot: '#6fae4e', img: '/vanilla-degus/spawn-meadow-2026.svg', alt: h.spawnAltMeadow },
+  { name: h.stonyPeaks, dot: '#8d9299', img: '/vanilla-degus/spawn-stonypeak-02.svg', alt: h.spawnAltStony },
+];
+const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`;
+---
+<main id="home">
+  <header class="hero" id="top">
+    <div class="hero-media">
+      <span class="img-skel"><img src="/vanilla-degus/hero-meadow-05.svg" alt={h.heroAlt} fetchpriority="high" width="2048" height="1280"></span>
+    </div>
+    <div class="hero-copy">
+      <h1><span class="logo-vanilla">VANILLA</span><span class="logo-degus">DEGUS</span></h1>
+      <p class="tag">{h.tagline}</p>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,72 480,84 720,56 C960,28 1200,12 1440,52 L1440,90 L0,90 Z" fill="#fbf8f1"/></svg>
+  </header>
+
+  <section class="hero-download" aria-label={t.officialDownload}>
+    <div class="wrap">
+      <div class="buttons">
+        <a class="btn btn-cf" href={siteConfig.downloads.curseforge} target="_blank" rel="noopener"><small>{t.officialDownload}</small>CurseForge</a>
+        <a class="btn btn-mr" href={siteConfig.downloads.modrinth} target="_blank" rel="noopener"><small>{t.officialDownload}</small>Modrinth</a>
+      </div>
+      <p class="hero-dl-note">Fabric / Forge / NeoForge</p>
+    </div>
+  </section>
+
+  <section class="story" id="meet">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.meetH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.meetP}</p>
+      </div>
+      <div class="biome-gallery">
+        {biomes.map((b, i) => (
+          <figure class={`postcard biome-card reveal ${i < 2 ? 'biome-large' : ''} ${i % 2 ? 'tilt-r' : 'tilt-l'}`}>
+            <span class="img-skel"><img src={b.img} alt={b.alt} loading="lazy" width="1600" height="1000"></span>
+            <figcaption><i style={`--dot:${b.dot}`}></i>{b.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="coats">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.coatsH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.coatsP}</p>
+      </div>
+      <div class="coats-grid">
+        <figure class="postcard tilt-r reveal">
+          <span class="img-skel"><img src="/vanilla-degus/4colors.png" alt={h.coatsAlt1} loading="lazy" width="2869" height="1118"></span>
+        </figure>
+        <figure class="postcard tilt-l reveal">
+          <span class="img-skel"><img src="/vanilla-degus/white-and-black.png" alt={h.coatsAlt2} loading="lazy" width="3360" height="2100"></span>
+        </figure>
+      </div>
+      <div class="names reveal"><span><i style="--dot:#8a5a33"></i>Agouti</span><span><i style="--dot:#7d8a99"></i>Blue</span><span><i style="--dot:#d9b98a"></i>Sand</span><span><i style="--dot:linear-gradient(135deg,#8a5a33 50%,#ffffff 50%)"></i>Agoutipied</span><span><i style="--dot:#2b2320"></i>Black</span><span><i style="--dot:#ffffff"></i>White</span></div>
+    </div>
+  </section>
+
+  <section class="story" id="babies">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.babiesH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.babiesP}</p>
+      </div>
+      <div class="family-media">
+        <figure class="postcard family-main tilt-l reveal">
+          <span class="img-skel"><img src="/vanilla-degus/degu-babies.png" alt={h.babiesAlt} loading="lazy" width="2177" height="1035"></span>
+        </figure>
+        <figure class="postcard family-small tilt-r reveal">
+          <span class="img-skel"><img src="/vanilla-degus/degu-baby.png" alt={h.babyAlt} loading="lazy" width="846" height="529"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="dance">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.danceH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.danceP}</p>
+      </div>
+      <figure class="postcard tilt-l reveal">
+        <span class="img-skel"><img src="/vanilla-degus/dance.gif" alt={h.danceAlt} loading="lazy" width="1500" height="841"></span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="story" id="treats">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.treatsH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.treatsP}</p>
+      </div>
+      <figure class="postcard tilt-r reveal">
+        <span class="img-skel"><img src="/vanilla-degus/fat-degu.png" alt={h.treatsAlt} loading="lazy" width="1580" height="874"></span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="story" id="grace">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.graceH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.graceP}</p>
+      </div>
+      <div class="photo-pair grace-pair">
+        <figure class="postcard tilt-l reveal">
+          <span class="img-skel"><img src="/vanilla-degus/degusgrace.gif" alt={h.graceAlt1} loading="lazy" width="640" height="338"></span>
+        </figure>
+        <figure class="postcard tilt-r reveal">
+          <span class="img-skel"><img src="/vanilla-degus/degu-grace-2.png" alt={h.graceAlt2} loading="lazy" width="2390" height="1172"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="update" id="update">
+    <div class="wrap">
+      <div class="panel">
+        <div class="head reveal">
+          <h2>{h.updateH}</h2>
+          <p>{h.updateP}</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <figure>
+              <span class="img-skel"><img src="/vanilla-degus/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
+            </figure>
+            <h3>{h.sandH}</h3>
+            <p>{h.sandP}</p>
+          </article>
+          <article class="card reveal">
+            <figure>
+              <span class="img-skel"><img src="/vanilla-degus/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
+            </figure>
+            <h3>{h.stashH}</h3>
+            <p>{h.stashP}</p>
+          </article>
+          <article class="card reveal">
+            <figure>
+              <span class="img-skel"><img src="/vanilla-degus/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
+            </figure>
+            <h3>{h.begH}</h3>
+            <p>{h.begP}</p>
+          </article>
+        </div>
+        <div class="chips reveal">
+          <span>Excavated Sand / Red Sand / Gravel</span>
+          <span>{h.chipClean}</span>
+          <span>{h.chipAnim}</span>
+          <span>{h.chipFood}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{h.downloadH}</h2>
+        <Fragment set:html={squiggle('#cfe3bd')} />
+        <p>{h.downloadP}</p>
+      </div>
+      <figure class="postcard tilt-r reveal">
+        <span class="img-skel"><img src="/vanilla-degus/meadow-baby-2026.svg" alt={h.downloadAlt} loading="lazy" width="2048" height="1280"></span>
+      </figure>
+      <div class="buttons reveal">
+        <a class="btn btn-cf" href={siteConfig.downloads.curseforge} target="_blank" rel="noopener"><small>{t.officialDownload}</small>CurseForge</a>
+        <a class="btn btn-mr" href={siteConfig.downloads.modrinth} target="_blank" rel="noopener"><small>{t.officialDownload}</small>Modrinth</a>
+      </div>
+      <p class="dl-note">{h.dlNote}</p>
+    </div>
+  </section>
+</main>
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  const dots = document.querySelectorAll<HTMLButtonElement>('.dots button');
+  dots.forEach((d) => d.addEventListener('click', () => {
+    document.getElementById(d.dataset.target!)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }));
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) dots.forEach((d) => d.classList.toggle('active', d.dataset.target === e.target.id));
+  }), { rootMargin: '-42% 0px -50% 0px' });
+  dots.forEach((d) => { const el = document.getElementById(d.dataset.target!); if (el) spy.observe(el); });
+</script>

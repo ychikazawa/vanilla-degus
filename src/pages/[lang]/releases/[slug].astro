@@ -1,59 +1,66 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
-import Icon from '../../../components/Icon.astro';
-import { absoluteUrl, type Language } from '../../../config/site';
+import LoaderTags from '../../../components/LoaderTags.astro';
+import DownloadMatrix from '../../../components/DownloadMatrix.astro';
+import { languages, type Language } from '../../../config/site';
 import { ui } from '../../../i18n/ui';
-import { publishedReleases, releasePath, formatDate, type Release } from '../../../lib/releases';
+import { allVersions, formatDate, localizedRelease, publishedReleases, type Release } from '../../../lib/releases';
 
 export async function getStaticPaths() {
-  const releases = await publishedReleases();
-  return releases.map((release) => ({
-    params: { lang: release.data.lang, slug: release.data.slug },
-    props: {
-      release,
-      alternates: Object.fromEntries(releases
-        .filter((other) => other.data.translationKey === release.data.translationKey)
-        .map((other) => [other.data.lang, releasePath(other)])),
-    },
-  }));
+  const versions = await allVersions();
+  return languages.flatMap((lang) => versions.map((release, idx) => ({
+    params: { lang, slug: release.data.slug },
+    props: { lang, release, newer: versions[idx - 1], older: versions[idx + 1] },
+  })));
 }
-interface Props { release: Release; alternates: Partial<Record<Language, string>> }
-const { release, alternates } = Astro.props;
-const { data } = release;
-const lang = data.lang;
-const t = ui[lang];
-const { Content } = await render(release);
-const path = releasePath(release);
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: data.title,
-  description: data.description,
-  datePublished: data.publishedAt.toISOString(),
-  dateModified: (data.updatedAt ?? data.publishedAt).toISOString(),
-  inLanguage: lang,
-  url: absoluteUrl(path),
-  mainEntityOfPage: absoluteUrl(path),
-  image: absoluteUrl('/social.png'),
-  author: { '@type': 'Organization', name: 'Vanilla Degus', url: absoluteUrl(`/${lang}/`) },
-  about: { '@type': 'SoftwareApplication', name: 'Vanilla Degus', softwareVersion: data.version, applicationCategory: 'GameApplication' },
-};
+interface Props { lang: Language; release: Release; newer?: Release; older?: Release }
+const { lang, release, newer, older } = Astro.props;
+const localized = (await localizedRelease(release.data.version, lang))!;
+// en/ja render the markdown body; other languages render translated paragraphs/bullets.
+let Content: Awaited<ReturnType<typeof render>>['Content'] | null = null;
+if (localized.body === null) {
+  const entry = (await publishedReleases(lang as 'en' | 'ja')).find((r) => r.data.version === release.data.version)!;
+  Content = (await render(entry)).Content;
+}
+const paragraphs = localized.body?.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean) ?? [];
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/releases/${release.data.slug}/`]));
+const major = ['2.0.0', '1.5.0'].includes(release.data.version);
+const isNew = release.data.version === '2.0.1';
 ---
-<Layout lang={lang} title={`${data.title} — Vanilla Degus`} description={data.description} path={path} alternates={alternates} section="releases" article={{ published: data.publishedAt.toISOString(), updated: data.updatedAt?.toISOString() }}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
-  <article class="container article-page">
-    <a class="text-link back-link" href={`/${lang}/releases/`}><span aria-hidden="true">←</span>{t.back}</a>
-    <header class="page-heading"><p class="eyebrow">{t.releaseNotes} · v{data.version}</p><h1>{data.title}</h1><p>{data.description}</p></header>
-    <dl class="release-details">
-      <div><dt>{t.published}</dt><dd><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt, lang)}</time></dd></div>
-      {data.updatedAt && <div><dt>{t.updated}</dt><dd><time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt, lang)}</time></dd></div>}
-      <div><dt>{t.modVersion}</dt><dd>{data.version}</dd></div>
-      <div><dt>{t.minecraft}</dt><dd>{data.minecraftVersions.join(' / ')}</dd></div>
-      <div><dt>{t.loaders}</dt><dd>{data.loaders.join(' / ')}</dd></div>
-      <div><dt>{t.breaking}</dt><dd>{data.breaking ? t.breakingYes : t.breakingNo}</dd></div>
-    </dl>
-    <div class="prose"><Content /></div>
-    <aside class="article-download"><h2>{t.download}</h2><p>{t.compatibilityText}</p><a class="button button-primary" href={`/${lang}/#downloads`}>{t.official}<Icon name="arrow" size={18} /></a></aside>
-  </article>
+<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
+  <section id="releases" aria-label={ui[lang].releases}>
+    <div class="rel-wrap">
+      <a class="back" href={`/vanilla-degus/${lang}/releases/`}>{ui[lang].allReleases}</a>
+      <article class="rel">
+        <div class="ver">
+          <b>v{release.data.version}</b>
+          {isNew && <span class="tag-new">NEW</span>}
+          {major && <span class="tag-major">{ui[lang].majorUpdate}</span>}
+        </div>
+        <h2>{localized.title}</h2>
+        <div class="meta">
+          <span>{formatDate(release.data.publishedAt, lang)}</span>
+          <span>Minecraft {release.data.minecraftVersions.join(', ')}</span>
+          <LoaderTags loaders={release.data.loaders} />
+        </div>
+        {Content ? <Content /> : paragraphs.map((block) => (
+          block.startsWith('- ')
+            ? <ul>{block.split('\n').map((line) => <li>{line.replace(/^- /, '')}</li>)}</ul>
+            : <p>{block}</p>
+        ))}
+        {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={localized.coverAlt ?? ''} loading="lazy" /></span></figure>}
+        {release.data.version === '2.0.1' && (
+          <div class="actions">
+            <a class="crosslink" href={`/vanilla-degus/${lang}/releases/2-0-0/`}>{ui[lang].about200}</a>
+          </div>
+        )}
+        <DownloadMatrix version={release.data.version} lang={lang} />
+      </article>
+      <nav class="rel-nav" aria-label={ui[lang].otherVersions}>
+        {newer ? <a href={`/vanilla-degus/${lang}/releases/${newer.data.slug}/`}>← v{newer.data.version}</a> : <span class="spacer"></span>}
+        {older && <a href={`/vanilla-degus/${lang}/releases/${older.data.slug}/`}>v{older.data.version} →</a>}
+      </nav>
+    </div>
+  </section>
 </Layout>
