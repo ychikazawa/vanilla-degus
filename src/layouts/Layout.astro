@@ -96,6 +96,9 @@ const dots = [
       </div>
     </footer>
     <script is:inline>
+      const controls = document.querySelector('.controls');
+      const onScroll = () => controls?.classList.toggle('scrolled', scrollY > innerHeight * 0.82);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
       const langBtn = document.getElementById('lang-btn');
       const langList = document.getElementById('lang-list');
       langBtn?.addEventListener('click', (e) => {

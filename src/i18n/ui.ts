@@ -25,7 +25,7 @@ export const ui = {
   "ja": {
     "releases": "リリース",
     "homeTitle": "Vanilla Degus | Minecraft に、小さな相棒を",
-    "homeDescription": "Minecraft でデグーと出会い、なつかせて、お世話しよう。6つの毛色、踊る相棒、デグーの好意。Fabric・Forge・NeoForge 対応。",
+    "homeDescription": "Minecraft でデグーと出会い、なつかせて、一緒に暮らそう。六つの毛色、踊る相棒、デグーの好意。Fabric / Forge / NeoForge 対応。",
     "releasesTitle": "リリース | Vanilla Degus",
     "releasesDescription": "2021年からの Vanilla Degus 全アップデート。リリースノートとダウンロード（Fabric・Forge・NeoForge）。",
     "legal": "Minecraft の公式製品ではありません。Mojang または Microsoft の承認を受けたものでも、両社と提携したものでもありません。Minecraft は Mojang および Microsoft の商標です。",
@@ -143,7 +143,7 @@ export const ui = {
     "language": "언어"
   },
   "zh-cn": {
-    "releases": "版本发布",
+    "releases": "版本",
     "homeTitle": "Vanilla Degus | Minecraft 里小小的陪伴",
     "homeDescription": "在 Minecraft 里遇见、驯服并照顾八齿鼠。六种毛色、会跳舞的伙伴，还有八齿鼠的好意。支持 Fabric、Forge 和 NeoForge。",
     "releasesTitle": "版本发布 | Vanilla Degus",
@@ -163,7 +163,7 @@ export const ui = {
     "language": "语言"
   },
   "zh-tw": {
-    "releases": "版本發布",
+    "releases": "版本",
     "homeTitle": "Vanilla Degus | Minecraft 裡的一點陪伴",
     "homeDescription": "在 Minecraft 裡遇見、馴服並照顧八齒鼠。六種毛色、會跳舞的夥伴，還有八齒鼠的好意。支援 Fabric、Forge 和 NeoForge。",
     "releasesTitle": "版本發布 | Vanilla Degus",

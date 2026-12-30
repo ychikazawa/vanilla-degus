@@ -35,7 +35,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
       </div>
       <div class="biome-gallery">
         {biomes.map((b, i) => (
-          <figure class={`postcard biome-card reveal ${i < 2 ? 'biome-large' : ''}`}>
+          <figure class={`postcard biome-card reveal ${i < 2 ? 'biome-large' : ''} ${i % 2 ? 'tilt-r' : 'tilt-l'}`}>
             <span class="img-skel"><img src={b.img} alt={b.alt} loading="lazy" width="1600" height="1000"></span>
             <figcaption><i style={`--dot:${b.dot}`}></i>{b.name}</figcaption>
           </figure>
@@ -129,7 +129,6 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     <div class="wrap">
       <div class="panel">
         <div class="head reveal">
-          <span class="badge">v2.0.1</span>
           <h2>{h.updateH}</h2>
           <p>{h.updateP}</p>
         </div>
