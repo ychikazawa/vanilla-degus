@@ -1,0 +1,982 @@
+{
+ "de": {
+  "1.0.0": {
+   "title": "Hallo, Degu",
+   "description": "Die erste Version: Ein zähmbarer Degu kommt zu Minecraft.",
+   "body": "Die erste Version: Ein zähmbarer Degu kommt zu Minecraft.",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "Neue Fellfarben",
+   "description": "Mehrere neue Fellfarben, und Degus fressen öfter Gras.",
+   "body": "Mehrere neue Fellfarben, und Degus fressen öfter Gras.",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "Mixin-Laden behoben",
+   "description": "Mixin-Laden behoben.",
+   "body": "Mixin-Laden behoben.",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "Tanzende Degus",
+   "description": "Degus haben gelernt, zu Jukebox-Musik zu tanzen. Die Spawn-Gewichtung in Wüsten und im Ödland wurde verringert, das Spawnen im Wasser behoben und Schritte aktualisiert.",
+   "body": "Degus haben gelernt, zu Jukebox-Musik zu tanzen. Die Spawn-Gewichtung in Wüsten und im Ödland wurde verringert, das Spawnen im Wasser behoben und Schritte aktualisiert.",
+   "coverAlt": "Degus tanzen neben einer Jukebox in Minecraft."
+  },
+  "1.2.1": {
+   "title": "Rezept- und Beutetabellenfehler behoben",
+   "description": "Fehler in Rezepten und Beutetabellen behoben, die andere Mobs betrafen.",
+   "body": "Fehler in Rezepten und Beutetabellen behoben, die andere Mobs betrafen.",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "Serverfehler behoben",
+   "description": "Ein Fehler in Serverumgebungen wurde behoben.",
+   "body": "Ein Fehler in Serverumgebungen wurde behoben.",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "Fehlende Degu-Geräusche behoben",
+   "description": "Behoben, dass Degu-Geräusche nicht abgespielt wurden.",
+   "body": "Behoben, dass Degu-Geräusche nicht abgespielt wurden.",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "Log-Spam behoben",
+   "description": "„Play Ambient Sound“-Log-Spam behoben.",
+   "body": "\"Play Ambient Sound\"-Log-Spam behoben.",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "Untertitel und neun Sprachen",
+   "description": "Untertitel und Übersetzungen in neun Sprachen. Degus spawnen jetzt auch öfter auf der Savannen-Hochebene.",
+   "body": "Untertitel und Übersetzungen in neun Sprachen. Degus spawnen jetzt auch öfter auf der Savannen-Hochebene.",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "Fehler mit neuerem Forge behoben",
+   "description": "Ein Fehler mit neueren Forge-Versionen wurde behoben.",
+   "body": "Ein Fehler mit neueren Forge-Versionen wurde behoben.",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "Wiesen und steinige Gipfel",
+   "description": "Wiese und Steinige Gipfel sind jetzt Spawn-Biome. Degus können nun mit Löwenzahn, Kakteen und Samen angelockt und geheilt werden.",
+   "body": "Wiese und Steinige Gipfel sind jetzt Spawn-Biome. Degus können nun mit Löwenzahn, Kakteen und Samen angelockt und geheilt werden.",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Black und White kommen dazu",
+   "description": "Die Fellfarben Black und White gehören jetzt zur Familie, dazu Fallresistenz und die Angewohnheit, Kämpfen aus dem Weg zu gehen. Ein Fehler, der das Tanzen stoppte, wurde ebenfalls behoben.",
+   "body": "Die Fellfarben Black und White gehören jetzt zur Familie, dazu Fallresistenz und die Angewohnheit, Kämpfen aus dem Weg zu gehen. Ein Fehler, der das Tanzen stoppte, wurde ebenfalls behoben.",
+   "coverAlt": "Ein White- und ein Black-Degu sitzen nebeneinander in Minecraft."
+  },
+  "1.4.1": {
+   "title": "Traditionelles Chinesisch (Taiwan)",
+   "description": "Eine Übersetzung ins traditionelle Chinesisch (Taiwan) wurde hinzugefügt.",
+   "body": "Eine Übersetzung ins traditionelle Chinesisch (Taiwan) wurde hinzugefügt.",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "Pummelige Degus und die Gunst der Degus",
+   "description": "Ein großes Update. Degus können jetzt dick werden — zu viele süße Leckerbissen genügen. Auch Glück ist da: Ein glücklicher Degu gewährt die Gunst der Degus, und Spieler können Gras fressen wie ein Degu.",
+   "body": "Ein großes Update. Degus können jetzt dick werden — zu viele süße Leckerbissen genügen. Auch Glück ist da: Ein glücklicher Degu gewährt die Gunst der Degus, und Spieler können Gras fressen wie ein Degu.",
+   "coverAlt": "Ein fettleibiger White-Degu in Minecraft."
+  },
+  "1.5.1": {
+   "title": "Unterstützung für Domestication Innovation",
+   "description": "Unterstützung für Domestication Innovation — Folgen, Umherwandern und Warten.",
+   "body": "Unterstützung für Domestication Innovation — Folgen, Umherwandern und Warten.",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "Ein paar Degus mehr",
+   "description": "Eine etwas höhere Spawn-Rate und eine kleine Korrektur.",
+   "body": "Eine etwas höhere Spawn-Rate und eine kleine Korrektur.",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "Ein Gesicht für das Spawn-Ei.",
+   "description": "Die Textur des Degu-Spawn-Eis wurde hinzugefügt. Die Interaktion von Degu-Babys mit Zuchtgegenständen entspricht nun der von Vanilla-Katzen und -Wölfen.",
+   "body": "Die Textur des Degu-Spawn-Eis wurde hinzugefügt. Die Interaktion von Degu-Babys mit Zuchtgegenständen entspricht nun der von Vanilla-Katzen und -Wölfen.",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "Spawnen, wie du es magst",
+   "description": "Die Spawn-Balance kann jetzt über eine Konfigurationsdatei angepasst werden (ab 1.6.0), sodass du leichter einstellen kannst, wie oft Degus in deiner Welt erscheinen.",
+   "body": "Die Spawn-Balance kann jetzt über eine Konfigurationsdatei angepasst werden (ab 1.6.0), sodass du leichter einstellen kannst, wie oft Degus in deiner Welt erscheinen.",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "Kleine Fressgeräusche",
+   "description": "Kleine Fressgeräusche spielen jetzt beim Züchten, Wachsen und Füttern, nicht nur beim Heilen. Das Umschalten des Sitzens beim Halten von Zuchtgegenständen wurde behoben. Degu-Babys sind nun von der Gunst der Degus und Überfress-Giften betroffen.",
+   "body": "Kleine Fressgeräusche spielen jetzt beim Züchten, Wachsen und Füttern, nicht nur beim Heilen. Das Umschalten des Sitzens beim Halten von Zuchtgegenständen wurde behoben. Degu-Babys sind nun von der Gunst der Degus und Überfress-Giften betroffen.",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "Spawn-Einstellungen und trockenes Gras",
+   "description": "Die Spawn-Einstellungen sind in eine Konfigurationsdatei umgezogen. Trockenes Gras gehört jetzt zu den Grundnahrungsmitteln — und Spieler unter der Gunst der Degus können es auch fressen. Die Halsbandfarben der Babys mischen sich nun aus beiden Eltern, und Degus tanzen zu den neuen Schallplatten „Tears“ und „Lava Chicken“.",
+   "body": "Die Spawn-Einstellungen sind in eine Konfigurationsdatei umgezogen. Trockenes Gras gehört jetzt zu den Grundnahrungsmitteln — und Spieler unter der Gunst der Degus können es auch fressen. Die Halsbandfarben der Babys mischen sich nun aus beiden Eltern, und Degus tanzen zu den neuen Schallplatten „Tears“ und „Lava Chicken“.",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "Kleine Degus, noch ein bisschen kleiner.",
+   "description": "Ein eigenes Baby-Modell und goldene Löwenzähne, damit deine kleinsten Begleiter klein bleiben. Auch die Texturen von Agoutipied, White und Black wurden aufgefrischt.",
+   "body": "Ein eigenes Baby-Modell und goldene Löwenzähne, damit deine kleinsten Begleiter klein bleiben. Auch die Texturen von Agoutipied, White und Black wurden aufgefrischt.",
+   "coverAlt": "Sechs Degu-Babys mit verschiedenen Fellfarben sitzen zusammen in Minecraft."
+  },
+  "2.0.0": {
+   "title": "Mehr Degu als je zuvor.",
+   "description": "Ein großes Update. Neue Verhaltensweisen, neue Animationen — ein Degu, der den ganzen Tag einfach Degu ist.",
+   "body": "Ein großes Update. Neue Verhaltensweisen, neue Animationen — ein Degu, der den ganzen Tag einfach Degu ist.\n\n- Degus tragen Futter, Papier und Gegenstände, die sie nahen Mobs stibitzt haben, und vergraben sie in Sand, rotem Sand oder Kies — sie merken sich ihre Verstecke und nutzen sie wieder.\n- Sandbaden stellt den neuen Sauberkeitswert wieder her, der das Glückswachstum in der Nähe eines Besitzers und die Gunst der Degus beeinflusst.\n- Hungrige Degus suchen fallen gelassenes Futter; gezähmte Degus sitzen und fressen, was du ihnen gibst, und lassen es fallen, wenn sie unterbrochen werden. Sie können auch betteln und sich ducken, und Schaden hebt den Sitzbefehl auf, damit sie fliehen können.\n- Neue Blöcke Excavated Sand / Red Sand / Gravel mit vier Lagerplätzen. Mit Behutsamkeit lässt sich der Block aufnehmen; beim Abbauen werden die gelagerten Gegenstände freigegeben.\n- Erweiterte Animationen für Erwachsene und Babys — Sandbaden, Graben, Putzen, Fressen, Betteln — dazu Reaktionen auf giftige Kartoffeln und Chorusfrüchte.",
+   "coverAlt": "Eine Degu-Familie sitzt zusammen auf dem Sand in Minecraft."
+  },
+  "2.0.1": {
+   "title": "Verhalten beim Einsammeln von Gegenständen behoben",
+   "description": "Unerreichbares Futter, Versteck-Gegenstände und die Navigation um Ecken wurden behoben. Das Fress- und Versteckverhalten in der Luft und über Stufen wurde verbessert.",
+   "body": "Unerreichbares Futter, Versteck-Gegenstände und die Navigation um Ecken wurden behoben. Das Fress- und Versteckverhalten in der Luft und über Stufen wurde verbessert.",
+   "coverAlt": null
+  }
+ },
+ "es": {
+  "1.0.0": {
+   "title": "Hola, degú",
+   "description": "La primera versión: un degú domesticable llega a Minecraft.",
+   "body": "La primera versión: un degú domesticable llega a Minecraft.",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "Nuevos colores de pelaje",
+   "description": "Varios colores de pelaje nuevos, y los degús comen hierba más a menudo.",
+   "body": "Varios colores de pelaje nuevos, y los degús comen hierba más a menudo.",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "Corregida la carga de mixins",
+   "description": "Corregida la carga de mixins.",
+   "body": "Corregida la carga de mixins.",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "Degús que bailan",
+   "description": "Los degús aprendieron a bailar con la música de la caja de música. Se redujo su aparición en desiertos y tierras baldías, se corrigió la aparición en el agua y se actualizaron los pasos.",
+   "body": "Los degús aprendieron a bailar con la música de la caja de música. Se redujo su aparición en desiertos y tierras baldías, se corrigió la aparición en el agua y se actualizaron los pasos.",
+   "coverAlt": "Degús bailando cerca de una caja de música en Minecraft."
+  },
+  "1.2.1": {
+   "title": "Corregidos errores de recetas y tablas de botín",
+   "description": "Corregidos errores en recetas y tablas de botín que afectaban a otras criaturas.",
+   "body": "Corregidos errores en recetas y tablas de botín que afectaban a otras criaturas.",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "Corregido un error del servidor",
+   "description": "Corregido un error en entornos de servidor.",
+   "body": "Corregido un error en entornos de servidor.",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "Corregidos los sonidos del degú",
+   "description": "Corregido que los sonidos del degú no se reprodujeran.",
+   "body": "Corregido que los sonidos del degú no se reprodujeran.",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "Corregido el spam en el registro",
+   "description": "Corregido el spam de «Play Ambient Sound» en el registro.",
+   "body": "Corregido el spam de \"Play Ambient Sound\" en el registro.",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "Subtítulos y nueve idiomas",
+   "description": "Subtítulos y traducciones en nueve idiomas. Los degús también aparecen más a menudo en la meseta de sabana.",
+   "body": "Subtítulos y traducciones en nueve idiomas. Los degús también aparecen más a menudo en la meseta de sabana.",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "Corregido un error con Forge reciente",
+   "description": "Corregido un error con versiones recientes de Forge.",
+   "body": "Corregido un error con versiones recientes de Forge.",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "Praderas y picos rocosos",
+   "description": "La Pradera y los Picos rocosos se convirtieron en biomas de aparición. Ahora se puede atraer y curar a los degús con dientes de león, cactus y semillas.",
+   "body": "La Pradera y los Picos rocosos se convirtieron en biomas de aparición. Ahora se puede atraer y curar a los degús con dientes de león, cactus y semillas.",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Llegan Black y White",
+   "description": "Los pelajes Black y White se unieron a la familia, junto con resistencia a las caídas y la costumbre de evitar peleas. También se corrigió un error que detenía el baile.",
+   "body": "Los pelajes Black y White se unieron a la familia, junto con resistencia a las caídas y la costumbre de evitar peleas. También se corrigió un error que detenía el baile.",
+   "coverAlt": "Un degú White y uno Black sentados uno junto al otro en Minecraft."
+  },
+  "1.4.1": {
+   "title": "Chino tradicional (Taiwán)",
+   "description": "Se añadió una traducción al chino tradicional (Taiwán).",
+   "body": "Se añadió una traducción al chino tradicional (Taiwán).",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "Degús regordetes y la Gracia del degú",
+   "description": "Una actualización importante. Ahora los degús pueden engordar: bastan demasiados premios dulces. También llegó la felicidad: un degú feliz concede la Gracia del degú y los jugadores pueden comer hierba como un degú.",
+   "body": "Una actualización importante. Ahora los degús pueden engordar: bastan demasiados premios dulces. También llegó la felicidad: un degú feliz concede la Gracia del degú y los jugadores pueden comer hierba como un degú.",
+   "coverAlt": "Un degú White obeso en Minecraft."
+  },
+  "1.5.1": {
+   "title": "Compatibilidad con Domestication Innovation",
+   "description": "Compatibilidad con Domestication Innovation: comportamientos de seguir, deambular y esperar.",
+   "body": "Compatibilidad con Domestication Innovation: comportamientos de seguir, deambular y esperar.",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "Unos cuantos degús más",
+   "description": "Una tasa de aparición ligeramente mayor y una pequeña corrección.",
+   "body": "Una tasa de aparición ligeramente mayor y una pequeña corrección.",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "Un rostro para el huevo generador.",
+   "description": "Se añadió la textura del huevo generador de degú. La interacción de los degús bebé con los objetos de cría ahora coincide con la de gatos y lobos vanilla.",
+   "body": "Se añadió la textura del huevo generador de degú. La interacción de los degús bebé con los objetos de cría ahora coincide con la de gatos y lobos vanilla.",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "Aparición a tu manera",
+   "description": "Ahora el equilibrio de aparición se puede ajustar mediante un archivo de configuración (desde la 1.6.0), para regular más fácilmente la frecuencia con la que aparecen degús en tu mundo.",
+   "body": "Ahora el equilibrio de aparición se puede ajustar mediante un archivo de configuración (desde la 1.6.0), para regular más fácilmente la frecuencia con la que aparecen degús en tu mundo.",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "Pequeños sonidos al comer",
+   "description": "Ahora se reproducen pequeños sonidos al comer durante la cría, el crecimiento y la alimentación, no solo al curar. Se corrigió el cambio de sentado al sostener objetos de cría. Los degús bebé ahora se ven afectados por la Gracia del degú y las toxinas por exceso.",
+   "body": "Ahora se reproducen pequeños sonidos al comer durante la cría, el crecimiento y la alimentación, no solo al curar. Se corrigió el cambio de sentado al sostener objetos de cría. Los degús bebé ahora se ven afectados por la Gracia del degú y las toxinas por exceso.",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "Ajustes de aparición y hierba seca",
+   "description": "Los ajustes de aparición pasaron a un archivo de configuración. La hierba seca se unió a los alimentos básicos, y los jugadores bajo la Gracia del degú también pueden comerla. Los colores del collar de las crías ahora se mezclan de ambos padres, y los degús bailan con los nuevos discos «Tears» y «Lava Chicken».",
+   "body": "Los ajustes de aparición pasaron a un archivo de configuración. La hierba seca se unió a los alimentos básicos, y los jugadores bajo la Gracia del degú también pueden comerla. Los colores del collar de las crías ahora se mezclan de ambos padres, y los degús bailan con los nuevos discos «Tears» y «Lava Chicken».",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "Degús pequeños, un poco más pequeños.",
+   "description": "Un modelo propio para las crías y dientes de león dorados para mantener pequeños a tus compañeros más diminutos. También se renovaron las texturas de Agoutipied, White y Black.",
+   "body": "Un modelo propio para las crías y dientes de león dorados para mantener pequeños a tus compañeros más diminutos. También se renovaron las texturas de Agoutipied, White y Black.",
+   "coverAlt": "Seis degús bebé de distintos colores de pelaje sentados juntos en Minecraft."
+  },
+  "2.0.0": {
+   "title": "Más degú que nunca.",
+   "description": "Una actualización importante. Nuevos comportamientos, nuevas animaciones: un degú siendo degú todo el día.",
+   "body": "Una actualización importante. Nuevos comportamientos, nuevas animaciones: un degú siendo degú todo el día.\n\n- Los degús llevan comida, papel y objetos robados a criaturas cercanas, y los entierran en arena, arena roja o grava, recordando y reutilizando sus escondites.\n- El baño de arena restaura la nueva estadística de limpieza, que afecta al crecimiento de la felicidad cerca de un dueño y a la Gracia del degú.\n- Los degús hambrientos buscan comida caída; los domesticados se sientan y comen lo que les das, y lo sueltan si se les interrumpe. También pueden pedir comida y agacharse, y el daño cancela la orden de sentarse para que puedan huir.\n- Nuevos bloques Excavated Sand / Red Sand / Gravel con cuatro espacios de almacenamiento. Toque de seda suelta el bloque; romperlo libera los objetos guardados.\n- Animaciones ampliadas para adultos y crías: baño de arena, excavar, acicalarse, comer, pedir comida, además de reacciones a patatas venenosas y fruta coral.",
+   "coverAlt": "Una familia de degús sentada junta sobre la arena en Minecraft."
+  },
+  "2.0.1": {
+   "title": "Corregido el comportamiento al recoger objetos",
+   "description": "Corregidos la comida inalcanzable, los objetos de escondites y la navegación en esquinas. Mejorado el comportamiento al comer y con objetos de escondites en el aire y al subir escalones.",
+   "body": "Corregidos la comida inalcanzable, los objetos de escondites y la navegación en esquinas. Mejorado el comportamiento al comer y con objetos de escondites en el aire y al subir escalones.",
+   "coverAlt": null
+  }
+ },
+ "fr": {
+  "1.0.0": {
+   "title": "Bonjour, degu",
+   "description": "La première version : un degu apprivoisable rejoint Minecraft.",
+   "body": "La première version : un degu apprivoisable rejoint Minecraft.",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "Nouvelles couleurs de pelage",
+   "description": "Plusieurs nouvelles couleurs de pelage, et les degus mangent de l’herbe plus souvent.",
+   "body": "Plusieurs nouvelles couleurs de pelage, et les degus mangent de l’herbe plus souvent.",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "Chargement des mixins corrigé",
+   "description": "Chargement des mixins corrigé.",
+   "body": "Chargement des mixins corrigé.",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "Des degus qui dansent",
+   "description": "Les degus ont appris à danser sur la musique du jukebox. Leur apparition dans les déserts et les Badlands a été réduite, l’apparition dans l’eau corrigée et les bruits de pas mis à jour.",
+   "body": "Les degus ont appris à danser sur la musique du jukebox. Leur apparition dans les déserts et les Badlands a été réduite, l’apparition dans l’eau corrigée et les bruits de pas mis à jour.",
+   "coverAlt": "Des degus dansent près d’un jukebox dans Minecraft."
+  },
+  "1.2.1": {
+   "title": "Erreurs de recettes et de tables de butin corrigées",
+   "description": "Correction d’erreurs dans les recettes et les tables de butin affectant d’autres créatures.",
+   "body": "Correction d’erreurs dans les recettes et les tables de butin affectant d’autres créatures.",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "Erreur de serveur corrigée",
+   "description": "Correction d’une erreur en environnement serveur.",
+   "body": "Correction d’une erreur en environnement serveur.",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "Sons du degu corrigés",
+   "description": "Correction des sons du degu qui ne se jouaient pas.",
+   "body": "Correction des sons du degu qui ne se jouaient pas.",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "Spam dans les journaux corrigé",
+   "description": "Correction du spam « Play Ambient Sound » dans les journaux.",
+   "body": "Correction du spam \"Play Ambient Sound\" dans les journaux.",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "Sous-titres et neuf langues",
+   "description": "Sous-titres et traductions en neuf langues. Les degus apparaissent aussi plus souvent sur le plateau de savane.",
+   "body": "Sous-titres et traductions en neuf langues. Les degus apparaissent aussi plus souvent sur le plateau de savane.",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "Erreur avec Forge récent corrigée",
+   "description": "Correction d’une erreur avec les versions récentes de Forge.",
+   "body": "Correction d’une erreur avec les versions récentes de Forge.",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "Prairies et pics rocheux",
+   "description": "La Prairie et les Pics rocheux sont devenus des biomes d’apparition. Les degus peuvent désormais être attirés et soignés avec des pissenlits, des cactus et des graines.",
+   "body": "La Prairie et les Pics rocheux sont devenus des biomes d’apparition. Les degus peuvent désormais être attirés et soignés avec des pissenlits, des cactus et des graines.",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Black et White arrivent",
+   "description": "Les pelages Black et White ont rejoint la famille, avec une résistance aux chutes et l’habitude d’éviter les combats. Un bug qui arrêtait la danse a aussi été corrigé.",
+   "body": "Les pelages Black et White ont rejoint la famille, avec une résistance aux chutes et l’habitude d’éviter les combats. Un bug qui arrêtait la danse a aussi été corrigé.",
+   "coverAlt": "Un degu White et un degu Black assis côte à côte dans Minecraft."
+  },
+  "1.4.1": {
+   "title": "Chinois traditionnel (Taïwan)",
+   "description": "Ajout d’une traduction en chinois traditionnel (Taïwan).",
+   "body": "Ajout d’une traduction en chinois traditionnel (Taïwan).",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "Degus dodus et Grâce du degu",
+   "description": "Une mise à jour majeure. Les degus peuvent désormais grossir : trop de friandises sucrées suffisent. Le bonheur est aussi arrivé : un degu heureux accorde la Grâce du degu, et les joueurs peuvent manger de l’herbe comme un degu.",
+   "body": "Une mise à jour majeure. Les degus peuvent désormais grossir : trop de friandises sucrées suffisent. Le bonheur est aussi arrivé : un degu heureux accorde la Grâce du degu, et les joueurs peuvent manger de l’herbe comme un degu.",
+   "coverAlt": "Un degu White obèse dans Minecraft."
+  },
+  "1.5.1": {
+   "title": "Prise en charge de Domestication Innovation",
+   "description": "Prise en charge de Domestication Innovation : comportements suivre, errer et attendre.",
+   "body": "Prise en charge de Domestication Innovation : comportements suivre, errer et attendre.",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "Quelques degus de plus",
+   "description": "Un taux d’apparition légèrement plus élevé et une petite correction.",
+   "body": "Un taux d’apparition légèrement plus élevé et une petite correction.",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "Un visage pour l’œuf d’apparition.",
+   "description": "Ajout de la texture de l’œuf d’apparition du degu. L’interaction des bébés degus avec les objets de reproduction correspond désormais à celle des chats et loups vanilla.",
+   "body": "Ajout de la texture de l’œuf d’apparition du degu. L’interaction des bébés degus avec les objets de reproduction correspond désormais à celle des chats et loups vanilla.",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "L’apparition, à votre façon",
+   "description": "L’équilibre d’apparition peut désormais être réglé via un fichier de configuration (à partir de la 1.6.0), pour ajuster plus facilement la fréquence des degus dans votre monde.",
+   "body": "L’équilibre d’apparition peut désormais être réglé via un fichier de configuration (à partir de la 1.6.0), pour ajuster plus facilement la fréquence des degus dans votre monde.",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "Petits bruits en mangeant",
+   "description": "De petits bruits en mangeant se jouent désormais lors de la reproduction, de la croissance et du nourrissage, pas seulement des soins. Correction du basculement assis en tenant des objets de reproduction. Les bébés degus sont désormais affectés par la Grâce du degu et les toxines de surconsommation.",
+   "body": "De petits bruits en mangeant se jouent désormais lors de la reproduction, de la croissance et du nourrissage, pas seulement des soins. Correction du basculement assis en tenant des objets de reproduction. Les bébés degus sont désormais affectés par la Grâce du degu et les toxines de surconsommation.",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "Réglages d’apparition et herbe sèche",
+   "description": "Les réglages d’apparition ont été déplacés dans un fichier de configuration. L’herbe sèche a rejoint les aliments de base, et les joueurs sous Grâce du degu peuvent aussi en manger. Les couleurs de collier des bébés se mélangent désormais des deux parents, et les degus dansent sur les nouveaux disques « Tears » et « Lava Chicken ».",
+   "body": "Les réglages d’apparition ont été déplacés dans un fichier de configuration. L’herbe sèche a rejoint les aliments de base, et les joueurs sous Grâce du degu peuvent aussi en manger. Les couleurs de collier des bébés se mélangent désormais des deux parents, et les degus dansent sur les nouveaux disques « Tears » et « Lava Chicken ».",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "Petits degus, encore un peu plus petits.",
+   "description": "Un modèle dédié aux bébés et des pissenlits dorés pour garder vos plus petits compagnons petits. Les textures Agoutipied, White et Black ont aussi été rafraîchies.",
+   "body": "Un modèle dédié aux bébés et des pissenlits dorés pour garder vos plus petits compagnons petits. Les textures Agoutipied, White et Black ont aussi été rafraîchies.",
+   "coverAlt": "Six bébés degus aux pelages différents assis ensemble dans Minecraft."
+  },
+  "2.0.0": {
+   "title": "Plus degu que jamais.",
+   "description": "Une mise à jour majeure. Nouveaux comportements, nouvelles animations : un degu qui reste degu toute la journée.",
+   "body": "Une mise à jour majeure. Nouveaux comportements, nouvelles animations : un degu qui reste degu toute la journée.\n\n- Les degus transportent de la nourriture, du papier et des objets dérobés aux créatures proches, et les enterrent dans le sable, le sable rouge ou le gravier, en mémorisant et réutilisant leurs caches.\n- Le bain de sable restaure la nouvelle statistique de propreté, qui influence la croissance du bonheur près d’un maître et la Grâce du degu.\n- Les degus affamés cherchent la nourriture tombée au sol ; les degus apprivoisés s’assoient et mangent ce que vous leur donnez, et le lâchent s’ils sont interrompus. Ils peuvent aussi mendier et se recroqueviller, et les dégâts annulent l’ordre de s’asseoir pour leur permettre de fuir.\n- Nouveaux blocs Excavated Sand / Red Sand / Gravel avec quatre emplacements de stockage. Toucher de soie fait tomber le bloc ; le casser libère les objets stockés.\n- Animations étendues pour adultes et bébés : bain de sable, creuser, toilette, manger, mendier, plus des réactions aux pommes de terre empoisonnées et aux fruits du chorus.",
+   "coverAlt": "Une famille de degus assise ensemble sur le sable dans Minecraft."
+  },
+  "2.0.1": {
+   "title": "Comportement de collecte d’objets corrigé",
+   "description": "Correction de la nourriture inaccessible, des objets de cache et de la navigation dans les coins. Amélioration du comportement en mangeant et avec les objets de cache dans les airs et sur les marches.",
+   "body": "Correction de la nourriture inaccessible, des objets de cache et de la navigation dans les coins. Amélioration du comportement en mangeant et avec les objets de cache dans les airs et sur les marches.",
+   "coverAlt": null
+  }
+ },
+ "it": {
+  "1.0.0": {
+   "title": "Ciao, degu",
+   "description": "La prima versione: un degu addomesticabile arriva in Minecraft.",
+   "body": "La prima versione: un degu addomesticabile arriva in Minecraft.",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "Nuovi colori di mantello",
+   "description": "Diversi nuovi colori di mantello, e i degu mangiano l'erba più spesso.",
+   "body": "Diversi nuovi colori di mantello, e i degu mangiano l'erba più spesso.",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "Corretto il caricamento dei mixin",
+   "description": "Corretto il caricamento dei mixin.",
+   "body": "Corretto il caricamento dei mixin.",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "Degu che ballano",
+   "description": "I degu hanno imparato a ballare con la musica del jukebox. Ridotti i pesi di generazione nei deserti e nei calanchi, corretta la generazione in acqua e aggiornati i passi.",
+   "body": "I degu hanno imparato a ballare con la musica del jukebox. Ridotti i pesi di generazione nei deserti e nei calanchi, corretta la generazione in acqua e aggiornati i passi.",
+   "coverAlt": "Degu che ballano vicino a un jukebox in Minecraft."
+  },
+  "1.2.1": {
+   "title": "Corretti errori in ricette e tabelle dei bottini",
+   "description": "Corretti gli errori nelle ricette e nelle tabelle dei bottini influenzati da altri mob.",
+   "body": "Corretti gli errori nelle ricette e nelle tabelle dei bottini influenzati da altri mob.",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "Corretto un errore sul server",
+   "description": "Corretto un errore negli ambienti server.",
+   "body": "Corretto un errore negli ambienti server.",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "Corretti i suoni dei degu che non si sentivano",
+   "description": "Corretti i suoni dei degu che non si sentivano.",
+   "body": "Corretti i suoni dei degu che non si sentivano.",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "Corretto lo spam nei log",
+   "description": "Corretto lo spam nei log di \"Play Ambient Sound\".",
+   "body": "Corretto lo spam nei log di \"Play Ambient Sound\".",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "Sottotitoli e nove lingue",
+   "description": "Sottotitoli e traduzioni in nove lingue. I degu ora si generano più spesso sull'altopiano della savana.",
+   "body": "Sottotitoli e traduzioni in nove lingue. I degu ora si generano più spesso sull'altopiano della savana.",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "Corretto un errore sulle versioni più recenti di Forge",
+   "description": "Corretto un errore sulle versioni più recenti di Forge.",
+   "body": "Corretto un errore sulle versioni più recenti di Forge.",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "Prati e cime rocciose",
+   "description": "Prato e Cime rocciose sono diventati biomi di generazione. Ora i degu possono essere attirati e curati con denti di leone, cactus e semi.",
+   "body": "Prato e Cime rocciose sono diventati biomi di generazione. Ora i degu possono essere attirati e curati con denti di leone, cactus e semi.",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Arrivano Black e White",
+   "description": "I mantelli Black e White si sono uniti alla famiglia, insieme alla resistenza alle cadute e all'abitudine di evitare le lotte. Corretto anche un bug che interrompeva il ballo.",
+   "body": "I mantelli Black e White si sono uniti alla famiglia, insieme alla resistenza alle cadute e all'abitudine di evitare le lotte. Corretto anche un bug che interrompeva il ballo.",
+   "coverAlt": "Un degu White e uno Black seduti fianco a fianco in Minecraft."
+  },
+  "1.4.1": {
+   "title": "Cinese tradizionale (Taiwan)",
+   "description": "Aggiunta la traduzione in cinese tradizionale (Taiwan).",
+   "body": "Aggiunta la traduzione in cinese tradizionale (Taiwan).",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "Degu paffuti e Grazia del degu",
+   "description": "Un aggiornamento importante. Ora i degu possono ingrassare — troppi dolcetti e il gioco è fatto. È arrivata anche la felicità: un degu felice concede la Grazia del degu, e i giocatori possono mangiare l'erba proprio come un degu.",
+   "body": "Un aggiornamento importante. Ora i degu possono ingrassare — troppi dolcetti e il gioco è fatto. È arrivata anche la felicità: un degu felice concede la Grazia del degu, e i giocatori possono mangiare l'erba proprio come un degu.",
+   "coverAlt": "Un degu White obeso in Minecraft."
+  },
+  "1.5.1": {
+   "title": "Supporto a Domestication Innovation",
+   "description": "Supporto a Domestication Innovation — comportamenti segui, vaga e aspetta.",
+   "body": "Supporto a Domestication Innovation — comportamenti segui, vaga e aspetta.",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "Qualche degu in più in giro",
+   "description": "Un tasso di generazione leggermente più alto e una piccola correzione.",
+   "body": "Un tasso di generazione leggermente più alto e una piccola correzione.",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "Un volto per l'uovo generatore.",
+   "description": "Aggiunta la texture dell'uovo generatore del degu. Ora le interazioni dei cuccioli con gli oggetti per la riproduzione corrispondono a quelle di gatti e lupi vanilla.",
+   "body": "Aggiunta la texture dell'uovo generatore del degu. Ora le interazioni dei cuccioli con gli oggetti per la riproduzione corrispondono a quelle di gatti e lupi vanilla.",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "Generazione, a modo tuo",
+   "description": "Ora l'equilibrio della generazione può essere regolato tramite un file di configurazione (dalla 1.6.0 in poi), per calibrare più facilmente quanto spesso i degu compaiono nel tuo mondo.",
+   "body": "Ora l'equilibrio della generazione può essere regolato tramite un file di configurazione (dalla 1.6.0 in poi), per calibrare più facilmente quanto spesso i degu compaiono nel tuo mondo.",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "Piccoli suoni mentre mangiano",
+   "description": "Ora i piccoli suoni del mangiare si sentono per riproduzione, crescita e nutrimento, non solo per le cure. Corretto il passaggio alla posizione seduta tenendo oggetti per la riproduzione. Ora i cuccioli sono influenzati dalla Grazia del degu e dalle tossine da consumo eccessivo.",
+   "body": "Ora i piccoli suoni del mangiare si sentono per riproduzione, crescita e nutrimento, non solo per le cure. Corretto il passaggio alla posizione seduta tenendo oggetti per la riproduzione. Ora i cuccioli sono influenzati dalla Grazia del degu e dalle tossine da consumo eccessivo.",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "Impostazioni di generazione ed erba secca",
+   "description": "Le impostazioni di generazione sono passate a un file di configurazione. L'erba secca è entrata tra gli alimenti base — e anche i giocatori sotto l'effetto della Grazia del degu possono mangiarla. Ora il colore del collare dei cuccioli si mescola da entrambi i genitori, e i degu ballano con i nuovi dischi “Tears” e “Lava Chicken”.",
+   "body": "Le impostazioni di generazione sono passate a un file di configurazione. L'erba secca è entrata tra gli alimenti base — e anche i giocatori sotto l'effetto della Grazia del degu possono mangiarla. Ora il colore del collare dei cuccioli si mescola da entrambi i genitori, e i degu ballano con i nuovi dischi “Tears” e “Lava Chicken”.",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "Piccoli degu, un po' più piccoli.",
+   "description": "Un modello dedicato per i cuccioli e i denti di leone dorati per mantenere piccoli i tuoi compagni più minuti. Rinnovate anche le texture di Agoutipied, White e Black.",
+   "body": "Un modello dedicato per i cuccioli e i denti di leone dorati per mantenere piccoli i tuoi compagni più minuti. Rinnovate anche le texture di Agoutipied, White e Black.",
+   "coverAlt": "Sei cuccioli di degu con mantelli di colori diversi seduti insieme in Minecraft."
+  },
+  "2.0.0": {
+   "title": "Più degu che mai.",
+   "description": "Un aggiornamento importante. Nuovi comportamenti, nuove animazioni — un degu che fa il degu, tutto il giorno.",
+   "body": "Un aggiornamento importante. Nuovi comportamenti, nuove animazioni — un degu che fa il degu, tutto il giorno.\n\n- I degu trasportano cibo, carta e oggetti sottratti ai mob vicini e li seppelliscono in sabbia, sabbia rossa o ghiaia — ricordando e riutilizzando i loro nascondigli.\n- Il bagno di sabbia ripristina la nuova statistica di pulizia, che influisce sulla crescita della felicità vicino a un proprietario e sulla Grazia del degu.\n- I degu affamati cercano il cibo caduto; i degu addomesticati si siedono e mangiano ciò che gli dai, e lo lasciano cadere se interrotti. Possono anche supplicare e accovacciarsi, e i danni annullano il comando di sedersi così possono fuggire.\n- Nuovi blocchi Excavated Sand / Red Sand / Gravel con quattro slot di deposito. Tocco di velluto fa cadere il blocco; romperlo libera gli oggetti conservati.\n- Animazioni ampliate per adulti e cuccioli — bagno di sabbia, scavo, pulizia del pelo, mangiare, suppliche — oltre a reazioni a patate velenose e frutti del coro.",
+   "coverAlt": "Una famiglia di degu seduta insieme sulla sabbia in Minecraft."
+  },
+  "2.0.1": {
+   "title": "Corretto il comportamento di raccolta degli oggetti",
+   "description": "Corretti cibo irraggiungibile, oggetti nei nascondigli e navigazione negli angoli. Migliorato il comportamento per mangiare e per gli oggetti dei nascondigli in aria e sui gradini.",
+   "body": "Corretti cibo irraggiungibile, oggetti nei nascondigli e navigazione negli angoli. Migliorato il comportamento per mangiare e per gli oggetti dei nascondigli in aria e sui gradini.",
+   "coverAlt": null
+  }
+ },
+ "ko": {
+  "1.0.0": {
+   "title": "안녕, 데구",
+   "description": "첫 릴리스: 길들일 수 있는 데구가 Minecraft에 합류했어요.",
+   "body": "첫 릴리스: 길들일 수 있는 데구가 Minecraft에 합류했어요.",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "새로운 털 색상",
+   "description": "새로운 털 색상이 여럿 추가되고, 데구가 풀을 더 자주 먹어요.",
+   "body": "새로운 털 색상이 여럿 추가되고, 데구가 풀을 더 자주 먹어요.",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "Mixin 로딩 수정",
+   "description": "Mixin 로딩을 수정했어요.",
+   "body": "Mixin 로딩을 수정했어요.",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "춤추는 데구",
+   "description": "데구가 주크박스 음악에 맞춰 춤추는 법을 배웠어요. 사막과 악지의 스폰 가중치를 낮추고, 물 속 스폰을 수정했으며, 발소리를 업데이트했어요.",
+   "body": "데구가 주크박스 음악에 맞춰 춤추는 법을 배웠어요. 사막과 악지의 스폰 가중치를 낮추고, 물 속 스폰을 수정했으며, 발소리를 업데이트했어요.",
+   "coverAlt": "Minecraft 주크박스 근처에서 춤추는 데구들."
+  },
+  "1.2.1": {
+   "title": "제작법과 전리품 표 오류 수정",
+   "description": "다른 몹의 영향을 받은 제작법과 전리품 표의 오류를 수정했어요.",
+   "body": "다른 몹의 영향을 받은 제작법과 전리품 표의 오류를 수정했어요.",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "서버 오류 수정",
+   "description": "서버 환경의 오류를 수정했어요.",
+   "body": "서버 환경의 오류를 수정했어요.",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "데구 소리가 나지 않던 문제 수정",
+   "description": "데구 소리가 나지 않던 문제를 수정했어요.",
+   "body": "데구 소리가 나지 않던 문제를 수정했어요.",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "로그 도배 수정",
+   "description": "\"Play Ambient Sound\" 로그 도배를 수정했어요.",
+   "body": "\"Play Ambient Sound\" 로그 도배를 수정했어요.",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "자막과 아홉 가지 언어",
+   "description": "자막과 아홉 가지 언어 번역을 추가했어요. 사바나 고원에서도 데구가 더 자주 스폰돼요.",
+   "body": "자막과 아홉 가지 언어 번역을 추가했어요. 사바나 고원에서도 데구가 더 자주 스폰돼요.",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "최신 Forge 오류 수정",
+   "description": "최신 Forge 버전의 오류를 수정했어요.",
+   "body": "최신 Forge 버전의 오류를 수정했어요.",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "초원과 뾰족한 봉우리",
+   "description": "초원과 뾰족한 봉우리가 스폰 생물 군계가 됐어요. 이제 민들레, 선인장, 씨앗으로 데구를 유인하고 치료할 수 있어요.",
+   "body": "초원과 뾰족한 봉우리가 스폰 생물 군계가 됐어요. 이제 민들레, 선인장, 씨앗으로 데구를 유인하고 치료할 수 있어요.",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Black과 White 등장",
+   "description": "Black과 White 털 색상이 가족에 합류했고, 낙하 저항과 싸움을 피하는 습관도 생겼어요. 춤이 멈추던 버그도 수정했어요.",
+   "body": "Black과 White 털 색상이 가족에 합류했고, 낙하 저항과 싸움을 피하는 습관도 생겼어요. 춤이 멈추던 버그도 수정했어요.",
+   "coverAlt": "Minecraft에서 나란히 앉은 White와 Black 데구."
+  },
+  "1.4.1": {
+   "title": "번체 중국어(대만)",
+   "description": "번체 중국어(대만) 번역을 추가했어요.",
+   "body": "번체 중국어(대만) 번역을 추가했어요.",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "통통한 데구와 데구의 호의",
+   "description": "주요 업데이트. 이제 데구가 살이 찔 수 있어요 — 달콤한 간식이 너무 많으면 그렇게 돼요. 행복도 생겼어요: 행복한 데구가 데구의 호의를 주며, 플레이어도 데구처럼 풀을 먹을 수 있어요.",
+   "body": "주요 업데이트. 이제 데구가 살이 찔 수 있어요 — 달콤한 간식이 너무 많으면 그렇게 돼요. 행복도 생겼어요: 행복한 데구가 데구의 호의를 주며, 플레이어도 데구처럼 풀을 먹을 수 있어요.",
+   "coverAlt": "Minecraft의 비만한 White 데구."
+  },
+  "1.5.1": {
+   "title": "Domestication Innovation 지원",
+   "description": "Domestication Innovation 지원 — 따라오기, 돌아다니기, 기다리기 행동.",
+   "body": "Domestication Innovation 지원 — 따라오기, 돌아다니기, 기다리기 행동.",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "주변에 데구가 조금 더",
+   "description": "스폰율이 조금 높아졌고, 사소한 수정을 했어요.",
+   "body": "스폰율이 조금 높아졌고, 사소한 수정을 했어요.",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "스폰 알에 얼굴이 생겼어요.",
+   "description": "데구 스폰 알 텍스처를 추가했어요. 아기 데구의 번식 아이템 상호작용이 이제 바닐라 고양이와 늑대와 같아졌어요.",
+   "body": "데구 스폰 알 텍스처를 추가했어요. 아기 데구의 번식 아이템 상호작용이 이제 바닐라 고양이와 늑대와 같아졌어요.",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "스폰, 내 방식대로",
+   "description": "이제 설정 파일로 스폰 밸런스를 조정할 수 있어요(1.6.0부터). 세계에 데구가 얼마나 자주 나타날지 더 쉽게 조절할 수 있어요.",
+   "body": "이제 설정 파일로 스폰 밸런스를 조정할 수 있어요(1.6.0부터). 세계에 데구가 얼마나 자주 나타날지 더 쉽게 조절할 수 있어요.",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "작은 먹는 소리",
+   "description": "이제 치료뿐 아니라 번식, 성장, 먹이 주기에서도 작은 먹는 소리가 나요. 번식 아이템을 든 채 앉기를 전환하던 문제를 수정했어요. 아기 데구도 이제 데구의 호의와 과다 섭취 독소의 영향을 받아요.",
+   "body": "이제 치료뿐 아니라 번식, 성장, 먹이 주기에서도 작은 먹는 소리가 나요. 번식 아이템을 든 채 앉기를 전환하던 문제를 수정했어요. 아기 데구도 이제 데구의 호의와 과다 섭취 독소의 영향을 받아요.",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "스폰 설정과 마른 풀",
+   "description": "스폰 설정이 설정 파일로 옮겨졌어요. 마른 풀이 주식에 추가됐고, 데구의 호의를 받은 플레이어도 먹을 수 있어요. 아기 목걸이 색상은 이제 양쪽 부모의 색상이 섞이며, 데구가 새 음반 “Tears”와 “Lava Chicken”에 맞춰 춤춰요.",
+   "body": "스폰 설정이 설정 파일로 옮겨졌어요. 마른 풀이 주식에 추가됐고, 데구의 호의를 받은 플레이어도 먹을 수 있어요. 아기 목걸이 색상은 이제 양쪽 부모의 색상이 섞이며, 데구가 새 음반 “Tears”와 “Lava Chicken”에 맞춰 춤춰요.",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "작은 데구, 조금 더 작게.",
+   "description": "전용 아기 모델과, 가장 작은 동반자를 작게 유지해 주는 황금 민들레를 추가했어요. Agoutipied, White, Black 텍스처도 새로 단장했어요.",
+   "body": "전용 아기 모델과, 가장 작은 동반자를 작게 유지해 주는 황금 민들레를 추가했어요. Agoutipied, White, Black 텍스처도 새로 단장했어요.",
+   "coverAlt": "Minecraft에서 함께 앉은, 털 색상이 서로 다른 아기 데구 여섯 마리."
+  },
+  "2.0.0": {
+   "title": "그 어느 때보다 데구답게.",
+   "description": "주요 업데이트. 새로운 행동, 새로운 애니메이션 — 하루 종일 데구답게 지내는 데구.",
+   "body": "주요 업데이트. 새로운 행동, 새로운 애니메이션 — 하루 종일 데구답게 지내는 데구.\n\n- 데구가 먹이, 종이, 근처 몹에게서 슬쩍한 아이템을 들고 다니며 모래, 붉은 모래, 자갈에 묻어요 — 숨긴 장소를 기억하고 다시 사용해요.\n- 모래 목욕으로 새로운 청결도 수치가 회복되며, 이는 주인 곁에서의 행복 성장과 데구의 호의에 영향을 줘요.\n- 배고픈 데구는 떨어진 먹이를 찾고, 길들인 데구는 앉아서 준 것을 먹으며, 방해받으면 떨어뜨려요. 조르거나 몸을 낮출 수도 있고, 피해를 받으면 앉기 명령이 풀려 도망칠 수 있어요.\n- 보관 칸이 네 개인 새로운 Excavated Sand / Red Sand / Gravel 블록. 섬세한 손길로는 블록이 떨어지고, 부수면 보관된 아이템이 나와요.\n- 성체와 아기 애니메이션 확장 — 모래 목욕, 파기, 털 고르기, 먹기, 조르기 — 그리고 독이 든 감자와 후렴과에 대한 반응.",
+   "coverAlt": "Minecraft 모래 위에 함께 앉은 데구 가족."
+  },
+  "2.0.1": {
+   "title": "아이템 수집 행동 수정",
+   "description": "닿을 수 없는 먹이, 숨긴 아이템, 모서리 이동을 수정했어요. 공중과 단차에서의 먹기와 숨긴 아이템 행동을 개선했어요.",
+   "body": "닿을 수 없는 먹이, 숨긴 아이템, 모서리 이동을 수정했어요. 공중과 단차에서의 먹기와 숨긴 아이템 행동을 개선했어요.",
+   "coverAlt": null
+  }
+ },
+ "zh-cn": {
+  "1.0.0": {
+   "title": "你好，八齿鼠",
+   "description": "第一个版本：可以驯服的八齿鼠来到了 Minecraft。",
+   "body": "第一个版本：可以驯服的八齿鼠来到了 Minecraft。",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "新的毛色",
+   "description": "新增了几种毛色，八齿鼠吃草也更频繁了。",
+   "body": "新增了几种毛色，八齿鼠吃草也更频繁了。",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "修复 mixin 加载问题",
+   "description": "修复了 mixin 加载问题。",
+   "body": "修复了 mixin 加载问题。",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "会跳舞的八齿鼠",
+   "description": "八齿鼠学会了跟着唱片机的音乐跳舞。降低了沙漠和恶地中的生成权重，修复了在水中生成的问题，并更新了脚步声。",
+   "body": "八齿鼠学会了跟着唱片机的音乐跳舞。降低了沙漠和恶地中的生成权重，修复了在水中生成的问题，并更新了脚步声。",
+   "coverAlt": "八齿鼠在 Minecraft 的唱片机旁跳舞。"
+  },
+  "1.2.1": {
+   "title": "修复配方与战利品表错误",
+   "description": "修复了受其他生物影响的配方和战利品表错误。",
+   "body": "修复了受其他生物影响的配方和战利品表错误。",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "修复服务器错误",
+   "description": "修复了服务器环境中的一个错误。",
+   "body": "修复了服务器环境中的一个错误。",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "修复八齿鼠声音不播放的问题",
+   "description": "修复了八齿鼠声音不播放的问题。",
+   "body": "修复了八齿鼠声音不播放的问题。",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "修复日志刷屏",
+   "description": "修复了“Play Ambient Sound”日志刷屏的问题。",
+   "body": "修复了“Play Ambient Sound”日志刷屏的问题。",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "字幕与九种语言",
+   "description": "新增字幕和九种语言的翻译。八齿鼠在热带高原也更容易出现了。",
+   "body": "新增字幕和九种语言的翻译。八齿鼠在热带高原也更容易出现了。",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "修复新版 Forge 上的错误",
+   "description": "修复了新版 Forge 上的一个错误。",
+   "body": "修复了新版 Forge 上的一个错误。",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "草甸与裸岩山峰",
+   "description": "草甸和裸岩山峰成为生成生物群系。现在可以用蒲公英、仙人掌和种子吸引并治疗八齿鼠。",
+   "body": "草甸和裸岩山峰成为生成生物群系。现在可以用蒲公英、仙人掌和种子吸引并治疗八齿鼠。",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Black 与 White 登场",
+   "description": "Black 和 White 毛色加入了这个大家庭，还带来了抗摔落能力和避开战斗的习惯。让跳舞停下来的 bug 也修复了。",
+   "body": "Black 和 White 毛色加入了这个大家庭，还带来了抗摔落能力和避开战斗的习惯。让跳舞停下来的 bug 也修复了。",
+   "coverAlt": "一只 White 和一只 Black 八齿鼠在 Minecraft 中并排坐着。"
+  },
+  "1.4.1": {
+   "title": "繁体中文（台湾）",
+   "description": "新增了繁体中文（台湾）翻译。",
+   "body": "新增了繁体中文（台湾）翻译。",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "胖乎乎的八齿鼠与八齿鼠的好意",
+   "description": "一次重大更新。八齿鼠现在会长胖了——甜零食吃太多就会这样。幸福值也来了：开心的八齿鼠会给予八齿鼠的好意，玩家也能像八齿鼠一样吃草。",
+   "body": "一次重大更新。八齿鼠现在会长胖了——甜零食吃太多就会这样。幸福值也来了：开心的八齿鼠会给予八齿鼠的好意，玩家也能像八齿鼠一样吃草。",
+   "coverAlt": "Minecraft 中一只肥胖的 White 八齿鼠。"
+  },
+  "1.5.1": {
+   "title": "支持 Domestication Innovation",
+   "description": "支持 Domestication Innovation——跟随、漫游和等待行为。",
+   "body": "支持 Domestication Innovation——跟随、漫游和等待行为。",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "身边多几只八齿鼠",
+   "description": "生成率略有提高，并做了一处小修复。",
+   "body": "生成率略有提高，并做了一处小修复。",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "给刷怪蛋一张脸。",
+   "description": "新增了八齿鼠刷怪蛋的纹理。八齿鼠宝宝与繁殖物品的互动现在与原版猫和狼一致。",
+   "body": "新增了八齿鼠刷怪蛋的纹理。八齿鼠宝宝与繁殖物品的互动现在与原版猫和狼一致。",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "生成方式，由你决定",
+   "description": "现在可以通过配置文件调整生成平衡（自 1.6.0 起），更容易调节八齿鼠在你的世界里出现的频率。",
+   "body": "现在可以通过配置文件调整生成平衡（自 1.6.0 起），更容易调节八齿鼠在你的世界里出现的频率。",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "小小的进食声",
+   "description": "现在不只治疗时，繁殖、成长和喂食时也会播放小小的进食声。修复了手持繁殖物品时切换坐下状态的问题。八齿鼠宝宝现在也会受到八齿鼠的好意和过量食用毒素的影响。",
+   "body": "现在不只治疗时，繁殖、成长和喂食时也会播放小小的进食声。修复了手持繁殖物品时切换坐下状态的问题。八齿鼠宝宝现在也会受到八齿鼠的好意和过量食用毒素的影响。",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "生成设置与干草",
+   "description": "生成设置移到了配置文件中。干草加入了主食——在八齿鼠的好意效果下，玩家也能吃它。宝宝的项圈颜色现在由父母双方混合而成，八齿鼠还会跟着新唱片“Tears”和“Lava Chicken”跳舞。",
+   "body": "生成设置移到了配置文件中。干草加入了主食——在八齿鼠的好意效果下，玩家也能吃它。宝宝的项圈颜色现在由父母双方混合而成，八齿鼠还会跟着新唱片“Tears”和“Lava Chicken”跳舞。",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "小小的八齿鼠，再小一点。",
+   "description": "专属的宝宝模型，还有金蒲公英，让你最小的伙伴一直小小的。Agoutipied、White 和 Black 的纹理也更新了。",
+   "body": "专属的宝宝模型，还有金蒲公英，让你最小的伙伴一直小小的。Agoutipied、White 和 Black 的纹理也更新了。",
+   "coverAlt": "六只不同毛色的八齿鼠宝宝在 Minecraft 中坐在一起。"
+  },
+  "2.0.0": {
+   "title": "比以往更像八齿鼠。",
+   "description": "一次重大更新。新行为、新动画——一整天都做一只真正的八齿鼠。",
+   "body": "一次重大更新。新行为、新动画——一整天都做一只真正的八齿鼠。\n\n- 八齿鼠会搬运食物、纸，以及从附近生物那里顺走的物品，把它们埋进沙子、红沙或沙砾里——还会记住并重复使用自己的藏宝地点。\n- 沙浴能恢复新增的清洁度数值，它会影响八齿鼠在主人身边时幸福值的增长，以及八齿鼠的好意。\n- 饿了的八齿鼠会寻找掉落的食物；驯服的八齿鼠会坐下吃你给它的东西，被打断时会把食物放下。它们还会讨食、压低身子，受到伤害时会解除坐下指令，以便逃跑。\n- 新增 Excavated Sand / Red Sand / Gravel 方块，拥有四个储物槽。用精准采集挖掘可掉落方块本身；直接破坏则会释放里面储存的物品。\n- 扩充了成年与宝宝八齿鼠的动画——沙浴、挖掘、梳理毛发、进食、讨食——还新增了对毒马铃薯和紫颂果的反应。",
+   "coverAlt": "一家人般的八齿鼠在 Minecraft 的沙地上坐在一起。"
+  },
+  "2.0.1": {
+   "title": "修复收集物品的行为",
+   "description": "修复了够不到的食物、藏宝物品和转角寻路问题。改善了在空中和跨台阶时进食与藏宝物品的行为。",
+   "body": "修复了够不到的食物、藏宝物品和转角寻路问题。改善了在空中和跨台阶时进食与藏宝物品的行为。",
+   "coverAlt": null
+  }
+ },
+ "zh-tw": {
+  "1.0.0": {
+   "title": "你好，八齒鼠",
+   "description": "第一個版本：可以馴服的八齒鼠來到了 Minecraft。",
+   "body": "第一個版本：可以馴服的八齒鼠來到了 Minecraft。",
+   "coverAlt": null
+  },
+  "1.1.0": {
+   "title": "新的毛色",
+   "description": "新增了幾種毛色，八齒鼠吃草也更頻繁了。",
+   "body": "新增了幾種毛色，八齒鼠吃草也更頻繁了。",
+   "coverAlt": null
+  },
+  "1.1.1": {
+   "title": "修復 mixin 載入問題",
+   "description": "修復了 mixin 載入問題。",
+   "body": "修復了 mixin 載入問題。",
+   "coverAlt": null
+  },
+  "1.2.0": {
+   "title": "會跳舞的八齒鼠",
+   "description": "八齒鼠學會了跟著唱片機的音樂跳舞。降低了沙漠與惡地中的生成權重，修復了在水中生成的問題，並更新了腳步聲。",
+   "body": "八齒鼠學會了跟著唱片機的音樂跳舞。降低了沙漠與惡地中的生成權重，修復了在水中生成的問題，並更新了腳步聲。",
+   "coverAlt": "八齒鼠在 Minecraft 的唱片機旁跳舞。"
+  },
+  "1.2.1": {
+   "title": "修復配方與戰利品表錯誤",
+   "description": "修復了受其他生物影響的配方與戰利品表錯誤。",
+   "body": "修復了受其他生物影響的配方與戰利品表錯誤。",
+   "coverAlt": null
+  },
+  "1.2.2": {
+   "title": "修復伺服器錯誤",
+   "description": "修復了伺服器環境中的一個錯誤。",
+   "body": "修復了伺服器環境中的一個錯誤。",
+   "coverAlt": null
+  },
+  "1.2.3": {
+   "title": "修復八齒鼠聲音不播放的問題",
+   "description": "修復了八齒鼠聲音不播放的問題。",
+   "body": "修復了八齒鼠聲音不播放的問題。",
+   "coverAlt": null
+  },
+  "1.2.4": {
+   "title": "修復紀錄洗版",
+   "description": "修復了「Play Ambient Sound」紀錄洗版的問題。",
+   "body": "修復了「Play Ambient Sound」紀錄洗版的問題。",
+   "coverAlt": null
+  },
+  "1.3.0": {
+   "title": "字幕與九種語言",
+   "description": "新增字幕與九種語言的翻譯。八齒鼠在莽原高地也更容易出現了。",
+   "body": "新增字幕與九種語言的翻譯。八齒鼠在莽原高地也更容易出現了。",
+   "coverAlt": null
+  },
+  "1.3.1": {
+   "title": "修復新版 Forge 上的錯誤",
+   "description": "修復了新版 Forge 上的一個錯誤。",
+   "body": "修復了新版 Forge 上的一個錯誤。",
+   "coverAlt": null
+  },
+  "1.3.2": {
+   "title": "草甸與裸岩山峰",
+   "description": "草甸與裸岩山峰成為生成生態域。現在可以用蒲公英、仙人掌與種子吸引並治療八齒鼠。",
+   "body": "草甸與裸岩山峰成為生成生態域。現在可以用蒲公英、仙人掌與種子吸引並治療八齒鼠。",
+   "coverAlt": null
+  },
+  "1.4.0": {
+   "title": "Black 與 White 登場",
+   "description": "Black 與 White 毛色加入了這個大家庭，還帶來了抗墜落能力與避開戰鬥的習慣。讓跳舞停下來的 bug 也修復了。",
+   "body": "Black 與 White 毛色加入了這個大家庭，還帶來了抗墜落能力與避開戰鬥的習慣。讓跳舞停下來的 bug 也修復了。",
+   "coverAlt": "一隻 White 與一隻 Black 八齒鼠在 Minecraft 中並排坐著。"
+  },
+  "1.4.1": {
+   "title": "繁體中文（台灣）",
+   "description": "新增了繁體中文（台灣）翻譯。",
+   "body": "新增了繁體中文（台灣）翻譯。",
+   "coverAlt": null
+  },
+  "1.5.0": {
+   "title": "胖嘟嘟的八齒鼠與八齒鼠的好意",
+   "description": "一次重大更新。八齒鼠現在會變胖了——甜零食吃太多就會這樣。幸福值也來了：開心的八齒鼠會給予八齒鼠的好意，玩家也能像八齒鼠一樣吃草。",
+   "body": "一次重大更新。八齒鼠現在會變胖了——甜零食吃太多就會這樣。幸福值也來了：開心的八齒鼠會給予八齒鼠的好意，玩家也能像八齒鼠一樣吃草。",
+   "coverAlt": "Minecraft 中一隻肥胖的 White 八齒鼠。"
+  },
+  "1.5.1": {
+   "title": "支援 Domestication Innovation",
+   "description": "支援 Domestication Innovation——跟隨、漫遊與等待行為。",
+   "body": "支援 Domestication Innovation——跟隨、漫遊與等待行為。",
+   "coverAlt": null
+  },
+  "1.5.2": {
+   "title": "身邊多幾隻八齒鼠",
+   "description": "生成頻率略有提高，並做了一處小修復。",
+   "body": "生成頻率略有提高，並做了一處小修復。",
+   "coverAlt": null
+  },
+  "1.5.3": {
+   "title": "給生怪蛋一張臉。",
+   "description": "新增了八齒鼠生怪蛋的紋理。八齒鼠寶寶與繁殖物品的互動現在與原版貓和狼一致。",
+   "body": "新增了八齒鼠生怪蛋的紋理。八齒鼠寶寶與繁殖物品的互動現在與原版貓和狼一致。",
+   "coverAlt": null
+  },
+  "1.6.0": {
+   "title": "生成方式，由你決定",
+   "description": "現在可以透過設定檔調整生成平衡（自 1.6.0 起），更容易調節八齒鼠在你的世界裡出現的頻率。",
+   "body": "現在可以透過設定檔調整生成平衡（自 1.6.0 起），更容易調節八齒鼠在你的世界裡出現的頻率。",
+   "coverAlt": null
+  },
+  "1.6.1": {
+   "title": "小小的進食聲",
+   "description": "現在不只治療時，繁殖、成長與餵食時也會播放小小的進食聲。修復了手持繁殖物品時切換坐下狀態的問題。八齒鼠寶寶現在也會受到八齒鼠的好意與過量食用毒素的影響。",
+   "body": "現在不只治療時，繁殖、成長與餵食時也會播放小小的進食聲。修復了手持繁殖物品時切換坐下狀態的問題。八齒鼠寶寶現在也會受到八齒鼠的好意與過量食用毒素的影響。",
+   "coverAlt": null
+  },
+  "1.6.2": {
+   "title": "生成設定與乾草",
+   "description": "生成設定移到了設定檔中。乾草加入了主食——在八齒鼠的好意效果下，玩家也能吃它。寶寶的項圈顏色現在由雙親混合而成，八齒鼠還會跟著新唱片「Tears」與「Lava Chicken」跳舞。",
+   "body": "生成設定移到了設定檔中。乾草加入了主食——在八齒鼠的好意效果下，玩家也能吃它。寶寶的項圈顏色現在由雙親混合而成，八齒鼠還會跟著新唱片「Tears」與「Lava Chicken」跳舞。",
+   "coverAlt": null
+  },
+  "1.7.0": {
+   "title": "小小的八齒鼠，再小一點。",
+   "description": "專屬的寶寶模型，還有金蒲公英，讓你最小的夥伴一直小小的。Agoutipied、White 與 Black 的紋理也更新了。",
+   "body": "專屬的寶寶模型，還有金蒲公英，讓你最小的夥伴一直小小的。Agoutipied、White 與 Black 的紋理也更新了。",
+   "coverAlt": "六隻不同毛色的八齒鼠寶寶在 Minecraft 中坐在一起。"
+  },
+  "2.0.0": {
+   "title": "比以往更像八齒鼠。",
+   "description": "一次重大更新。新行為、新動畫——一整天都做一隻真正的八齒鼠。",
+   "body": "一次重大更新。新行為、新動畫——一整天都做一隻真正的八齒鼠。\n\n- 八齒鼠會搬運食物、紙，以及從附近生物那裡偷來的物品，把它們埋進沙、紅沙或礫石裡——還會記住並重複使用自己的藏寶地點。\n- 沙浴能恢復新增的清潔度數值，它會影響八齒鼠在主人身邊時幸福值的成長，以及八齒鼠的好意。\n- 肚子餓的八齒鼠會尋找掉落的食物；馴服的八齒鼠會坐下吃你給牠的東西，被打斷時會把食物放下。牠們還會討食、壓低身子，受到傷害時會解除坐下指令，以便逃跑。\n- 新增 Excavated Sand / Red Sand / Gravel 方塊，擁有四個儲物格。用絲綢之觸挖掘可掉落方塊本身；直接破壞則會釋放裡面儲存的物品。\n- 擴充了成年與寶寶八齒鼠的動畫——沙浴、挖掘、梳理毛髮、進食、討食——還新增了對毒馬鈴薯與歌萊果的反應。",
+   "coverAlt": "一家人般的八齒鼠在 Minecraft 的沙地上坐在一起。"
+  },
+  "2.0.1": {
+   "title": "修復收集物品的行為",
+   "description": "修復了拿不到的食物、藏寶物品與轉角尋路問題。改善了在空中與跨台階時進食及藏寶物品的行為。",
+   "body": "修復了拿不到的食物、藏寶物品與轉角尋路問題。改善了在空中與跨台階時進食及藏寶物品的行為。",
+   "coverAlt": null
+  }
+ }
+}

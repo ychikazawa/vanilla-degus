@@ -1,6 +1,6 @@
 # Vanilla Degus ウェブサイト
 
-Astro で生成する英語・日本語の静的サイトです。配布ファイルは外部の公式配布ページへ案内し、このリポジトリでは `.jar`、動画ファイル、解析ツールを配信しません。公開サイトに GitHub へのリンクは置きません。外部フォント・CDN も使用しません。
+Astro で生成する9言語（en / ja / de / es / fr / it / ko / zh-cn / zh-tw）の静的サイトです。配布ファイルは外部の公式配布ページへ案内し、このリポジトリでは `.jar`、動画ファイル、解析ツールを配信しません。公開サイトに GitHub へのリンクは置きません。外部フォント・CDN も使用しません。
 
 - CurseForge: https://www.curseforge.com/minecraft/mc-mods/vanilla-degus
 - Modrinth: https://modrinth.com/mod/vanilla-degus/versions
@@ -43,11 +43,11 @@ dist/                               ビルド成果物（編集しない）
 
 **デプロイ前に `src/config/site.ts` の `siteConfig.url` を必ず実在する本番 URL に置き換えてください。** 初期値 `https://vanilla-degus.azurestaticapps.net` は仮の設定値であり、そのホストの取得・稼働を保証するものではありません。HTTPS のオリジンを指定し、パス・クエリ・フラグメントを含めないでください。URL を別ファイルに複製せず、変更後に必ず再ビルドします。プレビューでも検索向けの URL はこの本番設定を参照します。
 
-公開ルートは `/en/`、`/ja/`、各言語の `/releases/` と `/releases/[slug]/`、`/en/rss.xml`、`/ja/rss.xml`、`/sitemap.xml`、`/robots.txt` です。Azure では `/` を `/en/` へ **301** リダイレクトし、存在しない URL は `/404.html` を **404** ステータスで返します。SPA 用の `navigationFallback` は設定しません。
+公開ルートは各言語の `/[lang]/`、`/releases/`、`/releases/[slug]/`、`/[lang]/rss.xml`、`/sitemap.xml`、`/robots.txt` です。`/` はブラウザ言語に応じて各言語へ振り分け（該当なしは `/en/`）、存在しない URL は `/404.html` を **404** ステータスで返します。SPA 用の `navigationFallback` は設定しません。
 
 ## リリース記事の追加・翻訳
 
-言語に応じて `src/content/releases/en/` または `src/content/releases/ja/` に Markdown を追加します。詳細ページは `getStaticPaths` により `/[lang]/releases/[slug]/` に生成されます。ファイル名ではなく frontmatter の `slug` が公開 URL を決めます。
+英語・日本語は `src/content/releases/en/` または `src/content/releases/ja/` に Markdown を追加し、その他7言語の訳文は `src/i18n/releases-i18n.json` に追記します。ホーム・UI文言は `src/i18n/home.ts` / `src/i18n/ui.ts` です。詳細ページは `getStaticPaths` により `/[lang]/releases/[slug]/` に生成されます。ファイル名ではなく frontmatter の `slug` が公開 URL を決めます。
 
 | フィールド | 型・条件 | 内容 |
 | --- | --- | --- |

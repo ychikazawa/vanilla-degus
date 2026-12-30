@@ -1,15 +1,29 @@
 ---
-import { absoluteUrl } from '../config/site';
+import { absoluteUrl, languages } from '../config/site';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/en/" />
     <meta name="robots" content="noindex, follow" />
     <title>Vanilla Degus</title>
     <link rel="canonical" href={absoluteUrl('/en/')} />
+    {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absoluteUrl(`/${lang}/`)} />)}
+    <script is:inline define:vars={{ languages }}>
+      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+      let target = 'en';
+      outer: for (const pref of prefs) {
+        const p = pref.toLowerCase();
+        for (const lang of languages) {
+          if (p === lang || p.startsWith(lang + '-')) { target = lang; break outer; }
+        }
+        const base = p.split('-')[0];
+        if (base === 'zh') { target = /tw|hk|mo|hant/.test(p) ? 'zh-tw' : 'zh-cn'; break; }
+        if (languages.includes(base)) { target = base; break; }
+      }
+      location.replace('/' + target + '/');
+    </script>
   </head>
   <body><p><a href="/en/">Continue to Vanilla Degus in English</a></p></body>
 </html>

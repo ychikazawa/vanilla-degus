@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { absoluteUrl, type Language } from '../config/site';
+import { absoluteUrl, hreflangOf, languageNames, languages, ogLocaleOf, type Language } from '../config/site';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -15,7 +15,8 @@ interface Props {
 }
 const { lang, title, description, path, section = 'home', noindex = false, article } = Astro.props;
 const t = ui[lang];
-const alternates = Astro.props.alternates ?? { en: '/en/', ja: '/ja/' };
+const alternates = Astro.props.alternates
+  ?? Object.fromEntries(languages.map((locale) => [locale, `/${locale}/`]));
 const canonical = absoluteUrl(path);
 const dots = [
   ['top', 'Home', 'トップ'], ['meet', 'Meet', '出会い'], ['coats', 'Coats', '毛色'],
@@ -24,7 +25,7 @@ const dots = [
 ] as const;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={hreflangOf[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,14 +34,14 @@ const dots = [
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
-    {Object.entries(alternates).map(([locale, url]) => <link rel="alternate" hreflang={locale} href={absoluteUrl(url)} />)}
+    {Object.entries(alternates).map(([locale, url]) => <link rel="alternate" hreflang={hreflangOf[locale as Language]} href={absoluteUrl(url)} />)}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.en)} />}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Vanilla Degus" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta property="og:locale" content={ogLocaleOf[lang]} />
     <meta property="og:image" content={absoluteUrl('/social.png')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -65,9 +66,17 @@ const dots = [
   <body class={section === 'releases' ? 'show-releases' : undefined}>
     <div class="controls">
       <a href={`/${lang}/releases/`} id="rel-link">{t.releases}</a>
-      <div class="lang" role="group" aria-label="Language">
-        <a href={alternates.en ?? '/en/releases/'} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-        <a href={alternates.ja ?? '/ja/releases/'} aria-current={lang === 'ja' ? 'true' : undefined}>日本語</a>
+      <div class="lang-menu">
+        <button type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label={t.language}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        </button>
+        <div class="lang-list" id="lang-list" hidden>
+          {languages.map((locale) => (
+            <a href={alternates[locale] ?? `/${locale}/releases/`} aria-current={lang === locale ? 'true' : undefined} lang={hreflangOf[locale]}>
+              <span>{languageNames[locale]}</span>{lang === locale && <span class="check" aria-hidden="true">✓</span>}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
     {section === 'home' && (
@@ -81,13 +90,33 @@ const dots = [
     <footer>
       <div class="inner">
         <nav>
-          <a href={`/${lang}/releases/`} class="rel-link">{t.releases}</a>
-          <a class="foot-cf" href="https://www.curseforge.com/minecraft/mc-mods/vanilla-degus" target="_blank" rel="noopener">CurseForge</a>
-          <a class="foot-mr" href="https://modrinth.com/mod/vanilla-degus" target="_blank" rel="noopener">Modrinth</a>
           <a href="https://www.paypal.com/ncp/payment/CSQH3YELX7SBG" target="_blank" rel="noopener">{t.paypal}</a>
         </nav>
         <p class="legal">{t.legal}</p>
       </div>
     </footer>
+    <script is:inline>
+      const langBtn = document.getElementById('lang-btn');
+      const langList = document.getElementById('lang-list');
+      langBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langList.hidden;
+        langList.hidden = !open;
+        langBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => {
+        if (!langList.hidden && !e.target.closest('.lang-menu')) {
+          langList.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !langList.hidden) {
+          langList.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+          langBtn.focus();
+        }
+      });
+    </script>
   </body>
 </html>

@@ -3,33 +3,38 @@ import Layout from '../../../layouts/Layout.astro';
 import LoaderTags from '../../../components/LoaderTags.astro';
 import { languages, type Language } from '../../../config/site';
 import { ui } from '../../../i18n/ui';
-import { publishedReleases, releasePath, formatDate } from '../../../lib/releases';
+import { allVersions, formatDate, localizedRelease } from '../../../lib/releases';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Language;
-const releases = await publishedReleases(lang);
+const versions = await allVersions();
+const releases = await Promise.all(versions.map(async (r) => ({
+  ...r,
+  localized: (await localizedRelease(r.data.version, lang))!,
+})));
 const major = new Set(['2.0.0', '1.5.0']);
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/${locale}/releases/`]));
 ---
-<Layout lang={lang} title={ui[lang].releasesTitle} description={ui[lang].releasesDescription} path={`/${lang}/releases/`} section="releases" alternates={{ en: '/en/releases/', ja: '/ja/releases/' }}>
+<Layout lang={lang} title={ui[lang].releasesTitle} description={ui[lang].releasesDescription} path={`/${lang}/releases/`} section="releases" alternates={alternates}>
   <section id="releases" aria-label={ui[lang].releases}>
     <div class="rel-wrap">
-      <a class="back" href={`/${lang}/`}>{lang === 'ja' ? '← トップへ戻る' : '← Back to home'}</a>
+      <a class="back" href={`/${lang}/`}>{ui[lang].backHome}</a>
       <h1>{ui[lang].releases}</h1>
-      <p class="rel-intro">{lang === 'ja' ? '2021年に最初のデグーがやって来てから、全23バージョンの歩みです。' : 'Every update since the first degu arrived in 2021 — 23 versions of living with degus.'}</p>
+      <p class="rel-intro">{ui[lang].releasesIntro}</p>
       <ol class="timeline">
         {releases.map((r, i) => (
           <li class={major.has(r.data.version) ? 'major' : undefined}>
-            <a class="rel-card" href={releasePath(r)}>
+            <a class="rel-card" href={`/${lang}/releases/${r.data.slug}/`}>
               <span class="row">
                 <span class="ver">v{r.data.version}</span>
                 {i === 0 && <span class="tag-new">NEW</span>}
-                {major.has(r.data.version) && <span class="tag-major">{lang === 'ja' ? '大型更新' : 'Major update'}</span>}
+                {major.has(r.data.version) && <span class="tag-major">{ui[lang].majorUpdate}</span>}
                 <time datetime={r.data.publishedAt.toISOString()}>{formatDate(r.data.publishedAt, lang)}</time>
                 <span class="arrow" aria-hidden="true">→</span>
               </span>
-              <h2>{r.data.title}</h2>
+              <h2>{r.localized.title}</h2>
               <span class="compat">Minecraft {r.data.minecraftVersions.join(', ')}<LoaderTags loaders={r.data.loaders} /></span>
             </a>
           </li>

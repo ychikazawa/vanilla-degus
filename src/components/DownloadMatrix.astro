@@ -1,6 +1,7 @@
 ---
 import downloads from '../data/downloads.json';
 import type { Language } from '../config/site';
+import { ui } from '../i18n/ui';
 
 interface Props { version: string; lang: Language }
 const { version, lang } = Astro.props;
@@ -28,8 +29,8 @@ const rows = keys.map((key) => {
 ---
 {loaders.length > 0 && (
   <div class="dl">
-    <p class="dl-title">{lang === 'ja' ? 'ダウンロード' : 'Download'}</p>
-    <p class="dl-sub">{lang === 'ja' ? 'MinecraftバージョンとLoaderに合わせて選んでください。' : 'Pick the file for your Minecraft version and loader.'}</p>
+    <p class="dl-title">{ui[lang].download}</p>
+    <p class="dl-sub">{ui[lang].downloadSub}</p>
     <div class={`dl-scroll dl-cols-${loaders.length}`}>
       <table class="dl-table">
         <thead>
@@ -52,7 +53,7 @@ const rows = keys.map((key) => {
                         {cell.modrinth && <a class="dl-link dl-link-mr" href={`https://modrinth.com/mod/vanilla-degus/version/${cell.modrinth}`} target="_blank" rel="noopener" aria-label={`Modrinth — ${loaders[i]} / Minecraft ${cell.mcLabel} / v${version}`}>Modrinth<span class="ext">↗</span></a>}
                       </span>
                     </>
-                  ) : <span class="dl-none" aria-label={lang === 'ja' ? 'なし' : 'Not available'}>—</span>}
+                  ) : <span class="dl-none" aria-label={ui[lang].notAvailable}>—</span>}
                 </td>
               ))}
             </tr>

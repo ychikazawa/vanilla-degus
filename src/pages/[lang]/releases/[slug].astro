@@ -3,59 +3,63 @@ import { render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import LoaderTags from '../../../components/LoaderTags.astro';
 import DownloadMatrix from '../../../components/DownloadMatrix.astro';
-import type { Language } from '../../../config/site';
-import { publishedReleases, releasePath, formatDate, type Release } from '../../../lib/releases';
+import { languages, type Language } from '../../../config/site';
+import { ui } from '../../../i18n/ui';
+import { allVersions, formatDate, localizedRelease, publishedReleases, type Release } from '../../../lib/releases';
 
 export async function getStaticPaths() {
-  const all = await publishedReleases();
-  return all.map((release) => {
-    const sameLang = all.filter((r) => r.data.lang === release.data.lang);
-    const idx = sameLang.findIndex((r) => r.id === release.id);
-    const alternates = Object.fromEntries(
-      all.filter((r) => r.data.translationKey === release.data.translationKey)
-        .map((r) => [r.data.lang, releasePath(r)]),
-    );
-    return {
-      params: { lang: release.data.lang, slug: release.data.slug },
-      props: { release, newer: sameLang[idx - 1], older: sameLang[idx + 1], alternates },
-    };
-  });
+  const versions = await allVersions();
+  return languages.flatMap((lang) => versions.map((release, idx) => ({
+    params: { lang, slug: release.data.slug },
+    props: { lang, release, newer: versions[idx - 1], older: versions[idx + 1] },
+  })));
 }
-interface Props { release: Release; newer?: Release; older?: Release; alternates: Partial<Record<Language, string>> }
-const { release, newer, older, alternates } = Astro.props;
-const lang = release.data.lang;
-const { Content } = await render(release);
+interface Props { lang: Language; release: Release; newer?: Release; older?: Release }
+const { lang, release, newer, older } = Astro.props;
+const localized = (await localizedRelease(release.data.version, lang))!;
+// en/ja render the markdown body; other languages render translated paragraphs/bullets.
+let Content: Awaited<ReturnType<typeof render>>['Content'] | null = null;
+if (localized.body === null) {
+  const entry = (await publishedReleases(lang as 'en' | 'ja')).find((r) => r.data.version === release.data.version)!;
+  Content = (await render(entry)).Content;
+}
+const paragraphs = localized.body?.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean) ?? [];
+const alternates = Object.fromEntries(languages.map((locale) => [locale, `/${locale}/releases/${release.data.slug}/`]));
 const major = ['2.0.0', '1.5.0'].includes(release.data.version);
 const isNew = release.data.version === '2.0.1';
 ---
-<Layout lang={lang} title={`v${release.data.version} ${release.data.title} | Vanilla Degus`} description={release.data.description} path={releasePath(release)} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
-  <section id="releases" aria-label={lang === 'ja' ? 'リリース' : 'Releases'}>
+<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
+  <section id="releases" aria-label={ui[lang].releases}>
     <div class="rel-wrap">
-      <a class="back" href={`/${lang}/releases/`}>{lang === 'ja' ? '← リリース一覧へ' : '← All releases'}</a>
+      <a class="back" href={`/${lang}/releases/`}>{ui[lang].allReleases}</a>
       <article class="rel">
         <div class="ver">
           <b>v{release.data.version}</b>
           {isNew && <span class="tag-new">NEW</span>}
-          {major && <span class="tag-major">{lang === 'ja' ? '大型更新' : 'Major update'}</span>}
+          {major && <span class="tag-major">{ui[lang].majorUpdate}</span>}
         </div>
-        <h2>{release.data.title}</h2>
+        <h2>{localized.title}</h2>
         <div class="meta">
           <span>{formatDate(release.data.publishedAt, lang)}</span>
           <span>Minecraft {release.data.minecraftVersions.join(', ')}</span>
           <LoaderTags loaders={release.data.loaders} />
         </div>
-        <Content />
-        {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={release.data.cover.alt} loading="lazy" /></span></figure>}
+        {Content ? <Content /> : paragraphs.map((block) => (
+          block.startsWith('- ')
+            ? <ul>{block.split('\n').map((line) => <li>{line.replace(/^- /, '')}</li>)}</ul>
+            : <p>{block}</p>
+        ))}
+        {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={localized.coverAlt ?? ''} loading="lazy" /></span></figure>}
         {release.data.version === '2.0.1' && (
           <div class="actions">
-            <a class="crosslink" href={`/${lang}/releases/2-0-0/`}>{lang === 'ja' ? 'v2.0.0の新行動についてはこちら →' : 'About the new behaviors in v2.0.0 →'}</a>
+            <a class="crosslink" href={`/${lang}/releases/2-0-0/`}>{ui[lang].about200}</a>
           </div>
         )}
         <DownloadMatrix version={release.data.version} lang={lang} />
       </article>
-      <nav class="rel-nav" aria-label={lang === 'ja' ? '前後のバージョン' : 'Other versions'}>
-        {newer ? <a href={releasePath(newer)}>← v{newer.data.version}</a> : <span class="spacer"></span>}
-        {older && <a href={releasePath(older)}>v{older.data.version} →</a>}
+      <nav class="rel-nav" aria-label={ui[lang].otherVersions}>
+        {newer ? <a href={`/${lang}/releases/${newer.data.slug}/`}>← v{newer.data.version}</a> : <span class="spacer"></span>}
+        {older && <a href={`/${lang}/releases/${older.data.slug}/`}>v{older.data.version} →</a>}
       </nav>
     </div>
   </section>

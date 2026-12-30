@@ -1,50 +1,45 @@
 ---
-import type { Language } from '../config/site';
+import { siteConfig, type Language } from '../config/site';
+import { home } from '../i18n/home';
+import { ui } from '../i18n/ui';
 interface Props { lang: Language }
 const { lang } = Astro.props;
+const h = home[lang];
+const t = ui[lang];
+const biomes = [
+  { name: h.desert, dot: '#e0c48f', img: '/spawn-desert-2026.svg', alt: h.spawnAltDesert },
+  { name: h.savanna, dot: '#b9b356', img: '/spawn-savanna-2026.svg', alt: h.spawnAltSavanna },
+  { name: h.badlands, dot: '#c06a3b', img: '/spawn-badlands-2026.svg', alt: h.spawnAltBadlands },
+  { name: h.meadow, dot: '#6fae4e', img: '/spawn-meadow-2026.svg', alt: h.spawnAltMeadow },
+  { name: h.stonyPeaks, dot: '#8d9299', img: '/spawn-stonypeak-02.svg', alt: h.spawnAltStony },
+];
+const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`;
 ---
 <main id="home">
-
-
   <header class="hero" id="top">
-    <div class="hero-copy">
-      <h1>VANILLA<span class="green">DEGUS</span></h1>
-      <p class="tag">{lang==='ja'?'アンデスの歌うネズミ、あなたの世界にも。':'The singing rats of the Andes, now in your world.'}</p>
-    </div>
     <div class="hero-media">
-      <span class="img-skel"><img src="/vanilla-degus.png" alt={lang==='ja'?'花が咲く Minecraft の草原で過ごす、さまざまな毛色のデグーたち。':'Different coat colors of degus exploring a Minecraft meadow filled with flowers.'} fetchpriority="high" width="2988" height="1476"></span>
+      <span class="img-skel"><img src="/hero-meadow-05.svg" alt={h.heroAlt} fetchpriority="high" width="2048" height="1280"></span>
     </div>
-    <div class="hero-cta">
-      <div class="cta-card">
-        <a class="btn btn-cf" href="https://www.curseforge.com/minecraft/mc-mods/vanilla-degus" target="_blank" rel="noopener"><small>{lang==='ja'?'公式ダウンロード先':'Official download'}</small>CurseForge</a>
-        <a class="btn btn-mr" href="https://modrinth.com/mod/vanilla-degus" target="_blank" rel="noopener"><small>{lang==='ja'?'公式ダウンロード先':'Official download'}</small>Modrinth</a>
-        <span class="loaders">Fabric · Forge · NeoForge</span>
-      </div>
+    <div class="hero-copy">
+      <h1><span class="logo-vanilla">VANILLA</span><span class="logo-degus">DEGUS</span></h1>
+      <p class="tag">{h.tagline}</p>
     </div>
   </header>
 
   <section class="story" id="meet">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'出会い':'Meet'}</span>
-        <h2>{lang==='ja'?'どこで出会える？':'Where to meet them.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'標高の高い場所や、乾燥した土地に暮らしています。':'They live in high places and dry lands.'}</p>
-        <div class="names biomes">
-          <span><i style="--dot:#e0c48f"></i><span>{lang==='ja'?'砂漠':'Desert'}</span></span>
-          <span><i style="--dot:#c2a95c"></i><span>{lang==='ja'?'サバンナ':'Savanna'}</span></span>
-          <span><i style="--dot:#c06a3b"></i><span>{lang==='ja'?'荒野':'Badlands'}</span></span>
-          <span><i style="--dot:#6fae4e"></i><span>{lang==='ja'?'牧草地':'Meadow'}</span></span>
-          <span><i style="--dot:#8d9299"></i><span>{lang==='ja'?'石だらけの山頂':'Stony Peaks'}</span></span>
-        </div>
+        <h2>{h.meetH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.meetP}</p>
       </div>
-      <div class="photo-pair">
-        <figure class="postcard tilt-l reveal">
-          <span class="img-skel"><img src="/degus.png" alt={lang==='ja'?'Minecraft の砂漠に集まるデグーの群れ。':'A group of degus gathered in a Minecraft desert.'} loading="lazy" width="3440" height="1361"></span>
-        </figure>
-        <figure class="postcard tilt-r reveal">
-          <span class="img-skel"><img src="/sitting-degus.png" alt={lang==='ja'?'Minecraft の砂地に集まって座るデグーの家族。':'A family of degus sitting together on the sand in Minecraft.'} loading="lazy" width="3440" height="1361"></span>
-        </figure>
+      <div class="biome-gallery">
+        {biomes.map((b, i) => (
+          <figure class={`postcard biome-card reveal ${i < 2 ? 'biome-large' : ''}`}>
+            <span class="img-skel"><img src={b.img} alt={b.alt} loading="lazy" width="1600" height="1000"></span>
+            <figcaption><i style={`--dot:${b.dot}`}></i>{b.name}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
@@ -52,17 +47,16 @@ const { lang } = Astro.props;
   <section class="story" id="coats">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'毛色':'Coats'}</span>
-        <h2>{lang==='ja'?'六つの毛色、六つの個性。':'Six coats, six personalities.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#7c4a24" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'家族みたいに思える一匹に出会えるはず。':'Find the one who feels like family.'}</p>
+        <h2>{h.coatsH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.coatsP}</p>
       </div>
       <div class="coats-grid">
         <figure class="postcard tilt-r reveal">
-          <span class="img-skel"><img src="/4colors.png" alt={lang==='ja'?'海辺に並ぶアグーチ、ブルー、サンド、アグーチパイドのデグー。':'Agouti, Blue, Sand, and Agoutipied degus sitting in a row by the sea.'} loading="lazy" width="2869" height="1118"></span>
+          <span class="img-skel"><img src="/4colors.png" alt={h.coatsAlt1} loading="lazy" width="2869" height="1118"></span>
         </figure>
         <figure class="postcard tilt-l reveal">
-          <span class="img-skel"><img src="/white-and-black.png" alt={lang==='ja'?'Minecraft の草地に並んで座るホワイトとブラックのデグー。':'A White and a Black degu sitting side by side in Minecraft.'} loading="lazy" width="3360" height="2100"></span>
+          <span class="img-skel"><img src="/white-and-black.png" alt={h.coatsAlt2} loading="lazy" width="3360" height="2100"></span>
         </figure>
       </div>
       <div class="names reveal"><span><i style="--dot:#8a5a33"></i>Agouti</span><span><i style="--dot:#7d8a99"></i>Blue</span><span><i style="--dot:#d9b98a"></i>Sand</span><span><i style="--dot:linear-gradient(135deg,#8a5a33 50%,#ffffff 50%)"></i>Agoutipied</span><span><i style="--dot:#2b2320"></i>Black</span><span><i style="--dot:#ffffff"></i>White</span></div>
@@ -72,17 +66,16 @@ const { lang } = Astro.props;
   <section class="story" id="babies">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'赤ちゃん':'Babies'}</span>
-        <h2>{lang==='ja'?'小さな家族。':'A little family.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'赤ちゃんデグーには、専用のモデルがあります。':'Baby degus have a model of their own.'}</p>
+        <h2>{h.babiesH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.babiesP}</p>
       </div>
       <div class="family-media">
         <figure class="postcard family-main tilt-l reveal">
-          <span class="img-skel"><img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy" width="2177" height="1035"></span>
+          <span class="img-skel"><img src="/degu-babies.png" alt={h.babiesAlt} loading="lazy" width="2177" height="1035"></span>
         </figure>
         <figure class="postcard family-small tilt-r reveal">
-          <span class="img-skel"><img src="/degu-baby.png" alt={lang==='ja'?'Minecraft の草地に立つ赤ちゃんデグー。':'A baby degu standing on grass in Minecraft.'} loading="lazy" width="846" height="529"></span>
+          <span class="img-skel"><img src="/degu-baby.png" alt={h.babyAlt} loading="lazy" width="846" height="529"></span>
         </figure>
       </div>
     </div>
@@ -91,13 +84,12 @@ const { lang } = Astro.props;
   <section class="story" id="dance">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'ダンス':'Dance'}</span>
-        <h2>{lang==='ja'?'自由気ままに、ビートに乗って。':'Free and easy, riding the beat.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'レコードをかけたら、あとはデグーにおまかせ。':'Put a record on — they\'ll handle the rest.'}</p>
+        <h2>{h.danceH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.danceP}</p>
       </div>
       <figure class="postcard tilt-l reveal">
-        <span class="img-skel"><img src="/dance.gif" alt={lang==='ja'?'Minecraft のジュークボックスの近くで踊るデグーたち。':'Degus dancing near a jukebox in Minecraft.'} loading="lazy" width="1500" height="841"></span>
+        <span class="img-skel"><img src="/dance.gif" alt={h.danceAlt} loading="lazy" width="1500" height="841"></span>
       </figure>
     </div>
   </section>
@@ -105,13 +97,12 @@ const { lang } = Astro.props;
   <section class="story" id="treats">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'おやつ':'Treats'}</span>
-        <h2>{lang==='ja'?'おやつは、ほどほどに。':'Treats, in moderation.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#7c4a24" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'甘いものをあげすぎると、デグーは太ってしまいます。':'Too many sweet treats, and your degu will put on weight.'}</p>
+        <h2>{h.treatsH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.treatsP}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <span class="img-skel"><img src="/fat-degu.png" alt={lang==='ja'?'Minecraft の肥満になったホワイトのデグー。':'An obese White degu in Minecraft.'} loading="lazy" width="1580" height="874"></span>
+        <span class="img-skel"><img src="/fat-degu.png" alt={h.treatsAlt} loading="lazy" width="1580" height="874"></span>
       </figure>
     </div>
   </section>
@@ -119,17 +110,16 @@ const { lang } = Astro.props;
   <section class="story" id="grace">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'デグーの好意':'Degu\'s Grace'}</span>
-        <h2>{lang==='ja'?'あなたも、デグーの仲間に。':'Become one of the degus.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'仲良くなったデグーが、草のおいしさを教えてくれます。':'A befriended degu teaches you how good grass can taste.'}</p>
+        <h2>{h.graceH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.graceP}</p>
       </div>
       <div class="photo-pair grace-pair">
         <figure class="postcard tilt-l reveal">
-            <span class="img-skel"><img src="/degusgrace.gif" alt={lang==='ja'?'「デグーの好意」の効果中に、植物で満腹度を回復するプレイヤー。':'A player restoring hunger with plants while Degu\'s Grace is active.'} loading="lazy" width="640" height="338"></span>
+          <span class="img-skel"><img src="/degusgrace.gif" alt={h.graceAlt1} loading="lazy" width="640" height="338"></span>
         </figure>
         <figure class="postcard tilt-r reveal">
-          <span class="img-skel"><img src="/degu-grace-2.png" alt={lang==='ja'?'インベントリ画面に表示された「デグーの好意」の効果と、近くの草地にいるデグー。':'The Degu\'s Grace effect shown on the inventory screen, with a degu on the grass nearby.'} loading="lazy" width="2390" height="1172"></span>
+          <span class="img-skel"><img src="/degu-grace-2.png" alt={h.graceAlt2} loading="lazy" width="2390" height="1172"></span>
         </figure>
       </div>
     </div>
@@ -139,41 +129,41 @@ const { lang } = Astro.props;
     <div class="wrap">
       <div class="panel">
         <div class="head reveal">
-          <span class="badge">NEW · v2.0.1</span>
-          <h2>{lang==='ja'?'もっと、デグーらしく。':'More degu than ever.'}</h2>
-          <p>{lang==='ja'?'新しい仕草とアニメーションで、一日中デグーらしく。':'New behaviors, new animations — a degu being a degu, all day long.'}</p>
+          <span class="badge">v2.0.1</span>
+          <h2>{h.updateH}</h2>
+          <p>{h.updateP}</p>
         </div>
         <div class="cards">
           <article class="card reveal">
             <figure>
               <span class="img-skel"><img src="/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
-            <h3>{lang==='ja'?'砂浴び':'Sand bathing'}</h3>
-            <p>{lang==='ja'?'きれいになると、ごきげんに。':'Clean degu, happy degu.'}</p>
+            <h3>{h.sandH}</h3>
+            <p>{h.sandP}</p>
           </article>
           <article class="card reveal">
             <figure>
               <span class="img-skel"><img src="/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
-            <h3>{lang==='ja'?'隠し場所':'Stashes'}</h3>
-            <p>{lang==='ja'?'食べ物も、紙も、こっそり埋める。':'Food, paper, treasure — buried for later.'}</p>
+            <h3>{h.stashH}</h3>
+            <p>{h.stashP}</p>
           </article>
           <article class="card reveal">
             <figure>
               <span class="img-skel"><img src="/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{lang==='ja'?'画像準備中':'Image coming'}</span></div>
+              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
             </figure>
-            <h3>{lang==='ja'?'おねだり':'Begging'}</h3>
-            <p>{lang==='ja'?'座って、食べて、ねだる。':'Sit. Eat. Beg.'}</p>
+            <h3>{h.begH}</h3>
+            <p>{h.begP}</p>
           </article>
         </div>
         <div class="chips reveal">
           <span>Excavated Sand / Red Sand / Gravel</span>
-          <span>{lang==='ja'?'清潔度':'Cleanliness'}</span>
-          <span>{lang==='ja'?'新アニメーション':'New animations'}</span>
-          <span>{lang==='ja'?'落ちた食べ物を探して食べる':'Hungry degus find dropped food'}</span>
+          <span>{h.chipClean}</span>
+          <span>{h.chipAnim}</span>
+          <span>{h.chipFood}</span>
         </div>
       </div>
     </div>
@@ -182,23 +172,20 @@ const { lang } = Astro.props;
   <section class="download" id="download">
     <div class="wrap">
       <div class="head reveal">
-        <span class="label">{lang==='ja'?'ダウンロード':'Download'}</span>
-        <h2>{lang==='ja'?'デグーのいる暮らしを。':'Make room for degus.'}</h2>
-        <svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="#55833c" stroke-width="4" stroke-linecap="round"/></svg>
-        <p>{lang==='ja'?'あなたの世界が、少しにぎやかになります。':'Your world is about to get a little livelier.'}</p>
+        <h2>{h.downloadH}</h2>
+        <Fragment set:html={squiggle('#cfe3bd')} />
+        <p>{h.downloadP}</p>
       </div>
       <figure class="postcard tilt-r reveal">
-        <span class="img-skel"><img src="/degu-babies.png" alt={lang==='ja'?'Minecraft の草地に並んで座る、6種類の毛色の赤ちゃんデグー。':'Six baby degus with different coat colors sitting together in Minecraft.'} loading="lazy" width="2177" height="1035"></span>
+        <span class="img-skel"><img src="/meadow-baby-2026.svg" alt={h.downloadAlt} loading="lazy" width="2048" height="1280"></span>
       </figure>
       <div class="buttons reveal">
-        <a class="btn btn-cf" href="https://www.curseforge.com/minecraft/mc-mods/vanilla-degus" target="_blank" rel="noopener"><small>{lang==='ja'?'公式ダウンロード先':'Official download'}</small>CurseForge</a>
-        <a class="btn btn-mr" href="https://modrinth.com/mod/vanilla-degus" target="_blank" rel="noopener"><small>{lang==='ja'?'公式ダウンロード先':'Official download'}</small>Modrinth</a>
+        <a class="btn btn-cf" href={siteConfig.downloads.curseforge} target="_blank" rel="noopener"><small>{t.officialDownload}</small>CurseForge</a>
+        <a class="btn btn-mr" href={siteConfig.downloads.modrinth} target="_blank" rel="noopener"><small>{t.officialDownload}</small>Modrinth</a>
       </div>
-      <p class="dl-note">{lang==='ja'?'Fabric / Forge / NeoForge — お使いの Minecraft バージョンと Loader に合うファイルをお選びください。':'Fabric / Forge / NeoForge — pick the file that matches your Minecraft version and loader.'}</p>
+      <p class="dl-note">{h.dlNote}</p>
     </div>
   </section>
-
-
 </main>
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
