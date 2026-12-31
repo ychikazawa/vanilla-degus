@@ -347,3 +347,5 @@ html[lang="ja"] #meet .head h2{transform:none}
 .rel-v200 .postcard{margin-top:0}
 .rel-v200 figure.v200-single{margin-top:28px;margin-inline:auto}
 html[lang="ja"] .rel-v200-block h3{transform:translateX(.5em)}
+/* heading clauses wrap as units, so Japanese headings break right after 、 */
+.head h2 .nb,.rel-v200-block h3 .nb,.hero .tag .nb{display:inline-block;max-width:100%}

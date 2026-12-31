@@ -29,6 +29,8 @@ const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanil
 const major = ['2.0.0', '1.5.0'].includes(release.data.version);
 const isNew = release.data.version === '2.0.1';
 const h = home[lang];
+// Japanese headings: break only right after 、 (each clause is one wrap unit)
+const headParts = (s: string) => (lang === 'ja' && s.includes('、') ? s.split(/(?<=、)/) : [s]);
 ---
 <Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
   <section id="releases" aria-label={ui[lang].releases}>
@@ -55,7 +57,7 @@ const h = home[lang];
         {release.data.version === '2.0.0' && (
           <div class="rel-v200">
             <div class="rel-v200-block">
-              <h3>{h.begH}</h3>
+              <h3>{headParts(h.begH).map((p) => <span class="nb">{p}</span>)}</h3>
               <p>{h.begP}</p>
               <div class="v200-pair">
                 <figure class="postcard tilt-a"><video class="v200-video" src="/vanilla-degus/begging.mp4" poster="/vanilla-degus/begging-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.begH}></video></figure>
@@ -63,12 +65,12 @@ const h = home[lang];
               </div>
             </div>
             <div class="rel-v200-block">
-              <h3>{h.sandH}</h3>
+              <h3>{headParts(h.sandH).map((p) => <span class="nb">{p}</span>)}</h3>
               <p>{h.sandP}</p>
               <figure class="postcard v200-single tilt-l"><video class="v200-video" src="/vanilla-degus/sandbath.mp4" poster="/vanilla-degus/sandbath-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.sandH}></video></figure>
             </div>
             <div class="rel-v200-block">
-              <h3>{h.stashH}</h3>
+              <h3>{headParts(h.stashH).map((p) => <span class="nb">{p}</span>)}</h3>
               <p>{h.stashP}</p>
               <div class="v200-pair">
                 <figure class="postcard tilt-a"><video class="v200-video" src="/vanilla-degus/item-stash.mp4" poster="/vanilla-degus/item-stash-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.stashH}></video></figure>
@@ -76,7 +78,7 @@ const h = home[lang];
               </div>
             </div>
             <div class="rel-v200-block">
-              <h3>{h.groomH}</h3>
+              <h3>{headParts(h.groomH).map((p) => <span class="nb">{p}</span>)}</h3>
               <p>{h.groomP}</p>
               <figure class="postcard v200-single tilt-r"><video class="v200-video" src="/vanilla-degus/groom-pair.mp4" poster="/vanilla-degus/groom-pair-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.groomH}></video></figure>
             </div>

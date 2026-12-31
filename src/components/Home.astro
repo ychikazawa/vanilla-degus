@@ -13,6 +13,8 @@ const biomes = [
   { name: h.meadow, dot: '#6fae4e', img: '/vanilla-degus/spawn-meadow-2026.svg', alt: h.spawnAltMeadow },
   { name: h.stonyPeaks, dot: '#8d9299', img: '/vanilla-degus/spawn-stonypeak-02.svg', alt: h.spawnAltStony },
 ];
+// Japanese headings: break only right after 、 (each clause is one wrap unit)
+const headParts = (s: string) => (lang === 'ja' && s.includes('、') ? s.split(/(?<=、)/) : [s]);
 const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" aria-hidden="true"><path d="M3 8 Q 19 2, 35 7 T 67 7 T 99 7 T 129 6" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`;
 ---
 <main id="home">
@@ -22,7 +24,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     </div>
     <div class="hero-copy">
       <h1><span class="logo-vanilla">VANILLA</span><span class="logo-degus">DEGUS</span></h1>
-      <p class="tag">{h.tagline}</p>
+      <p class="tag">{headParts(h.tagline).map((p) => <span class="nb">{p}</span>)}</p>
     </div>
     <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,72 480,84 720,56 C960,28 1200,12 1440,52 L1440,90 L0,90 Z" fill="#fbf8f1"/></svg>
   </header>
@@ -40,7 +42,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="meet">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.meetH}</h2>
+        <h2>{headParts(h.meetH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.meetP}</p>
       </div>
@@ -58,7 +60,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="coats">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.coatsH}</h2>
+        <h2>{headParts(h.coatsH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#7c4a24')} />
         <p>{h.coatsP}</p>
       </div>
@@ -77,7 +79,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="babies">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.babiesH}</h2>
+        <h2>{headParts(h.babiesH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.babiesP}</p>
       </div>
@@ -95,7 +97,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="dance">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.danceH}</h2>
+        <h2>{headParts(h.danceH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.danceP}</p>
       </div>
@@ -108,7 +110,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="treats">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.treatsH}</h2>
+        <h2>{headParts(h.treatsH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#7c4a24')} />
         <p>{h.treatsP}</p>
       </div>
@@ -121,7 +123,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="story" id="grace">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.graceH}</h2>
+        <h2>{headParts(h.graceH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.graceP}</p>
       </div>
@@ -140,7 +142,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     <div class="wrap">
       <div class="head reveal">
         <span class="v200-tag">v2.0.0</span>
-        <h2>{h.begH}</h2>
+        <h2>{headParts(h.begH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#7c4a24')} />
         <p>{h.begP}</p>
       </div>
@@ -155,7 +157,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     <div class="wrap">
       <div class="head reveal">
         <span class="v200-tag">v2.0.0</span>
-        <h2>{h.sandH}</h2>
+        <h2>{headParts(h.sandH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.sandP}</p>
       </div>
@@ -167,7 +169,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     <div class="wrap">
       <div class="head reveal">
         <span class="v200-tag">v2.0.0</span>
-        <h2>{h.stashH}</h2>
+        <h2>{headParts(h.stashH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#7c4a24')} />
         <p>{h.stashP}</p>
       </div>
@@ -182,7 +184,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     <div class="wrap">
       <div class="head reveal">
         <span class="v200-tag">v2.0.0</span>
-        <h2>{h.groomH}</h2>
+        <h2>{headParts(h.groomH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#55833c')} />
         <p>{h.groomP}</p>
       </div>
@@ -193,7 +195,7 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
   <section class="download" id="download">
     <div class="wrap">
       <div class="head reveal">
-        <h2>{h.downloadH}</h2>
+        <h2>{headParts(h.downloadH).map((p) => <span class="nb">{p}</span>)}</h2>
         <Fragment set:html={squiggle('#cfe3bd')} />
         <p>{h.downloadP}</p>
       </div>
