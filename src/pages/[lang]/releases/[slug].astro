@@ -7,6 +7,7 @@ import { languages, type Language } from '../../../config/site';
 import { ui } from '../../../i18n/ui';
 import { home } from '../../../i18n/home';
 import { allVersions, formatDate, localizedRelease, publishedReleases, type Release } from '../../../lib/releases';
+import { softwareApplicationJsonLd } from '../../../lib/jsonld';
 
 export async function getStaticPaths() {
   const versions = await allVersions();
@@ -31,8 +32,15 @@ const isNew = release.data.version === '2.0.1';
 const h = home[lang];
 // Japanese headings: break only right after 、 (each clause is one wrap unit)
 const headParts = (s: string) => (lang === 'ja' && s.includes('、') ? s.split(/(?<=、)/) : [s]);
+const jsonLd = softwareApplicationJsonLd({
+  lang,
+  description: localized.description,
+  path: `/vanilla-degus/${lang}/releases/${release.data.slug}/`,
+  softwareVersion: release.data.version,
+  datePublished: release.data.publishedAt.toISOString(),
+});
 ---
-<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
+<Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }} jsonLd={jsonLd}>
   <section id="releases" aria-label={ui[lang].releases}>
     <div class="rel-wrap">
       <a class="back" href={`/vanilla-degus/${lang}/releases/`}>{ui[lang].allReleases}</a>
