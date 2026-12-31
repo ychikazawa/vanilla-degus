@@ -349,3 +349,11 @@ html[lang="ja"] #meet .head h2{transform:none}
 html[lang="ja"] .rel-v200-block h3{transform:translateX(.5em)}
 /* heading clauses wrap as units, so Japanese headings break right after 、 */
 .head h2 .nb,.rel-v200-block h3 .nb,.hero .tag .nb{display:inline-block;max-width:100%}
+/* full-width headings scale with the viewport on small screens (same size for
+   every section) so an 11-character title fits on one line at phone widths */
+@media(max-width:640px){
+  html[lang="ja"] .head h2,html[lang="ja"] .update h2,html[lang="ja"] .download h2,
+  html[lang="ko"] .head h2,html[lang="ko"] .update h2,html[lang="ko"] .download h2,
+  html[lang="zh-CN"] .head h2,html[lang="zh-CN"] .update h2,html[lang="zh-CN"] .download h2,
+  html[lang="zh-TW"] .head h2,html[lang="zh-TW"] .update h2,html[lang="zh-TW"] .download h2{font-size:min(6.8vw,2rem)}
+}
