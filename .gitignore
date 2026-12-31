@@ -10,3 +10,17 @@ public/social-2026.jpg
 
 # Generated from assets/apple-touch-icon.png.b64 at build time
 public/apple-touch-icon.png
+
+# Generated from assets/*.b64 at build time (v2.0.1 videos)
+public/begging.mp4
+public/begging-poster.jpg
+public/siteat.mp4
+public/siteat-poster.jpg
+public/sandbath.mp4
+public/sandbath-poster.jpg
+public/item-stash.mp4
+public/item-stash-poster.jpg
+public/pilferstash.mp4
+public/pilferstash-poster.jpg
+public/groom-pair.mp4
+public/groom-pair-poster.jpg

@@ -313,3 +313,37 @@ body.show-releases #home{display:none}
   .img-skel{animation:none}
   .img-skel img,.img-skel::after{transition:none}
 }
+
+/* ---------- v2.0.0 sections ---------- */
+#begging{background:#ffffff}
+#sandbath{background:linear-gradient(180deg,#fdfaf3,#faf3e4)}
+#stash{background:linear-gradient(180deg,#e7f0d8,#ddeac9)}
+#grooming{background:linear-gradient(180deg,#fdfaf3,#faf3e4)}
+.v200-tag{display:inline-block;background:rgba(255,255,255,.78);border:1px solid rgba(76,122,63,.3);color:var(--green-deep);font-weight:900;font-size:.72rem;letter-spacing:.08em;border-radius:999px;padding:4px 12px;margin-bottom:14px;box-shadow:0 4px 14px rgba(74,52,33,.08)}
+#begging .v200-tag{background:var(--green-soft)}
+.postcard video{display:block;width:100%;height:auto;border-radius:16px;cursor:pointer}
+.v200-single{max-width:860px;margin-inline:auto}
+.v200-pair{display:grid;gap:26px;margin-top:48px;align-items:center}
+.v200-pair .postcard{margin-top:0}
+@media(min-width:701px){.v200-pair{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.v200-pair{margin-top:36px}}
+.tilt-a{transform:rotate(-1.2deg)}
+.tilt-b{transform:rotate(1deg) translateY(10px)}
+.reveal.tilt-a.in{transform:rotate(-1.2deg)}
+.reveal.tilt-b.in{transform:rotate(1deg) translateY(10px)}
+@media(prefers-reduced-motion:reduce){
+  .reveal.tilt-a.in{transform:rotate(-1.2deg)}
+  .reveal.tilt-b.in{transform:rotate(1deg) translateY(10px)}
+}
+/* Japanese titles ending in 。 look left-shifted; nudge by half a full-width space */
+html[lang="ja"] section.story .head h2,html[lang="ja"] .download .head h2{transform:translateX(.5em)}
+html[lang="ja"] #meet .head h2{transform:none}
+/* v2.0.0 videos on the release detail page */
+.rel-v200{margin-top:8px}
+.rel-v200-block{margin-top:52px;text-align:center}
+.rel-v200-block h3{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3.4vw,2rem);color:var(--brown-deep)}
+.rel-v200-block p{margin-top:8px;font-weight:700;color:var(--ink-soft)}
+.rel-v200 .v200-pair{margin-top:28px}
+.rel-v200 .postcard{margin-top:0}
+.rel-v200 figure.v200-single{margin-top:28px;margin-inline:auto}
+html[lang="ja"] .rel-v200-block h3{transform:translateX(.5em)}

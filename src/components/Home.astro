@@ -136,46 +136,57 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     </div>
   </section>
 
-  <section class="update" id="update">
+  <section class="story v200" id="begging">
     <div class="wrap">
-      <div class="panel">
-        <div class="head reveal">
-          <h2>{h.updateH}</h2>
-          <p>{h.updateP}</p>
-        </div>
-        <div class="cards">
-          <article class="card reveal">
-            <figure>
-              <span class="img-skel"><img src="/vanilla-degus/sitting-degus.png" alt="" loading="lazy" width="3440" height="1361"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
-            </figure>
-            <h3>{h.sandH}</h3>
-            <p>{h.sandP}</p>
-          </article>
-          <article class="card reveal">
-            <figure>
-              <span class="img-skel"><img src="/vanilla-degus/4colors.png" alt="" loading="lazy" width="2869" height="1118"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
-            </figure>
-            <h3>{h.stashH}</h3>
-            <p>{h.stashP}</p>
-          </article>
-          <article class="card reveal">
-            <figure>
-              <span class="img-skel"><img src="/vanilla-degus/degu-babies.png" alt="" loading="lazy" width="2177" height="1035"></span>
-              <div class="coming"><small>16:9 · GIF</small><span>{h.imageComing}</span></div>
-            </figure>
-            <h3>{h.begH}</h3>
-            <p>{h.begP}</p>
-          </article>
-        </div>
-        <div class="chips reveal">
-          <span>Excavated Sand / Red Sand / Gravel</span>
-          <span>{h.chipClean}</span>
-          <span>{h.chipAnim}</span>
-          <span>{h.chipFood}</span>
-        </div>
+      <div class="head reveal">
+        <span class="v200-tag">v2.0.0</span>
+        <h2>{h.begH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.begP}</p>
       </div>
+      <div class="v200-pair">
+        <figure class="postcard v200-card tilt-a reveal"><video class="v200-video" src="/vanilla-degus/begging.mp4" poster="/vanilla-degus/begging-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.begH}></video></figure>
+        <figure class="postcard v200-card tilt-b reveal"><video class="v200-video" src="/vanilla-degus/siteat.mp4" poster="/vanilla-degus/siteat-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.begH}></video></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="story v200" id="sandbath">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="v200-tag">v2.0.0</span>
+        <h2>{h.sandH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.sandP}</p>
+      </div>
+      <figure class="postcard v200-single tilt-l reveal"><video class="v200-video" src="/vanilla-degus/sandbath.mp4" poster="/vanilla-degus/sandbath-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.sandH}></video></figure>
+    </div>
+  </section>
+
+  <section class="story v200" id="stash">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="v200-tag">v2.0.0</span>
+        <h2>{h.stashH}</h2>
+        <Fragment set:html={squiggle('#7c4a24')} />
+        <p>{h.stashP}</p>
+      </div>
+      <div class="v200-pair">
+        <figure class="postcard v200-card tilt-a reveal"><video class="v200-video" src="/vanilla-degus/item-stash.mp4" poster="/vanilla-degus/item-stash-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.stashH}></video></figure>
+        <figure class="postcard v200-card tilt-b reveal"><video class="v200-video" src="/vanilla-degus/pilferstash.mp4" poster="/vanilla-degus/pilferstash-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.stashH}></video></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="story v200" id="grooming">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="v200-tag">v2.0.0</span>
+        <h2>{h.groomH}</h2>
+        <Fragment set:html={squiggle('#55833c')} />
+        <p>{h.groomP}</p>
+      </div>
+      <figure class="postcard v200-single tilt-r reveal"><video class="v200-video" src="/vanilla-degus/groom-pair.mp4" poster="/vanilla-degus/groom-pair-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.groomH}></video></figure>
     </div>
   </section>
 
@@ -211,4 +222,20 @@ const squiggle = (color: string) => `<svg class="squiggle" viewBox="0 0 132 12" 
     if (e.isIntersecting) dots.forEach((d) => d.classList.toggle('active', d.dataset.target === e.target.id));
   }), { rootMargin: '-42% 0px -50% 0px' });
   dots.forEach((d) => { const el = document.getElementById(d.dataset.target!); if (el) spy.observe(el); });
+
+  const clips = document.querySelectorAll<HTMLVideoElement>('.v200-video');
+  clips.forEach((v) => v.addEventListener('click', () => {
+    if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); }
+    else { v.dataset.userPaused = '1'; v.pause(); }
+  }));
+  if (reduced) {
+    clips.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  } else {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { if (!v.dataset.userPaused) v.play().catch(() => {}); }
+      else { delete v.dataset.userPaused; v.pause(); }
+    }), { threshold: 0.25 });
+    clips.forEach((v) => vio.observe(v));
+  }
 </script>

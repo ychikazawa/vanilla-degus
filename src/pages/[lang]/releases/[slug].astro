@@ -5,6 +5,7 @@ import LoaderTags from '../../../components/LoaderTags.astro';
 import DownloadMatrix from '../../../components/DownloadMatrix.astro';
 import { languages, type Language } from '../../../config/site';
 import { ui } from '../../../i18n/ui';
+import { home } from '../../../i18n/home';
 import { allVersions, formatDate, localizedRelease, publishedReleases, type Release } from '../../../lib/releases';
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const paragraphs = localized.body?.split(/\n{2,}/).map((block) => block.trim()).
 const alternates = Object.fromEntries(languages.map((locale) => [locale, `/vanilla-degus/${locale}/releases/${release.data.slug}/`]));
 const major = ['2.0.0', '1.5.0'].includes(release.data.version);
 const isNew = release.data.version === '2.0.1';
+const h = home[lang];
 ---
 <Layout lang={lang} title={`v${release.data.version} ${localized.title} | Vanilla Degus`} description={localized.description} path={`/vanilla-degus/${lang}/releases/${release.data.slug}/`} section="releases" alternates={alternates} article={{ published: release.data.publishedAt.toISOString(), updated: release.data.updatedAt?.toISOString() }}>
   <section id="releases" aria-label={ui[lang].releases}>
@@ -50,6 +52,36 @@ const isNew = release.data.version === '2.0.1';
             : <p>{block}</p>
         ))}
         {release.data.cover && <figure><span class="img-skel"><img src={release.data.cover.src} alt={localized.coverAlt ?? ''} loading="lazy" /></span></figure>}
+        {release.data.version === '2.0.0' && (
+          <div class="rel-v200">
+            <div class="rel-v200-block">
+              <h3>{h.begH}</h3>
+              <p>{h.begP}</p>
+              <div class="v200-pair">
+                <figure class="postcard tilt-a"><video class="v200-video" src="/vanilla-degus/begging.mp4" poster="/vanilla-degus/begging-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.begH}></video></figure>
+                <figure class="postcard tilt-b"><video class="v200-video" src="/vanilla-degus/siteat.mp4" poster="/vanilla-degus/siteat-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.begH}></video></figure>
+              </div>
+            </div>
+            <div class="rel-v200-block">
+              <h3>{h.sandH}</h3>
+              <p>{h.sandP}</p>
+              <figure class="postcard v200-single tilt-l"><video class="v200-video" src="/vanilla-degus/sandbath.mp4" poster="/vanilla-degus/sandbath-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.sandH}></video></figure>
+            </div>
+            <div class="rel-v200-block">
+              <h3>{h.stashH}</h3>
+              <p>{h.stashP}</p>
+              <div class="v200-pair">
+                <figure class="postcard tilt-a"><video class="v200-video" src="/vanilla-degus/item-stash.mp4" poster="/vanilla-degus/item-stash-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.stashH}></video></figure>
+                <figure class="postcard tilt-b"><video class="v200-video" src="/vanilla-degus/pilferstash.mp4" poster="/vanilla-degus/pilferstash-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.stashH}></video></figure>
+              </div>
+            </div>
+            <div class="rel-v200-block">
+              <h3>{h.groomH}</h3>
+              <p>{h.groomP}</p>
+              <figure class="postcard v200-single tilt-r"><video class="v200-video" src="/vanilla-degus/groom-pair.mp4" poster="/vanilla-degus/groom-pair-poster.jpg" autoplay muted loop playsinline preload="metadata" width="960" height="600" aria-label={h.groomH}></video></figure>
+            </div>
+          </div>
+        )}
         {release.data.version === '2.0.1' && (
           <div class="actions">
             <a class="crosslink" href={`/vanilla-degus/${lang}/releases/2-0-0/`}>{ui[lang].about200}</a>
@@ -63,4 +95,24 @@ const isNew = release.data.version === '2.0.1';
       </nav>
     </div>
   </section>
+  {release.data.version === '2.0.0' && (
+    <script>
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clips = document.querySelectorAll<HTMLVideoElement>('.v200-video');
+      clips.forEach((v) => v.addEventListener('click', () => {
+        if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); }
+        else { v.dataset.userPaused = '1'; v.pause(); }
+      }));
+      if (reduced) {
+        clips.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+      } else {
+        const vio = new IntersectionObserver((es) => es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) { if (!v.dataset.userPaused) v.play().catch(() => {}); }
+          else { delete v.dataset.userPaused; v.pause(); }
+        }), { threshold: 0.25 });
+        clips.forEach((v) => vio.observe(v));
+      }
+    </script>
+  )}
 </Layout>
