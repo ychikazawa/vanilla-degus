@@ -4,7 +4,6 @@
 @import '@fontsource/zen-kaku-gothic-new/500.css';
 @import '@fontsource/zen-kaku-gothic-new/700.css';
 @import '@fontsource/zen-kaku-gothic-new/900.css';
-/* Ported verbatim from Muse Space preview; see docs/design-workflow.md */
 
 :root{
   --paper:#fbf8f1; --card:#ffffff; --ink:#402a17; --ink-soft:rgba(64,42,23,.76);
