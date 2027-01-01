@@ -1,6 +1,5 @@
 import type { Language } from '../config/site';
 
-// Copy from the Muse Space preview (design source of truth), 9 languages.
 export const home = {
   "en": {
     "tagline": "The singing rats of the Andes, now in your world too.",

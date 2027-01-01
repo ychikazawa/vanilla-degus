@@ -1,6 +1,5 @@
 import type { Language } from '../config/site';
 
-// Copy from the Muse Space preview (design source of truth), 9 languages.
 export const ui = {
   "en": {
     "releases": "Releases",
